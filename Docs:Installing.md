@@ -14,9 +14,7 @@ Your web server should have a webapps folder, referred to herein as WEBAPPS.
 This might work for you
 ```
 $ Sudo yum install git
-
 $ git config user.name “Your Name”
-
 $ git config user.email “You@email.com”`
 ```
  
@@ -26,9 +24,7 @@ This might work for you
 
 ```
 $ sudo wget http://repos.fedorapeople.org/repos/dchen/apache-maven/epel-apache-maven.repo -O /etc/yum.repos.d/epel-apache-maven.repo
-
 $ sudo sed -i s/\$releasever/6/g /etc/yum.repos.d/epel-apache-maven.repo
-
 $ sudo yum install -y apache-maven
 ```
  
@@ -37,7 +33,6 @@ $ sudo yum install -y apache-maven
 This will get everything:
 ```
 $ cd SEMTK
-
 $ git clone https://github.com/ge-semtk/semtk.git
 ```
  
@@ -45,7 +40,6 @@ $ git clone https://github.com/ge-semtk/semtk.git
 ## Make and start the services:
 ```
 $ mvn clean install -DskipTests
-
 $ ./startSparqlgraphServices.sh
 ```
  
@@ -94,13 +88,9 @@ If your web machine can only be reached on ports like 80, 8080, 443 then you’l
 There are many ways to do this, but here are some example lines for a reverse proxy .conf file:
 ```
     ProxyPass               /sparqlquery          http://127.0.0.1:12050/
-
     ProxyPassReverse        /sparqlquery          http://127.0.0.1:12050/
 
- 
-
     ProxyPass               /ingestion            http://127.0.0.1:12091/
-
     ProxyPassReverse        /ingestion            http://127.0.0.1:12091/
 ```
 In this case, the services are running on the same machine as the web server.   If they a running somewhere else, use that url  or IP instead of 127.0.0.1.   Your configuration file will already have a line for:
@@ -112,7 +102,6 @@ In this case, the services are running on the same machine as the web server.   
 When using a reverse proxy, the urls in the “Configuration” step above would change to use the new urls instead of the port numbers:
 ```
 url : "http://my.machine.ge.com/ingestion/ingestion/",                       
-
 url : "http://my.machine.ge.com/sparqlquery/sparqlQueryService/",
 ``` 
 ## Bonus: installing virtuoso
@@ -123,22 +112,16 @@ url : "http://my.machine.ge.com/sparqlquery/sparqlQueryService/",
 
 ```
 $ cd SEMTK
-
 $ git pull
 
   ** Or if you have changed things and want to overwrite changes:**
-
    $ git fetch –all
-
    $ git reset –hard origin/master
 
 
 $ ./stopServices.sh
-
 $ mvn clean install -DskipTests
-
 $ ./startSparqlgraphServices.sh
-
 $ ./updateWebapps.sh WEBAPPS
 ```
 
