@@ -74,7 +74,22 @@ Both Success and Failure result in the same sort of message being generated. The
 
 ## /sparqlQueryService/query
 
+The Query operation performs a SPARQL query against the named graph. 
+```
+{
+  "dataset": "string",
+  "query": "string",
+  "resultType": "string",
+  "serverAndPort": "string",
+  "serverType": "string"
+}
+```
 
+
+The results of the query are returned in one of three formats. 
+1. Simple Result Set: used in the event the operation encounters an error
+2. Table Result Set: used in the event the operation requested a SELECT query and did not result in an error.
+3. Nodegroup Result Set: used when the event requested a CONSTRUCT query and did not result in an error. 
 ## /sparqlQueryService/queryAuth
 
 
