@@ -18,6 +18,6 @@ SPARQLgraph is a web application that enables drag-and-drop:
 
 The tool is designed for triple-stores with an ontology-based model.   We use [SADL](http://sadl.sourceforge.net/).
 
-It uses A* path-finding to make query-generation simple.
+It uses a modified [A* path-finding algorithm](https://en.wikipedia.org/wiki/A*_search_algorithm) to make query-generation simple.
 
 The front end is Javascript, while the ingestion and querying are performed via JAVA services.
