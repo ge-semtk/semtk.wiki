@@ -10,4 +10,14 @@ The tool is hosted on [semtk.research.ge.com](semtk.research.ge.com)
 
 `Public access is coming soon - Currently available only inside the GE Intranet`
 
+## Key Features
+SPARQLgraph is a web application that enables drag-and-drop:
+* SPARQL query generation (SELECT DISTINCT)
+* Execution of the queries (Supports Virtuoso.  Other SPARQL 1.1 endpoints should be easy to add).
+* Drag-and-drop ingestion of .csv files
 
+The tool is designed for triple-stores with an ontology-based model.   We use [SADL](http://sadl.sourceforge.net/).
+
+It uses A* path-finding to make query-generation simple.
+
+The front end is Javascript, while the ingestion and querying are performed via JAVA services.
