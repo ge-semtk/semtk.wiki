@@ -6,7 +6,7 @@ The included webservices are:
 
 2. [Ingestion Service](#ingestion-service)
 
-3. Results Service
+3. [Results Service](#results-service)
 
 4. Status Service
 
@@ -21,4 +21,11 @@ The Ingestion Service simplifies the insertion of triples into the triple store.
 The Ingestion Service supports both a direct mode (which inserts each record independently) as well as a pre-check mode (which only inserts any data if all the inputs are checked to be error-free).
 
 The format for the Json template will be presented in a later entry. 
+
+#Results Service
+
+The Results Service was introduced a response to nonuniform running times for various operations. Making these operations asynchronous allowed us to avoid trying to guess timeout values that would be useful while not extreme. The results service was originally intended to allow the writing of results to a cache when an operation was completed. A requester could then look up results by an ID. 
+
+Note: This feature is not used in the current release of SemTk.
+
 
