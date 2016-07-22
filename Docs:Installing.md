@@ -1,4 +1,4 @@
-# Installing SPARQLgraph and SPARQLform on your web server
+# Installing SPARQLgraph & SPARQLform on a web server
 
 This document should get the webapps running on your web server.
 It presumes LINUX, but should easily translate to other web servers.
