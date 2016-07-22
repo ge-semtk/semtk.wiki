@@ -1,4 +1,4 @@
-# SemTk
+
 The Semantics Toolkit (SemTk) is a research project of the Knowledge Discovery Lab at [GE Global Research](http://www.geglobalresearch.com) in [Niskayuna NY](https://en.wikipedia.org/wiki/Niskayuna,_New_York).
 
 It is composed of two main parts:
