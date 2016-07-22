@@ -8,7 +8,7 @@ The included webservices are:
 
 3. [Results Service](#results-service)
 
-4. Status Service
+4. [Status Service](#status-service)
 
 #Query Service
 
@@ -28,4 +28,9 @@ The Results Service was introduced a response to nonuniform running times for va
 
 **Note**: This feature is not used in the current release of SemTk.
 
+#Status Service
+
+The Status Service was introduced as a mechanism to check back on the completion of asynchronous tasks. Using the request ID, one could check on the current completion and obtain status messages, if any. The worker process is also able to update this status using the request ID.
+
+**Note**: This feature is not used in the current release of SemTk.
 
