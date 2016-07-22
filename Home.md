@@ -10,6 +10,8 @@ The tool is hosted on [semtk.research.ge.com](semtk.research.ge.com)
 
 `Public access is coming soon - Currently available only inside the GE Intranet`
 
+and try out the ["Hello World" demo](sparqlgraph-hello-world)
+
 ## Key Features
 SPARQLgraph is a web application that enables drag-and-drop:
 * SPARQL query generation (SELECT DISTINCT)
