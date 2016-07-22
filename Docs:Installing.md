@@ -1,0 +1,157 @@
+
+This document should get the webapps running on your web server.
+It presumes LINUX, but should easily translate to other web servers.
+ 
+## Set up directories
+
+You should have a semtk folder, referred to herein as SEMTK.
+
+Your web server should have a webapps folder, referred to herein as WEBAPPS.
+ 
+## Need to install GIT?
+
+This might work for you
+
+$ Sudo yum install git
+
+$ git config user.name “Your Name”
+
+$ git config user.email “You@email.com”
+
+ 
+## Need to install Maven?
+
+This might work for you
+
+$ sudo wget http://repos.fedorapeople.org/repos/dchen/apache-maven/epel-apache-maven.repo -O /etc/yum.repos.d/epel-apache-maven.repo
+
+$ sudo sed -i s/\$releasever/6/g /etc/yum.repos.d/epel-apache-maven.repo
+
+$ sudo yum install -y apache-maven
+
+ 
+## Installing semtk
+
+This will get everything:
+
+$ cd SEMTK
+
+$ git clone https://github.com/ge-semtk/semtk.git
+
+ 
+
+## Make and start the services:
+
+$ mvn clean install -DskipTests
+
+$ ./startSparqlgraphServices.sh
+
+ 
+
+## Install pages on your server (might need sudo):
+
+$ ./updateWebapps.sh WEBAPPS
+
+ 
+# Installing SPARQLgraph and SPARQLform on your web server
+## Configuration
+
+SPARQLgraph and SPARQLform use two services, which run on ports 12050 and 12091.
+
+You must change two configuration files so that they point to your machine:
+
+WEBAPPS/sparqlGraph/main-oss/sparqlgraphconfigOss.js :
+
+service : {
+
+                ingestion :{
+
+                        url : "http://my.machine.com:12091/ingestion/",
+
+                },
+
+                sparqlQuery:{
+
+                        url : "http://my.machine.com:12050/sparqlQueryService/",
+
+                },
+
+        },
+
+WEBAPPS /sparqlForm/main-oss/sparqlformconfig.js :
+
+services : {
+
+                        "query" : {
+
+                                "url" : "http:// my.machine.com:12050/sparqlQueryService/",
+
+                        },
+
+                },
+ 
+Hit the new URLs
+
+My.machine.com/sparqlGraph/index.html
+
+My.machine.com/sparqlForm/index.html
+ 
+Using a reverse proxy instead
+
+If your web machine can only be reached on ports like 80, 8080, 443 then you’ll need to use a reverse proxy.
+
+There are many ways to do this, but here are some example lines for a reverse proxy .conf file:
+
+    ProxyPass               /sparqlquery          http://127.0.0.1:12050/
+
+    ProxyPassReverse        /sparqlquery          http://127.0.0.1:12050/
+
+ 
+
+    ProxyPass               /ingestion            http://127.0.0.1:12091/
+
+    ProxyPassReverse        /ingestion            http://127.0.0.1:12091/
+
+In this case, the services are running on the same machine as the web server.   If they a running somewhere else, use that url  or IP instead of 127.0.0.1.   Your configuration file will already have a line for:
+
+    ProxyPass               /            http://127.0.0.1:8080/
+
+(but it might not direct to port 8080).  In any event, make sure the lines are inserted into the reverse proxy config file before this default line.
+
+When using a reverse proxy, the urls in the “Configuration” step above would change to use the new urls instead of the port numbers:
+
+url : "http://my.machine.ge.com/ingestion/ingestion/",                       
+
+url : "http://my.machine.ge.com/sparqlquery/sparqlQueryService/",
+ 
+Bonus: installing virtuoso
+
+http://virtuoso.openlinksw.com/howto/
+ 
+Bonus: updating from github
+
+$ cd SEMTK
+
+$ git pull
+
+ 
+
+Or if you have changed things and want to overwrite changes:
+
+$ git fetch –all
+
+$ git reset –hard origin/master
+
+ 
+
+$ ./stopServices.sh
+
+$ mvn clean install -DskipTests
+
+$ ./startSparqlgraphServices.sh
+
+$ ./updateWebapps.sh WEBAPPS
+
+ 
+
+Unless the configuration files have changed o
