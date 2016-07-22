@@ -22,8 +22,22 @@ The ClearAll operation removes all of the triples from a given graph. The input 
 * **serverType** is a string representing the type of triple store server in use. This value is used to determine how to format requests to the server. Currently, VIRTUOSO and FUSEKI are supported values.
 * **user** is the user name to use when altering the triple store contents. If none is set, please make this value blank.
 
+Both Success and Failure result in the same sort of message being generated. The Json format for the SimpleResultSet is covered <a href=broken>here</a>.
+
 ## /sparqlQueryService/clearPrefix
 
+The ClearPrefix operation removes all triples whose URI contains the given prefix. This only operates on a single, named graph at a time. 
+
+```
+{
+  "dataset": "string",
+  "password": "string",
+  "prefix": "string",
+  "serverAndPort": "string",
+  "serverType": "string",
+  "user": "string"
+}
+```
 
 ## /sparqlQueryService/dropGraph
 
