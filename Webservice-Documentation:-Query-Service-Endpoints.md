@@ -50,6 +50,24 @@ Both Success and Failure result in the same sort of message being generated. The
 
 ## /sparqlQueryService/dropGraph
 
+The DropGraph operation destroys the named graph, removing all content.
+
+```
+{
+  "dataset": "string",
+  "password": "string",
+  "serverAndPort": "string",
+  "serverType": "string",
+  "user": "string"
+}
+```
+* **dataset** is the name of the graph to operate on.
+* **password** is the password to use when altering the triple store contents. If none is set, please make this value blank.
+* **serverAndPort** is the colon-separated server and port information for the triple store to target. For example: http://fakeServer:2420
+* **serverType** is a string representing the type of triple store server in use. This value is used to determine how to format requests to the server. Currently, VIRTUOSO and FUSEKI are supported values.
+* **user** is the user name to use when altering the triple store contents. If none is set, please make this value blank.
+
+Both Success and Failure result in the same sort of message being generated. The Json format for the SimpleResultSet is covered <a href=broken>here</a>.
 
 ## /sparqlQueryService/parallelQuery
 
