@@ -1,7 +1,7 @@
 SemTk includes a number of webservice components intended to simplify interaction with the semantic web underpinnings. These are built as Springboot microservices. The following is a basic overview of each webservice. More detailed documentation on the individual services and expected IO will be included on individual pages.
 
 The included webservices are:
-
+[test](#query-service)
 1. <a href=https://github.com/ge-semtk/semtk/wiki/Docs:Webservice-Documentation#query-service>Query Service</a>
 
 2. <a href=https://github.com/ge-semtk/semtk/wiki/Docs:Webservice-Documentation#ingestion-service>Ingestion Service</a>
