@@ -65,31 +65,21 @@ You must change two configuration files so that they point to your machine:
 WEBAPPS/sparqlGraph/main-oss/sparqlgraphconfigOss.js :
 ```
 service : {
-
                 ingestion :{
-
-                        url : "http://<font color="red">my.machine.com:12091</font>/ingestion/",
-
+                        url : "http://my.machine.com:12091/ingestion/",
                 },
 
                 sparqlQuery:{
-
-                        url : "http://<font color="red">my.machine.com:12050</font>/sparqlQueryService/",
-
+                        url : "http://my.machine.com:12050/sparqlQueryService/",
                 },
-
         },
 ```
 WEBAPPS /sparqlForm/main-oss/sparqlformconfig.js :
 ```
 services : {
-
                         "query" : {
-
-                                "url" : "http://<font color="red">my.machine.com:12050</font>/sparqlQueryService/",
-
+                                "url" : "http://my.machine.com:12050/sparqlQueryService/",
                         },
-
                 },
 ```
 Hit the new URLs
@@ -122,9 +112,9 @@ In this case, the services are running on the same machine as the web server.   
 
 When using a reverse proxy, the urls in the “Configuration” step above would change to use the new urls instead of the port numbers:
 ```
-url : "http://my.machine.ge.com<font color="red">/ingestion</font>/ingestion/",                       
+url : "http://my.machine.ge.com/ingestion/ingestion/",                       
 
-url : "http://my.machine.ge.com<font color="red">/sparqlquery</font>/sparqlQueryService/",
+url : "http://my.machine.ge.com/sparqlquery/sparqlQueryService/",
 ``` 
 ## Bonus: installing virtuoso
 
