@@ -26,6 +26,6 @@ The format for the Json template will be presented in a later entry.
 
 The Results Service was introduced a response to nonuniform running times for various operations. Making these operations asynchronous allowed us to avoid trying to guess timeout values that would be useful while not extreme. The results service was originally intended to allow the writing of results to a cache when an operation was completed. A requester could then look up results by an ID. 
 
-Note: This feature is not used in the current release of SemTk.
+**Note**: This feature is not used in the current release of SemTk.
 
 
