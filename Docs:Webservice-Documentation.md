@@ -4,7 +4,7 @@ The included webservices are:
 
 1. <a href=https://github.com/ge-semtk/semtk/wiki/Docs:Webservice-Documentation#query-service>Query Service</a>
 
-2. Ingestion Service
+2. <a href=https://github.com/ge-semtk/semtk/wiki/Docs:Webservice-Documentation#ingestion-service>Ingestion Service</a>
 
 3. Results Service
 
@@ -13,4 +13,12 @@ The included webservices are:
 #Query Service
 
 In our experience, different triple stores behaved differently for some operations. This was particularly the case when determining the default return encapsulation and error handling. In order to allow for more predictable interactions, the Query Service was introduced. This wraps calls to the triple stores and provides functionality to handle parameter naming for inputs, enforcing an output format, and basic error handling. Calling through a single point also allowed us to improve the user experience by providing some useful functionality as callable methods, acting as shortcuts allowing users to perform these actions without writing SPARQL queries.
+
+#Ingestion Service
+
+The Ingestion Service simplifies the insertion of triples into the triple store. The data for these triples can currently come from either an ODBC connection or a CSV file. The Ingestion Service uses a Json template to define the structure of the sub-graph to be populated and the transformations to perform in order to successfully map the input values to the output triples. 
+
+The Ingestion Service supports both a direct mode (which inserts each record independently) as well as a pre-check mode (which only inserts any data if all the inputs are checked to be error-free).
+
+The format for the Json template will be presented in a later entry. 
 
