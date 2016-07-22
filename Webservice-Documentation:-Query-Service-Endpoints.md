@@ -1,0 +1,42 @@
+The Query Service supports a number of endpoints. This page will describe each briefly, including expected inputs, outputs and failure conditions.
+
+**Note:** The endpoints outlined in this document all respond to POST operations. Given the potentially huge size of incoming arguments, GET operations are not currently supported. 
+
+**Note:** The endpoints outlined in this document all take Json input. XML is not currently supported. 
+
+## /sparqlQueryService/clearAll
+
+The ClearAll operation removes all of the triples from a given graph. The input to this operation are:
+
+{
+  "dataset": "string",
+  "password": "string",
+  "serverAndPort": "string",
+  "serverType": "string",
+  "user": "string"
+}
+
+* **dataset** is the name of the graph to operate on.
+* **password** is the password to use when altering the triple store contents. If none is set, please make this value blank.
+* **serverAndPort** is the colon-separated server and port information for the triple store to target. For example: http://fakeServer:2420
+* **serverType** is a string representing the type of triple store server in use. This value is used to determine how to format requests to the server. Currently, VIRTUOSO and FUSEKI are supported values.
+* **user** is the user name to use when altering the triple store contents. If none is set, please make this value blank.
+
+## /sparqlQueryService/clearPrefix
+
+
+## /sparqlQueryService/dropGraph
+
+
+## /sparqlQueryService/parallelQuery
+
+
+## /sparqlQueryService/query
+
+
+## /sparqlQueryService/queryAuth
+
+
+## /sparqlQueryService/uploadOwl
+
+
