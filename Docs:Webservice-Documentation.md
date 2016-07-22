@@ -14,6 +14,8 @@ The included webservices are:
 
 In our experience, different triple stores behaved differently for some operations. This was particularly the case when determining the default return encapsulation and error handling. In order to allow for more predictable interactions, the Query Service was introduced. This wraps calls to the triple stores and provides functionality to handle parameter naming for inputs, enforcing an output format, and basic error handling. Calling through a single point also allowed us to improve the user experience by providing some useful functionality as callable methods, acting as shortcuts allowing users to perform these actions without writing SPARQL queries.
 
+More information on the Query Service can be found [here](Webservice-Documentation:-Query-Service-Endpoints)
+
 #Ingestion Service
 
 The Ingestion Service simplifies the insertion of triples into the triple store. The data for these triples can currently come from either an ODBC connection or a CSV file. The Ingestion Service uses a Json template to define the structure of the sub-graph to be populated and the transformations to perform in order to successfully map the input values to the output triples. 
