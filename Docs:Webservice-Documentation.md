@@ -2,6 +2,7 @@ SemTk includes a number of webservice components intended to simplify interactio
 
 The included webservices are:
 [test](#query-service)
+<#query-service>
 1. <a href=https://github.com/ge-semtk/semtk/wiki/Docs:Webservice-Documentation#query-service>Query Service</a>
 
 2. <a href=https://github.com/ge-semtk/semtk/wiki/Docs:Webservice-Documentation#ingestion-service>Ingestion Service</a>
