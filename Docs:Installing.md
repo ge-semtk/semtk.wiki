@@ -54,8 +54,7 @@ $ ./startSparqlgraphServices.sh
 ```
 $ ./updateWebapps.sh WEBAPPS
 ```
- 
-# Installing SPARQLgraph and SPARQLform on your web server
+
 ## Configuration
 
 SPARQLgraph and SPARQLform use two services, which run on ports 12050 and 12091.
