@@ -9,11 +9,17 @@ The Query Service supports a number of endpoints. This page will describe each b
 The ClearAll operation removes all of the triples from a given graph. The input to this operation are:
 
 {
+
   "dataset": "string",
+
   "password": "string",
+
   "serverAndPort": "string",
+
   "serverType": "string",
+
   "user": "string"
+
 }
 
 * **dataset** is the name of the graph to operate on.
