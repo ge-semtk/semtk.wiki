@@ -27,7 +27,7 @@ This means you have no model loaded yet.
 
 SPARQLgraph depends on your data being modeled.  We love [SADL](sadl.sourceforge.net), but you can use OWL.
 
-Our [sampleBattery.sadl](www.github.com/ge-semtk/semtk/documentationFiles/sampleBattery.sadl)file looks like this:
+Our [sampleBattery.sadl](http://www.github.com/ge-semtk/semtk/blob/master/documentationFiles/sampleBattery.sadl) file looks like this:
 ```
 uri "http://kdl.ge.com/batterydemo" alias changeme version "$Revision:$ Last modified on   $Date:$". 
 
@@ -42,4 +42,29 @@ Battery is a class,
 	described by cell with values of type Cell.	 
 ```
 
-This SADL is compiled into an OWL model file.  A copy can be found in [sampleBattery.owl](www.github.com/ge-semtk/semtk/documentationFiles/sampleBattery.owl)
+This SADL is compiled into an OWL model file.  A copy can be found in [sampleBattery.owl](http://www.github.com/ge-semtk/semtk/blob/master/documentationFiles/sampleBattery.owl)
+
+To load this model:
+* download [sampleBattery.owl](http://www.github.com/ge-semtk/semtk/blob/master/documentationFiles/sampleBattery.owl)
+* open the "Import" tab in SPARQLgraph
+* open "Graph Tools"
+* drag the file to "Drop OWL file"
+* hit the "Upload Owl" button.
+
+Now a **Reload** button will appear.  Press it and go back to the query tab.
+
+##Build a simple query
+Back on the query tab, hit the **Expand** button or click through the tree to open and close items.  You'll see the model that you just uploaded.
+
+Drag **Battery** to the canvas on the right.   Drag **Color**.   Separate the boxes so you can see them all clearly.  You'll notice that path-finding determined that the only path from **Cell** to **Color** passed through **Battery** so that class was added to the query.
+
+Click on each of these, and hit **Submit**
+* ?Battery
+* ?Battery : name
+* ?Cell 
+* ?Cell : cellId
+* ?Color
+
+All of these have been added to a "Select distinct" query.  When you hit the **Execute** button, you'll see that that results are empty.  No data has been loaded yet.  The **Query** section will show the text of the query generated.
+
+
