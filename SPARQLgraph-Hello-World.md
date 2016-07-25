@@ -8,6 +8,10 @@ The SPARQLgraph demo site includes a running instance of [Virtuoso](http://virtu
 **This site is for temporary storage only.  It is refreshed daily at 18:00 UTC**
 
 Connect SPARQLgraph to the demo virtuoso server by pulling the File->Load menu.
+
+![](https://github.com/ge-semtk/semtk/blob/master/documentationFiles/SPARQLgraph%20load.jpg)
+
+Enter these values
 * **Name: "Batteries"** or some related name
 * **Type: "Virtuoso"**
 * **Domain: "http://kdl.ge.com/"** This will cause SPARQLgraph to treat URI's with this prefix to be displayed in the model pane.  Path-finding will be restricted to this domain.
@@ -47,6 +51,8 @@ This SADL is compiled into an OWL model file.  A copy can be found in [sampleBat
 To load this model:
 * download [sampleBattery.owl](http://www.github.com/ge-semtk/semtk/blob/master/documentationFiles/sampleBattery.owl)
 * open the "Import" tab in SPARQLgraph
+![](https://github.com/ge-semtk/semtk/blob/master/documentationFiles/SPARQLgraph%20battery%20import.jpg)
+Continue:
 * open "Graph Tools"
 * drag the file to "Drop OWL file"
 * hit the "Upload Owl" button.
@@ -65,6 +71,70 @@ Click on each of these, and hit **Submit**
 * ?Cell : cellId
 * ?Color
 
+If you accidentally click "?Battery : Cell" or "?Cell : color" and create new nodes, simply click the black **x** to clear them.
+
 All of these have been added to a "Select distinct" query.  When you hit the **Execute** button, you'll see that that results are empty.  No data has been loaded yet.  The **Query** section will show the text of the query generated.
+![](https://github.com/ge-semtk/semtk/blob/master/documentationFiles/SPARQLgraph%20battery%20query.jpg)
+##Load data
+Now go to the **Map Input** tab to begin loading data.  Notice that there is a row on the left for each possible value that could be loaded into the nodegroup you created on the **Query** tab.
 
+Download [sampleBattery.csv](http://www.github.com/ge-semtk/semtk/blob/master/documentationFiles/sampleBattery.csv).  It contains some data that looks like this:
+```
+battery name, cell id, color
+battery1,A20,red
+battery1,A21,white
+battery1,A22,blue
+battery2,,
+blue one,B100,blue
+blue one,B101,blue
+```
+Drag your downloaded file to **Drop CSV file** and all the column headers will appear on the right.
 
+###Create a Base URI
+Open **Options** and enter "http://data" in the "Base URI" field
+
+###Create some text fields
+Click on **+New** and create two text fields:
+* "Battery_"
+* "Cell_"
+
+These will be used in a moment to help name our battery and cell data.
+
+###Create a Transform
+Click on **+New** to create a transform:
+* Name: RmSpace
+* Type: Replace All
+* search: \s
+* replace _
+
+This will be used to change spaces to underscores in some of the incoming data.
+
+###Build the mapping
+Drag the columns, texts, and transform to the left until your screen looks like this:
+![](https://github.com/ge-semtk/semtk/blob/master/documentationFiles/SPARQLgraph%20battery%20map.jpg)
+`<image src="https://github.com/ge-semtk/semtk/blob/master/documentationFiles/SPARQLgraph battery map.jpg">`
+
+##Import the data
+Return to the **Import** tab.   The nodegroup will be populated from your query, and the data file will be populated from the **Mapping** tab activities.  You can simply hit the **Import** button.  
+
+Not return to the **Query** tab and hit the **Execute** button at the top.   Your data will appear at the bottom in the **Results** section.
+
+##Save
+Use Nodegroup->download to save your work.   The resulting json file can be dragged back onto the canvas, and the following will be restored:
+* connection to virtuoso
+* query
+* import mapping
+
+Your data, of course, is stored in virtuoso.  Remember that on the demo virtuoso server it is removed daily.
+
+##Explore import results
+
+Make sure that the **show namespace** button is checked when you hit the **Execute** button, and look carefully at the data that was returned. 
+
+Notice the following:
+* all data URIs start with "http://data", which you entered at the top of the **Map Input** tab.
+* the RmSpace transform has changed the spaces in the battery names before appending them to the Battery URIs
+* the ingestion service looked up the proper URIs for colors based on the short color name.  This was possible since Color was described by "must be one of" in SADL.   Notice that the prefixes on the URIs in the Color column correspond to the model, not the data.
+* there is a battery missing
+
+### Why is a battery missing
