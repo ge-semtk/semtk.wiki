@@ -32,7 +32,7 @@ $ sudo yum install -y apache-maven
 
 This will get everything:
 ```
-$ cd _SEMTK_
+$ cd SEMTK
 $ git clone https://github.com/ge-semtk/semtk.git
 ```
  
@@ -46,7 +46,7 @@ $ ./startSparqlgraphServices.sh
 
 ## Install pages on your server (might need sudo):
 ```
-$ ./updateWebapps.sh _WEBAPPS_
+$ ./updateWebapps.sh WEBAPPS
 ```
 
 ## Configuration
@@ -67,7 +67,7 @@ service : {
                 },
         },
 ```
-_WEBAPPS_ /sparqlForm/main-oss/sparqlformconfig.js :
+_WEBAPPS_/sparqlForm/main-oss/sparqlformconfig.js :
 ```
 services : {
                         "query" : {
@@ -111,7 +111,7 @@ url : "http://my.machine.ge.com/sparqlquery/sparqlQueryService/",
 ## Bonus: updating from github
 
 ```
-$ cd _SEMTK_
+$ cd SEMTK
 $ git pull
 
   ** Or if you have changed things and want to overwrite changes:**
@@ -122,7 +122,7 @@ $ chmod +x ./*.sh
 $ ./stopServices.sh
 $ mvn clean install -DskipTests
 $ ./startSparqlgraphServices.sh
-$ ./updateWebapps.sh _WEBAPPS_
+$ ./updateWebapps.sh WEBAPPS
 ```
 
 Unless the configuration files have changed on github, this will preserve your local configuration.
