@@ -108,7 +108,7 @@ url : "http://my.machine.ge.com/sparqlquery/sparqlQueryService/",
 
 [http://virtuoso.openlinksw.com/howto/](http://virtuoso.openlinksw.com/howto/)
  
-## Bonus: updating from github
+## Recipe: updating from github
 
 ```
 $ cd SEMTK
