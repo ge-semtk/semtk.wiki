@@ -1,3 +1,5 @@
+This page contains a tutorial that takes you through many of the main features of SPARQLgraph in 15 to 30 minutes.
+
 ## Bring up SPARQLgraph
 Start by opening the SPARQLgraph demo site in a new tab:
 [semtk.research.ge.com](http://semtk.research.ge.com/sparqlGraph/main-oss/sparqlGraph.html)
@@ -144,3 +146,10 @@ The ingestion process attempts to insert a representation of the entire nodegrou
 The Cell and Color were pruned from the nodegroup because there were no values to be found in the input data.
 
 You can verify that battery2 was indeed ingested by removing the Cell and Color nodes from the query by clicking the black boxes, and re-executing the query.
+
+## What next
+Although the instance of virtuoso running on the demo server is refreshed daily and not intended for long-term use, [SPARQLgraph](http://semtk.research.ge.com/sparqlGraph/main-oss/sparqlGraph.html) is maintained and available for public use.   
+
+A preferred way to use SPARQLgraph is to set up your own instance of Virtuoso, and use SPARQLgraph in place.  It's Javascript front end runs on your computer.   However, queries are performed through Java services running on the SPARQLgraph server, so your instance of Virtuoso must be visible from the public internet.
+
+If you would like to point SPARQLgraph at a private dataset, or if you would like to contribute to the project, you can clone this [repository](https://github.com/ge-semtk/semtk.git) and follow the [installation instructions](installation-instructions) to set up your own local copy of SPARQLgraph.
