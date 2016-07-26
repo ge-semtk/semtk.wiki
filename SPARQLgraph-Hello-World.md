@@ -152,4 +152,4 @@ Although the instance of virtuoso running on the demo server is refreshed daily 
 
 A preferred way to use SPARQLgraph is to set up your own instance of Virtuoso, and use SPARQLgraph in place.  It's Javascript front end runs on your computer.   However, queries are performed through Java services running on the SPARQLgraph server, so your instance of Virtuoso must be visible from the public internet.
 
-If you would like to point SPARQLgraph at a private dataset, or if you would like to contribute to the project, you can clone this [repository](https://github.com/ge-semtk/semtk.git) and follow the [installation instructions](installing) to set up your own local copy of SPARQLgraph.
+If you would like to point SPARQLgraph at a private dataset, or if you would like to contribute to the project, you can clone this [repository](https://github.com/ge-semtk/semtk.git) and follow the [installation instructions](Docs installing) to set up your own local copy of SPARQLgraph.
