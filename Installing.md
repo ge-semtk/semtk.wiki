@@ -123,7 +123,7 @@ $ chmod +x ./*.sh
 $ mvn clean install -DskipTests
 $ ./stopServices.sh
 $ ./startSparqlgraphServices.sh
-$ ./updateWebapps.sh WEBAPPS
+$ sudo ./updateWebapps.sh WEBAPPS
 ```
 
 Unless the configuration files have changed on github, this will preserve your local configuration.
