@@ -106,6 +106,7 @@ url : "http://my.machine.ge.com/sparqlquery/sparqlQueryService/",
 ``` 
 ## Bonus: installing virtuoso
 
+Virtuoso is available through OpenLink Software.   Installation instructions can be found on: 
 [http://virtuoso.openlinksw.com/howto/](http://virtuoso.openlinksw.com/howto/)
  
 ## Recipe: updating from github
