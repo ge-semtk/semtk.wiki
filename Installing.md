@@ -119,8 +119,8 @@ $ git pull
    $ git reset –hard origin/master
 
 $ chmod +x ./*.sh
-$ ./stopServices.sh
 $ mvn clean install -DskipTests
+$ ./stopServices.sh
 $ ./startSparqlgraphServices.sh
 $ ./updateWebapps.sh WEBAPPS
 ```
