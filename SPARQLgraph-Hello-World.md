@@ -131,10 +131,16 @@ Your data, of course, is stored in virtuoso.  Remember that on the demo virtuoso
 
 Make sure that the **show namespace** button is checked when you hit the **Execute** button, and look carefully at the data that was returned. 
 
-Notice the following:
+The following highlight important ingestion features:
 * all data URIs start with "http://data", which you entered at the top of the **Map Input** tab.
-* the RmSpace transform has changed the spaces in the battery names before appending them to the Battery URIs
+* the RmSpace transform has changed the spaces in the battery name "battery one" before using it in the Battery URI.
 * the ingestion service looked up the proper URIs for colors based on the short color name.  This was possible since Color was described by "must be one of" in SADL.   Notice that the prefixes on the URIs in the Color column correspond to the model, not the data.
-* there is a battery missing
+* battery2 does not show up in the query results
 
 ### Why is a battery missing
+The ingestion process attempts to insert a representation of the entire nodegroup shown on the **Query** tab for each line of input data.   However, when empty cells are found in the input data, triples are not generated.   If a sub-tree has no triples, then it is pruned before the SPARQL INSERT query.  This is what happened to battery2.   Since there is no cell or color, only two triples were generated:
+* "https://data/Battery_battery2" is a http://kdl.ge.com/batterydemo#Battery
+* "https://data/Battery_battery2" name "battery2"
+The Cell and Color were pruned from the nodegroup because there were no values to be found in the input data.
+
+You can verify that battery2 was indeed ingested by removing the Cell and Color nodes from the query by clicking the black boxes, and re-executing the query.
