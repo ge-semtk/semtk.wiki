@@ -1,15 +1,15 @@
-# Installing SPARQLgraph & SPARQLform on a web server
+# Installing SPARQLgraph & SPARQLform on a LINUX server
 
-This document should get the webapps running on your web server.
+This document should get the web apps and services running on your web server.
 It presumes LINUX, but should easily translate to other web servers.
  
 ## Set up directories
 
-You should have a semtk folder, referred to herein as SEMTK.
+You should have a semtk folder, referred to herein as _SEMTK_.
 
-Your web server should have a webapps folder, referred to herein as WEBAPPS.
+Your web server should have a webapps folder, referred to herein as _WEBAPPS_.
  
-## Need to install GIT?
+## If you need to install GIT
 
 This might work for you
 ```
@@ -18,7 +18,7 @@ $ git config user.name “Your Name”
 $ git config user.email “You@email.com”`
 ```
  
-## Need to install Maven?
+## If you need to install Maven
 
 This might work for you
 
@@ -32,7 +32,7 @@ $ sudo yum install -y apache-maven
 
 This will get everything:
 ```
-$ cd SEMTK
+$ cd _SEMTK_
 $ git clone https://github.com/ge-semtk/semtk.git
 ```
  
@@ -46,7 +46,7 @@ $ ./startSparqlgraphServices.sh
 
 ## Install pages on your server (might need sudo):
 ```
-$ ./updateWebapps.sh WEBAPPS
+$ ./updateWebapps.sh _WEBAPPS_
 ```
 
 ## Configuration
@@ -55,7 +55,7 @@ SPARQLgraph and SPARQLform use two services, which run on ports 12050 and 12091.
 
 You must change two configuration files so that they point to your machine:
 
-WEBAPPS/sparqlGraph/main-oss/sparqlgraphconfigOss.js :
+_WEBAPPS_/sparqlGraph/main-oss/sparqlgraphconfigOss.js :
 ```
 service : {
                 ingestion :{
@@ -67,7 +67,7 @@ service : {
                 },
         },
 ```
-WEBAPPS /sparqlForm/main-oss/sparqlformconfig.js :
+_WEBAPPS_ /sparqlForm/main-oss/sparqlformconfig.js :
 ```
 services : {
                         "query" : {
@@ -111,18 +111,18 @@ url : "http://my.machine.ge.com/sparqlquery/sparqlQueryService/",
 ## Bonus: updating from github
 
 ```
-$ cd SEMTK
+$ cd _SEMTK_
 $ git pull
 
   ** Or if you have changed things and want to overwrite changes:**
    $ git fetch –all
    $ git reset –hard origin/master
 
-
+$ chmod +x ./*.sh
 $ ./stopServices.sh
 $ mvn clean install -DskipTests
 $ ./startSparqlgraphServices.sh
-$ ./updateWebapps.sh WEBAPPS
+$ ./updateWebapps.sh _WEBAPPS_
 ```
 
 Unless the configuration files have changed on github, this will preserve your local configuration.
