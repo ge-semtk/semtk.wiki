@@ -131,4 +131,20 @@ The results of the query are returned in one of three formats.
 
 ## /sparqlQueryService/uploadOwl
 
+The UploadOwl operation inserts an owl file into the triple store. Unlike the other endpoints described, uploadOwl takes a collection of individual arguments as opposed to a JSON object.
 
+```
+* **serverAndPort** 
+* **serverType** 
+* **dataset** 
+* **user** 
+* **password**
+* **owlFile**
+```
+
+* **serverAndPort** is the colon-separated server and port information for the triple store to target. For example: http://fakeServer:2420
+* **serverType** is a string representing the type of triple store server in use. This value is used to determine how to format requests to the server. Currently, VIRTUOSO and FUSEKI are supported values.
+* **dataset** is the name of the graph to operate on.
+* **user** is the user name to use when altering the triple store contents. If none is set, please make this value blank.
+* **password** is the password to use when altering the triple store contents. If none is set, please make this value blank.
+* **owlFile** is the owl file to be processed. 
