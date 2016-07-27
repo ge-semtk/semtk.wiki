@@ -134,12 +134,22 @@ The results of the query are returned in one of three formats.
 The UploadOwl operation inserts an owl file into the triple store. Unlike the other endpoints described, uploadOwl takes a collection of individual arguments as opposed to a JSON object.
 
 ```
-* **serverAndPort** 
-* **serverType** 
-* **dataset** 
-* **user** 
-* **password**
-* **owlFile**
+serverAndPort
+```
+```
+serverType
+```
+```
+dataset
+```
+```
+user
+```
+```
+password
+```
+```
+owlFile
 ```
 
 * **serverAndPort** is the colon-separated server and port information for the triple store to target. For example: http://fakeServer:2420
