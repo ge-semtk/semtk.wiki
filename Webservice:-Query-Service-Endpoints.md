@@ -84,8 +84,11 @@ The Query operation performs a SPARQL query against the named graph.
   "serverType": "string"
 }
 ```
-
-
+* **dataset** is the name of the graph to operate on.
+* **query** is the SPARQL query to run.
+* **resultType** is the expected format in which to return the query result. Please see the list below for details. 
+* **serverAndPort** is the colon-separated server and port information for the triple store to target. For example: http://fakeServer:2420
+* **serverType** is a string representing the type of triple store server in use. This value is used to determine how to format requests to the server. Currently, VIRTUOSO and FUSEKI are supported values.
 
 The results of the query are returned in one of three formats. 
 
@@ -97,6 +100,34 @@ The results of the query are returned in one of three formats.
 
 ## /sparqlQueryService/queryAuth
 
+The QueryAuth operation performs a SPARQL query against the named graph. This is expected to be used in cases where the operation requires authorization to complete. Examples of these operations are: INSERT, DELETE, CLEAR.
+```
+{
+  "dataset": "string",
+  "password": "string",
+  "query": "string",
+  "resultType": "string",
+  "serverAndPort": "string",
+  "serverType": "string",
+  "user": "string"
+}
+```
+
+* **dataset** is the name of the graph to operate on.
+* **password** is the password to use when altering the triple store contents. If none is set, please make this value blank.
+* **query** is the SPARQL query to run.
+* **resultType** is the expected format in which to return the query result. Please see the list below for details. 
+* **serverAndPort** is the colon-separated server and port information for the triple store to target. For example: http://fakeServer:2420
+* **serverType** is a string representing the type of triple store server in use. This value is used to determine how to format requests to the server. Currently, VIRTUOSO and FUSEKI are supported values.
+* **user** is the user name to use when altering the triple store contents. If none is set, please make this value blank.
+
+The results of the query are returned in one of three formats. 
+
+1. **Simple Result Set:** used in the event the operation encounters an error
+
+2. **Table Result Set:** used in the event the operation requested a SELECT query and did not result in an error.
+
+3. **Nodegroup Result Set:** used when the event requested a CONSTRUCT query and did not result in an error. 
 
 ## /sparqlQueryService/uploadOwl
 
