@@ -22,4 +22,4 @@ The tool is designed for triple-stores with an ontology-based model.   We use [S
 
 It uses a modified [A* path-finding algorithm](https://en.wikipedia.org/wiki/A*_search_algorithm) to make query-generation simple.
 
-The front end is Javascript, while the ingestion and querying are performed via JAVA services.
+The front end is Javascript, while the ingestion and querying are performed via JAVA services. 
