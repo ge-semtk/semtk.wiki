@@ -6,9 +6,9 @@ It is composed of two main parts:
 * **SemTk Java library** - the java used to build the back-end services.  It has it's own API for other uses.
 
 ## See the tool in action
-The tool is hosted on [semtk.research.ge.com](semtk.research.ge.com) 
+The tool is hosted on our [AWS demo site](http://i3-p-semtk-174288846.us-east-1.elb.amazonaws.com).
 
-`Public access is coming soon - Currently available only inside the GE Intranet`
+`Simpler URL coming soon: semtk.research.ge.com`
 
 and try out the ["Hello World" demo](hello-world-sparqlgraph)
 
