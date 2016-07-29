@@ -22,6 +22,8 @@ Likewise the constraint dialog could
 ###Advanced Graphics on the Query Canvas
 The query canvas has been an awesome rapid prototype based on [dracula graph](https://github.com/strathausen/dracula) but its functionality is somewhat limited.   It could be improved or swapped out with another graphics package.   Some things it might do:
 * zoom in and out
+* auto layout / save layout
+* look more cool
 
 ###Beyond SELECT DISTINCT Queries
 SPARQLgraph currently generates "SELECT DISTINCT" queries on the query page, and "INSERT" queries when importing.  Other SPARQL queries such as DELETE could be supported
