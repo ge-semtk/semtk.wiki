@@ -6,7 +6,7 @@ It is composed of two main parts:
 * **SemTk Java library** - the java used to build the back-end services.  It has it's own API for other uses.
 
 ## See the tool in action
-The tool is hosted on our [AWS demo site](http://i3-p-semtk-174288846.us-east-1.elb.amazonaws.com).
+The tool is hosted on our [semtk.research.ge.com](http://semtk.research.ge.com).
 
 `Simpler URL coming soon: semtk.research.ge.com`
 
