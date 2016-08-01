@@ -8,9 +8,7 @@ It is composed of two main parts:
 ## See the tool in action
 The tool is hosted on our [semtk.research.ge.com](http://semtk.research.ge.com).
 
-`Simpler URL coming soon: semtk.research.ge.com`
-
-and try out the ["Hello World" demo](hello-world-sparqlgraph)
+Try out the ["Hello World" demo](hello-world-sparqlgraph)
 
 ## Key Features
 SPARQLgraph is a web application that enables drag-and-drop:
