@@ -24,6 +24,8 @@ The Ingestion Service supports both a direct mode (which inserts each record ind
 
 The format for the Json template will be presented in a later entry. 
 
+More information on the Ingestion Service can be found [here](/ge-semtk/semtk/wiki/Webservice:-Ingestion-Service-Endpoints)
+
 #Results Service
 
 The Results Service was introduced a response to nonuniform running times for various operations. Making these operations asynchronous allowed us to avoid trying to guess timeout values that would be useful while not extreme. The results service was originally intended to allow the writing of results to a cache when an operation was completed. A requester could then look up results by an ID. 
