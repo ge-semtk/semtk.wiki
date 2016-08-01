@@ -11,7 +11,7 @@ The tool is hosted on our [semtk.research.ge.com](http://semtk.research.ge.com).
 Try out the ["Hello World" demo](hello-world-sparqlgraph)
 
 ## Key Features
-SPARQLgraph is a web application that enables drag-and-drop:
+SPARQLgraph is a web application that enables drag-and-drop: 
 * SPARQL query generation (SELECT DISTINCT)
 * Execution of the queries (Supports Virtuoso.  Other SPARQL 1.1 endpoints should be easy to add).
 * Drag-and-drop ingestion of .csv files
