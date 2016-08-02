@@ -1,0 +1,15 @@
+The ingestion process reads strings from a data source such as CSV or ODBC, and translates them into valid text in a SPARQL INSERT statement.   In general, strings are parsed with standard Java parsing functions and then written into the query string.  This is considerably more flexible than accepting only valid SPARQL values.
+
+Data conversion is focused on URIs and [W3C xsd primitive data types](https://www.w3.org/TR/xmlschema11-2/#built-in-primitive-datatypes).  The following describe how each is parsed and ingested.
+
+## URIs
+
+The SPARQLgraph ingestion front end will add a prefix from the "Base URI" field, or "belmont/generateSparqlInsert" if none is specified.
+
+### Enumerated URIs
+
+If a URI is being assigned to an instance of a Class that is specified by "owl:oneOf" (SADL "must be one of"), then input strings may be either the entire URL or case-sensitive local prefix.   Local prefixes will be changed to the matching full URI by the ingestion service.
+
+## xsd:date
+
+## xsd:dateTime
