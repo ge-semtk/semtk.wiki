@@ -34,5 +34,8 @@ SPARQLgraph currently only supports tree-like node groups with no circular conne
 ###Multiple SPARQL Endpoints and domains
 Currently, the File->Load dialog and "Domain" parameter select a single SPARQL endpoint and a single URI prefix in which to constrain path-finding and full class display.   The toolset will gain much power when these restrictions are lifted.
 
+###SPARQLform
+* "Nodegroup" json format is different.  Make interoperable with SPARQLgraph
+
 ###Role-based Security
 Underlying triple stores like Virtuoso provide a security model, but SPARQLgraph does not yet provide the tools to enforce it.   Virtuoso passwords are stored openly in the JSON that is passed to services and downloaded in a nodegroup.
