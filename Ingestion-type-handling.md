@@ -21,3 +21,6 @@ Boolean values are parsed with Java [Boolean.parseBoolean](https://docs.oracle.c
 ### xsd:date
 
 ### xsd:dateTime
+
+During ingestion, all xsd:dateTime values are translated into a SPARQL INSERT query using the [ISO_OFFSET_DATE_TIME] (https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_OFFSET_DATE_TIME) format.
+
