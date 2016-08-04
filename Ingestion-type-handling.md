@@ -16,19 +16,19 @@ If a URI is being assigned to an instance of a Class that is specified by "owl:o
 
 Boolean values are parsed with Java [Boolean.parseBoolean](https://docs.oracle.com/javase/7/docs/api/java/lang/Boolean.html#parseBoolean(java.lang.String))
 
-## Dates and Times
+## xsd:date
 
-### xsd:date
-
-### xsd:dateTime
+## xsd:dateTime
 
 During ingestion, all xsd:dateTime values are translated into a SPARQL INSERT query using the [ISO_OFFSET_DATE_TIME] (https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_OFFSET_DATE_TIME) format.
 
-**To ingest dateTimes with timezone**, this is the only format recognized.  
+###To ingest dateTimes with timezone
+[ISO_OFFSET_DATE_TIME] (https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_OFFSET_DATE_TIME) is the only format recognized.  
 
-* **2011-12-03T10:15:30+01:00**
+* **yyyy-dd-MMTHH:mm:ss+01:00**
 
-**To ingest dateTimes without timezone**, the following formatters are then tried in order, using Java [LocalDateTime.parse(date, formatter)](https://docs.oracle.com/javase/8/docs/api/java/time/LocalDateTime.html#parse-java.lang.CharSequence-java.time.format.DateTimeFormatter-):
+###To ingest dateTimes without timezone
+The following formatters are then tried in order, using Java [LocalDateTime.parse(date, formatter)](https://docs.oracle.com/javase/8/docs/api/java/time/LocalDateTime.html#parse-java.lang.CharSequence-java.time.format.DateTimeFormatter-):
 
 * **MM/dd/yyyy HH:mm:ss**
 
