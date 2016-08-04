@@ -22,13 +22,13 @@ Boolean values are parsed with Java [Boolean.parseBoolean](https://docs.oracle.c
 
 ### xsd:dateTime
 
-During ingestion, all xsd:dateTime values are translated into a SPARQL INSERT query using the [ISO_OFFSET_DATE_TIME] (https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_OFFSET_DATE_TIME) format:
-
-* **2011-12-03T10:15:30+01:00**
+During ingestion, all xsd:dateTime values are translated into a SPARQL INSERT query using the [ISO_OFFSET_DATE_TIME] (https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_OFFSET_DATE_TIME) format.
 
 **To ingest dateTimes with timezone**, this is the only format recognized.  
 
-**To ingest dateTimes without timezone**, the following formatters are tried in order, using Java [LocalDateTime.parse(date, formatter)](https://docs.oracle.com/javase/8/docs/api/java/time/LocalDateTime.html#parse-java.lang.CharSequence-java.time.format.DateTimeFormatter-):
+* **2011-12-03T10:15:30+01:00**
+
+**To ingest dateTimes without timezone**, the following formatters are then tried in order, using Java [LocalDateTime.parse(date, formatter)](https://docs.oracle.com/javase/8/docs/api/java/time/LocalDateTime.html#parse-java.lang.CharSequence-java.time.format.DateTimeFormatter-):
 
 * **MM/dd/yyyy HH:mm:ss**
 
