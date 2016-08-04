@@ -12,9 +12,43 @@ If a URI is being assigned to an instance of a Class that is specified by "owl:o
 
 ## Non-date primitive types
 
-### boolean
 
-Boolean values are parsed with Java [Boolean.parseBoolean](https://docs.oracle.com/javase/7/docs/api/java/lang/Boolean.html#parseBoolean(java.lang.String))
+boolean:
+* Java [Boolean.parseBoolean](https://docs.oracle.com/javase/7/docs/api/java/lang/Boolean.html#parseBoolean(java.lang.String))
+
+decimal, double:
+* Java [Double.parseDouble](https://docs.oracle.com/javase/7/docs/api/java/lang/Double.html#parseDouble(java.lang.String))
+
+duration:
+* Java [Duration.parse](https://docs.oracle.com/javase/7/docs/api/java/lang/Duration.html#parse(java.lang.String))
+
+float:
+* Java [Float.parseFloat](https://docs.oracle.com/javase/7/docs/api/java/lang/Float.html#parseFloat(java.lang.String))
+
+int, integer, negativeInteger, nonNegativeInteger, positiveInteger, nonPositiveInteger:
+* Java [Integer.parseInt](https://docs.oracle.com/javase/7/docs/api/java/lang/Integer.html#parseInt(java.lang.String))
+
+long:
+* Java [Boolean.parseBoolean](https://docs.oracle.com/javase/7/docs/api/java/lang/Boolean.html#parseBoolean(java.lang.String))
+
+unsignedByte:
+* Java [Byte.parseByte](https://docs.oracle.com/javase/7/docs/api/java/lang/Byte.html#parseByte(java.lang.String))
+
+unsignedInt:
+* Java [Integer.parseUnsignedInt](https://docs.oracle.com/javase/7/docs/api/java/lang/Integer.html#parseUnsignedInt(java.lang.String))
+
+## Simpler date and time related types
+time:
+* Java Time.parse
+
+gYearMonth:
+* **"YYYY-MM"**
+
+gYear:
+* **"YYYY"**
+
+gMonthDay:
+* **"MM-dd"**
 
 ## xsd:date
 During ingestion, all xsd:date values are translated into a SPARQL INSERT query using the [ISO_LOCAL_DATE_TIME] (https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_LOCAL_TIME) format: **"10:15:30"**.
