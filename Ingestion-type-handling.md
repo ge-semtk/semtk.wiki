@@ -10,10 +10,14 @@ The SPARQLgraph ingestion front end will add a prefix from the "Base URI" field,
 
 If a URI is being assigned to an instance of a Class that is specified by "owl:oneOf" (SADL "must be one of"), then input strings may be either the entire URL or case-sensitive local prefix.   Local prefixes will be changed to the matching full URI by the ingestion service.
 
-## boolean
+## Non-date primitive types
+
+### boolean
 
 Boolean values are parsed with Java [Boolean.parseBoolean](https://docs.oracle.com/javase/7/docs/api/java/lang/Boolean.html#parseBoolean(java.lang.String))
 
-## xsd:date
+## Dates and Times
 
-## xsd:dateTime
+### xsd:date
+
+### xsd:dateTime
