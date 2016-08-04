@@ -32,5 +32,5 @@ During ingestion, all xsd:dateTime values are translated into a SPARQL INSERT qu
 
 * **MM/dd/yyyy HH:mm:ss**
 
-If these fail, all [xsd:date](#xsddate) formats are tried.  If successful, the date is inserted as a dateTime with no timezone and hours, minutes, seconds set to 0.
+**To ingest plain date as a dateTime**, all [xsd:date](#xsddate) formats are tried next.  If successful, the date is inserted as a dateTime with no timezone and hours, minutes, seconds set to 0.
 
