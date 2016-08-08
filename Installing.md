@@ -121,7 +121,7 @@ $ git pull
 
 $ chmod +x ./*.sh
 $ mvn clean install -DskipTests
-$ ./stopServices.sh
+$ ./stopSparqlgraphServices.sh
 $ ./startSparqlgraphServices.sh
 $ sudo ./updateWebapps.sh WEBAPPS
 ```
