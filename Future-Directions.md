@@ -34,6 +34,15 @@ SPARQLgraph currently only supports tree-like node groups with no circular conne
 ###Multiple SPARQL Endpoints and domains
 Currently, the File->Load dialog and "Domain" parameter select a single SPARQL endpoint and a single URI prefix in which to constrain path-finding and full class display.   The toolset will gain much power when these restrictions are lifted.
 
+###Inferred Models / Reasoners
+When a model is loaded (in the left pane) this is done with a series of SPARQL queries over classes, properties, domains, ranges, etc.  Turn on a reasoner and infer model information.
+
+###Show Class Restrictions
+The left pane showing a model does not reflect restrictions such as cardinality, and they are not taken into account when queries are generated.   This information could be loaded via another SPARQL query during the load process.  It could then be stored in the OntologyInfo, displayed, and referenced during query-generation.
+
+###Editing the Model
+The graphical tree representation of the model in the left pane could be expanded from read-only to read-write, so that the model could be built and edited inside SPARQLgraph.   Challenges include writing a SADL file--if that was the source of the model, writing the new model back to owl and to the triple store, and determining what subset of owl would be supported with this graphical interface.
+
 ###SPARQLform
 * "Nodegroup" json format is different.  Make interoperable with SPARQLgraph
 
