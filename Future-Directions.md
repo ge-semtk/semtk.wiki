@@ -19,6 +19,10 @@ Likewise the constraint dialog could
 * perform syntax checking to prevent query errors
 * improve suggest values when there are hundreds of options by providing a search or down-select
 
+###Update Queries when Model Changes
+When a nodegroup representing an existing query is dragged onto the canvas, it presumes that query is still valid against the model.   If the model has changed, the current behavior is undefined (i.e. look for exceptions on your console window!)
+The desired behavior is that sections of the query which no longer match the model would be highlighted so that a user could easily look over the query and correct it to match the new model.   Further, SPARQLgraph could look through the new model and suggest changes.
+
 ###Advanced Graphics on the Query Canvas
 The query canvas has been an awesome rapid prototype based on [dracula graph](https://github.com/strathausen/dracula) but its functionality is somewhat limited.   It could be improved or swapped out with another graphics package.   Some things it might do:
 * zoom in and out
