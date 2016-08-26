@@ -1,13 +1,12 @@
 # SemTk
 
-<code>
-See the tool in action
-at [semtk.research.ge.com](http://semtk.research.ge.com).
+
+###See the tool in action
+at
+<code> [semtk.research.ge.com](http://semtk.research.ge.com).
 </code>
 
-<code>
 Try out the ["Hello World" demo](hello-world-sparqlgraph)
-</code>
 
 The Semantics Toolkit (SemTk) is a research project of the Knowledge Discovery Lab at [GE Global Research](http://www.geglobalresearch.com) in [Niskayuna NY](https://en.wikipedia.org/wiki/Niskayuna,_New_York).
 
