@@ -2,7 +2,7 @@
 
 <code>
 See the tool in action
-The tool is hosted on our [semtk.research.ge.com](http://semtk.research.ge.com).
+at [semtk.research.ge.com](http://semtk.research.ge.com).
 </code>
 
 <code>
