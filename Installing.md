@@ -127,3 +127,19 @@ $ sudo ./updateWebapps.sh WEBAPPS
 ```
 
 Unless the configuration files have changed on github, this will preserve your local configuration.
+
+## Bonus: Docker support
+
+Some of the modules in semTK contain scripts that allow those modules to be containerized using Docker. A containerized module would contain a Dockerfile in its directory.
+For back-end services a Docker image can only be built after the jar for that service has been built.
+The following is a description of typical Docker-related scripts:
+* env.sh - defines environment variables used by other scripts
+* build.sh - builds the Docker image
+* run.sh - runs this service in a Docker container
+* logs.sh - shows Docker container logs
+* stop.sh - stops and removes the Docker container
+* push.sh - pushes the image to a Docker registry
+* pull.sh - pulls the image from a Docker registry
+* status.sh - shows whether a Docker container is present and its status
+* bash.sh - opens a bash shell into the Docker container while it is running
+* entrypoint.sh - script that gets embedded in the Docker image, meant for execution inside the container only for starting the service
