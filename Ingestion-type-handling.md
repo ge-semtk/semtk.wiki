@@ -7,15 +7,19 @@ Data conversion is focused on URIs and [W3C xsd primitive data types](https://ww
 ### Valid URIs
 
 To be ingested as a URI, a string must pass these validations:
+
 - the Java URL(uri) constructor must succeed without throwing an exception
+
 - the first character of the local fragment must match [a-zA-Z0-9]
 
 ### Prefixing
 First note that an ingestion template may use a text field ending in "#" to add a prefix to ingested data.
 
 After the entire URI value is built, if it contains no prefix (i.e. if the URI does not contain "#") 
-1) **Enumerated ** - If a URI is being assigned to an instance of a Class that is specified by "owl:oneOf" (SADL "must be one of"), then input strings may be either the entire URL or case-sensitive local prefix.   Local prefixes will be changed to the matching full URI by the ingestion service.
+1) **Enumerated** - If a URI is being assigned to an instance of a Class that is specified by "owl:oneOf" (SADL "must be one of"), then input strings may be either the entire URL or case-sensitive local prefix.   Local prefixes will be changed to the matching full URI by the ingestion service.
+
 2) **BaseURI** - otherwise if the "Base URI" field is blank, it is prepended along with a "#"
+
 3) **Default** - otherwise "belmont/generateSparqlInsert#" will be prepended.
 
 ## xsd:date
