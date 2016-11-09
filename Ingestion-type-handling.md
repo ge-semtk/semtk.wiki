@@ -6,6 +6,12 @@ Data conversion is focused on URIs and [W3C xsd primitive data types](https://ww
 
 The SPARQLgraph ingestion front end will add a prefix from the "Base URI" field, or "belmont/generateSparqlInsert" if none is specified.
 
+### Valid URIs
+
+To be ingested as a URI, a string must pass these validations:
+- the Java URL(uri) constructor must succeed without throwing an exception
+- the first character of the local fragment must match [a-zA-Z0-9]
+
 ### Enumerated URIs
 
 If a URI is being assigned to an instance of a Class that is specified by "owl:oneOf" (SADL "must be one of"), then input strings may be either the entire URL or case-sensitive local prefix.   Local prefixes will be changed to the matching full URI by the ingestion service.
