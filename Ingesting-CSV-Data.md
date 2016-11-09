@@ -1,4 +1,8 @@
-"""This page is in progress"""
+'''
+This page is in progress
+'''
+# Type checking
+Types are checked against the owl model as specified [here]()
 
 # Transforms
 Transforms may be dropped onto individual columns in order to clean up input data.
