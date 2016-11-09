@@ -4,7 +4,17 @@ This page is in progress
 `
 
 # Type checking
-Types are checked against the owl model as specified [here](Ingestion-type-handling)
+
+Ingestion template rows that are named in **?Bold_with_question_mark** are URI's corresponding to a box on the query tab.  Other rows are properties.
+
+After the row is processed and a value is assembled, the type is checked against the owl model as specified [here](Ingestion-type-handling)
+
+# Text
+
+Text may be created and dragged into a row in any position.  
+`
+Note the special case where the first text field in a URI row contains "#".  This will become the URI prefix.
+'
 
 # Transforms
 Transforms may be dropped onto individual columns in order to clean up input data.
