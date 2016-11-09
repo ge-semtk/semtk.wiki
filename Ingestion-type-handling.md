@@ -4,17 +4,19 @@ Data conversion is focused on URIs and [W3C xsd primitive data types](https://ww
 
 ## URIs
 
-The SPARQLgraph ingestion front end will add a prefix from the "Base URI" field, or "belmont/generateSparqlInsert" if none is specified.
-
 ### Valid URIs
 
 To be ingested as a URI, a string must pass these validations:
 - the Java URL(uri) constructor must succeed without throwing an exception
 - the first character of the local fragment must match [a-zA-Z0-9]
 
-### Enumerated URIs
+### Prefixing
+First note that an ingestion template may use a text field ending in "#" to add a prefix to ingested data.
 
-If a URI is being assigned to an instance of a Class that is specified by "owl:oneOf" (SADL "must be one of"), then input strings may be either the entire URL or case-sensitive local prefix.   Local prefixes will be changed to the matching full URI by the ingestion service.
+After the entire URI value is built, if it contains no prefix (i.e. if the URI does not contain "#") 
+1) **Enumerated **- If a URI is being assigned to an instance of a Class that is specified by "owl:oneOf" (SADL "must be one of"), then input strings may be either the entire URL or case-sensitive local prefix.   Local prefixes will be changed to the matching full URI by the ingestion service.
+2) **BaseURI** - otherwise if the "Base URI" field is blank, it is prepended along with a "#"
+3) **Default** - otherwise "belmont/generateSparqlInsert#" will be prepended.
 
 ## xsd:date
 During ingestion, all xsd:date values are translated into a SPARQL INSERT query using the [ISO_LOCAL_DATE_TIME] (https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_LOCAL_TIME) format: **"10:15:30"**.
