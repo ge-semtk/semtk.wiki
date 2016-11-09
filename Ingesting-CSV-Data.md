@@ -12,9 +12,9 @@ After the row is processed and a value is assembled, the type is checked against
 # Text
 
 Text may be created and dragged into a row in any position.  
-`
+```
 Note the special case where the first text field in a URI row contains "#".  This will become the URI prefix.
-`
+```
 
 # Transforms
 Transforms may be dropped onto individual columns in order to clean up input data.
