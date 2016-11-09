@@ -1,6 +1,12 @@
 # Transforms
+Transforms may be dropped onto individual columns in order to clean up input data.
 
 ## Hash
+Applies SHA-1 hash. 
+
+This is meant to allow long text fields to be converted into a legal URI in a repeatable way such that different loads might access the same URI.   
+
+A 'z' is prepended to the hash as a convenience such that the resulting string will always begin with a letter and can be used as a URI.
 
 ## Replace All
 
