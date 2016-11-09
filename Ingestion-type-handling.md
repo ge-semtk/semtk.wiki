@@ -19,7 +19,7 @@ After the entire URI value is built, if it contains no prefix (i.e. if the URI d
 
 1) **Enumerated** - If a URI is being assigned to an instance of a Class that is specified by "owl:oneOf" (SADL "must be one of"), then input strings may be either the entire URL or case-sensitive local prefix.   Local prefixes will be changed to the matching full URI by the ingestion service.
 
-2) **BaseURI** - otherwise if the "Base URI" field is blank, it is prepended along with a "#"
+2) **BaseURI** - otherwise if the "Base URI" field is specified, it is prepended along with a "#"
 
 3) **Default** - otherwise "belmont/generateSparqlInsert#" will be prepended.
 
