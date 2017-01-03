@@ -11,7 +11,7 @@ The SPARQLgraph demo site includes a running instance of [Virtuoso](http://virtu
 
 Connect SPARQLgraph to the demo virtuoso server by pulling the File->Load menu.
 
-![](https://github.com/ge-semtk/semtk/blob/master/documentationFiles/SPARQLgraph%20load.jpg)
+![](documentationFiles/SPARQLgraph%20load.jpg)
 
 Enter these values
 * **Name: "Batteries"** or some related name
