@@ -11,7 +11,7 @@ The SPARQLgraph demo site includes a running instance of [Virtuoso](http://virtu
 
 Connect SPARQLgraph to the demo virtuoso server by pulling the File->Load menu.
 
-![](documentationFiles/SPARQLgraph%20load.jpg)
+![](../raw/master/documentationFiles/SPARQLgraph%20load.jpg)
 
 Enter these values
 * **Name: "Batteries"** or some related name
@@ -33,7 +33,7 @@ This means you have no model loaded yet.
 
 SPARQLgraph depends on your data being modeled.  We love [SADL](sadl.sourceforge.net), but you can use OWL.
 
-Our [sampleBattery.sadl](../blob/master/documentationFiles/sampleBattery.sadl) file looks like this:
+Our [sampleBattery.sadl](../raw/master/documentationFiles/sampleBattery.sadl) file looks like this:
 ```
 uri "http://kdl.ge.com/batterydemo" alias changeme version "$Revision:$ Last modified on   $Date:$". 
 
@@ -48,12 +48,12 @@ Battery is a class,
 	described by cell with values of type Cell.	 
 ```
 
-This SADL is compiled into an OWL model file.  A copy can be found in [sampleBattery.owl](http://www.github.com/ge-semtk/semtk/blob/master/documentationFiles/sampleBattery.owl)
+This SADL is compiled into an OWL model file.  A copy can be found in [sampleBattery.owl](../raw/master/documentationFiles/sampleBattery.owl)
 
 To load this model:
-* download [sampleBattery.owl](http://www.github.com/ge-semtk/semtk/blob/master/documentationFiles/sampleBattery.owl)
+* download [sampleBattery.owl](../raw/master/documentationFiles/sampleBattery.owl)
 * open the "Import" tab in SPARQLgraph
-![](https://github.com/ge-semtk/semtk/blob/master/documentationFiles/SPARQLgraph%20battery%20import.jpg)
+![](../raw/master/documentationFiles/SPARQLgraph%20battery%20import.jpg)
 Continue:
 * open "Graph Tools"
 * drag the file to "Drop OWL file"
@@ -76,11 +76,11 @@ Click on each of these, and hit **Submit**
 If you accidentally click "?Battery : Cell" or "?Cell : color" and create new nodes, simply click the black **x** to clear them.
 
 All of these have been added to a "Select distinct" query.  When you hit the **Execute** button, you'll see that that results are empty.  No data has been loaded yet.  The **Query** section will show the text of the query generated.
-![](https://github.com/ge-semtk/semtk/blob/master/documentationFiles/SPARQLgraph%20battery%20query.jpg)
+![](../raw/master/documentationFiles/SPARQLgraph%20battery%20query.jpg)
 ##Load data
 Now go to the **Map Input** tab to begin loading data.  Notice that there is a row on the left for each possible value that could be loaded into the nodegroup you created on the **Query** tab.
 
-Download [sampleBattery.csv](http://www.github.com/ge-semtk/semtk/blob/master/documentationFiles/sampleBattery.csv).  It contains some data that looks like this:
+Download [sampleBattery.csv](../raw/master/documentationFiles/sampleBattery.csv).  It contains some data that looks like this:
 ```
 battery name, cell id, color
 battery1,A20,red
@@ -113,8 +113,8 @@ This will be used to change spaces to underscores in some of the incoming data.
 
 ###Build the mapping
 Drag the columns, texts, and transform to the left until your screen looks like this:
-![](https://github.com/ge-semtk/semtk/blob/master/documentationFiles/SPARQLgraph%20battery%20map.jpg)
-`<image src="https://github.com/ge-semtk/semtk/blob/master/documentationFiles/SPARQLgraph battery map.jpg">`
+![](../raw/master/documentationFiles/SPARQLgraph%20battery%20map.jpg)
+`<image src="../raw/master/documentationFiles/SPARQLgraph battery map.jpg">`
 
 ##Import the data
 Return to the **Import** tab.   The nodegroup will be populated from your query, and the data file will be populated from the **Mapping** tab activities.  You can simply hit the **Import** button.  
