@@ -33,7 +33,7 @@ This means you have no model loaded yet.
 
 SPARQLgraph depends on your data being modeled.  We love [SADL](sadl.sourceforge.net), but you can use OWL.
 
-Our [sampleBattery.sadl](../master/documentationFiles/sampleBattery.sadl) file looks like this:
+Our [sampleBattery.sadl](../blob/master/documentationFiles/sampleBattery.sadl) file looks like this:
 ```
 uri "http://kdl.ge.com/batterydemo" alias changeme version "$Revision:$ Last modified on   $Date:$". 
 
