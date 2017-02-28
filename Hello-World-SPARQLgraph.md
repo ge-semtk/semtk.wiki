@@ -64,7 +64,7 @@ Now a **Reload** button will appear.  Press it and go back to the query tab.
 ##Build a simple query
 Back on the query tab, hit the **Expand** button or click through the tree to open and close items.  You'll see the model that you just uploaded.
 
-Drag **Battery** to the canvas on the right.   Drag **Color**.   Separate the boxes so you can see them all clearly.  You'll notice that path-finding determined that the only path from **Cell** to **Color** passed through **Battery** so that class was added to the query.
+Drag **Battery** to the canvas on the right.   Drag **Color**.   Separate the boxes so you can see them all clearly.  You'll notice that path-finding determined that the only path from **Battery** to **Color** passed through **Cell** so that class was added to the query.
 
 Click on each of these, and hit **Submit**
 * ?Battery
