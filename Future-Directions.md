@@ -1,6 +1,6 @@
 This page is a collection of ideas for next improvements and new directions for SPARQLgraph.
 
-###Beyond Virtuoso
+### Beyond Virtuoso
 The **File->Load** dialog currently shows Fuseki and SADL Server, but they are not fully supported.
 
 Support can be added in the Java code.   Perhaps the load dialog could have a drop-down menu instead of the radio buttons.
