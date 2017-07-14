@@ -31,6 +31,7 @@ The following formatters are tried in order, using Java [LocalDate.parse(date, f
 * **"MM/dd/yyyy"**
 * **"MM-dd-yyyy"**
 * **"yyyy-MM-dd"**
+* **"dd-MMM-yyyy"**, case insensitive (e.g. 12-Jun-2008 or 12-JUN-2008)
 
 ## xsd:dateTime
 
@@ -48,6 +49,7 @@ The following formatters are then tried in order, using Java [LocalDateTime.pars
 * **"MM-dd-yyyy HH:mm:ss"**
 * **"yyyy/MM/dd HH:mm:ss"**
 * **"yyyy-MM-dd HH:mm:ss"**
+* **"dd-MMM-yyyy HH:mm:ss"**, case insensitive (e.g. 12-Jun-2008 05:00:00 or 12-JUN-2008 05:00:00)
 
 ###To ingest plain date as a dateTime
 All [xsd:date](#xsddate) formats are tried next.  If parsed successfully, the date is inserted as a dateTime with no timezone and hours, minutes, seconds set to 0.
