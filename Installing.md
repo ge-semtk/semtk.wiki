@@ -40,7 +40,9 @@ $ git clone https://github.com/ge-semtk/semtk.git
 ## Make and start the services:
 ```
 $ mvn clean install -DskipTests
-$ ./startSparqlgraphServices.sh
+$ chmod +x *.sh
+$ sudo 
+./startServices.sh
 ```
  
 
@@ -51,9 +53,9 @@ $ ./updateWebapps.sh WEBAPPS
 
 ## Configuration
 
-SPARQLgraph and SPARQLform use two services, which run on ports 12050 and 12091.
+SPARQLgraph and SPARQLform use a number of services whose ports are determined in startServices.sh.
 
-You must change two configuration files so that they point to your machine:
+You must change two configuration files so that the urls of the services point to your machine:
 
 _WEBAPPS_/sparqlGraph/main-oss/sparqlgraphconfigOss.js :
 ```
@@ -65,6 +67,7 @@ service : {
                 sparqlQuery:{
                         url : "http://my.machine.com:12050/sparqlQueryService/",
                 },
+                ...
         },
 ```
 _WEBAPPS_/sparqlForm/main-oss/sparqlformconfig.js :
@@ -73,6 +76,7 @@ services : {
                         "query" : {
                                 "url" : "http://my.machine.com:12050/sparqlQueryService/",
                         },
+                        ...
                 },
 ```
 Hit the new URLs
