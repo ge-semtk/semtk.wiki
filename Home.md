@@ -1,4 +1,5 @@
-# SemTk: See the tool in action at
+# SemTk: Semantics Toolkit
+See the tool in action at
 <code> [semtk.research.ge.com](http://semtk.research.ge.com).
 </code>
 
