@@ -1,16 +1,18 @@
-SemTk includes a number of webservice components intended to simplify interaction with the semantic web underpinnings. These are built as Springboot microservices. The following is a basic overview of each webservice. More detailed documentation on the individual services and expected IO will be included on individual pages.
+SemTk includes a number of web service components intended to simplify interaction with the semantic web underpinnings. These are built as Springboot microservices. The following is a basic overview of each web service. More detailed documentation on the individual services and expected IO will be included on individual pages.
 
-The included webservices are:
+These are the key services used for SparqlGraph:
 
-1. [Query Service](#query-service)
+* [Query Service](#query-service)
+* [Ingestion Service](#ingestion-service)
 
-2. [Ingestion Service](#ingestion-service)
+These are additional utility services in this repo:
 
-3. [Results Service](#results-service)
-
-4. [Status Service](#status-service)
-
-5. [Ontology Info Service](#ontology-info-service)
+* [Ontology Info Service](#ontology-info-service)
+* [Nodegroup Store Service](#nodegroup-store-service)
+* [Results Service](#results-service)
+* [Status Service](#status-service)
+* [Hive Service](#hive-service)
+* [Oracle Service](#oracle-service)
 
 #Query Service
 
@@ -28,6 +30,18 @@ The format for the Json template will be presented in a later entry.
 
 More information on the Ingestion Service can be found [here](/ge-semtk/semtk/wiki/Webservice:-Ingestion-Service-Endpoints)
 
+#Ontology Info Service
+
+Return information about the model (the left pane in SparqlGraph)
+
+**Note**: This feature is not used in the current release of SemTk.
+
+#Nodegroup Store Service
+
+Store and retrieve nodegroups.  Nodegroups store information about how to generate semantic queries about a subgraph of interest.  Nodegroups may also store information such as a SPARQL connection and/or data loading specifications.  More information is [here](https://github.build.ge.com/semtk/semtk-opensource/wiki/Storing-NodeGroups)
+
+**Note**: This feature is not used in the current release of SemTk.
+
 #Results Service
 
 The Results Service was introduced a response to nonuniform running times for various operations. Making these operations asynchronous allowed us to avoid trying to guess timeout values that would be useful while not extreme. The results service was originally intended to allow the writing of results to a cache when an operation was completed. A requester could then look up results by an ID. 
@@ -40,6 +54,14 @@ The Status Service was introduced as a mechanism to check back on the completion
 
 **Note**: This feature is not used in the current release of SemTk.
 
-#Ontology Info Service
+#Hive Service
 
-Return information about the model (the left pane in SparqlGraph)
+Provide access to Hive, as an option for data loading.
+
+**Note**: Although a service wrapper is provided, data loading from Hive uses the underlying library code.
+
+#Oracle Service
+
+Provide access to Oracle, as an option for data loading.
+
+**Note**: Although a service wrapper is provided, data loading from Oracle uses the underlying library code.
