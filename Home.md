@@ -1,7 +1,7 @@
 # SemTk
 
 
-###See the tool in action at
+## See the tool in action at
 <code> [semtk.research.ge.com](http://semtk.research.ge.com).
 </code>
 
