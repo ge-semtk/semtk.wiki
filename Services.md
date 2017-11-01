@@ -19,13 +19,13 @@ The Query Service wraps calls to triple stores (e.g. Virtuoso) and provides func
 
 The Ingestion Service simplifies the insertion of triples into the triple store. The data for these triples can currently come from either an ODBC connection or a CSV file. The Ingestion Service uses a Json template to define the structure of the sub-graph to be populated and the transformations to perform in order to successfully map the input values to the output triples. 
 
-The Ingestion Service supports both a direct mode (which inserts each record independently) as well as a pre-check mode (which only inserts any data if all the inputs are checked to be error-free).
+This service supports both a direct mode (which inserts each record independently) as well as a pre-check mode (which only inserts any data if all the inputs are checked to be error-free).
 
 More information is [here](https://github.com/ge-semtk/semtk/wiki/Ingesting-CSV-Data)
 
 # Ontology Info Service
 
-The Ontology Info Service returns information about the ontology (semantic model).  Among other things, it is used to populate the lefthand pane in SparqlGraph, which features a hierarchical view of the ontology.
+The Ontology Info Service provides information about the ontology (semantic model).  Among other things, it is used to populate the lefthand pane in SparqlGraph, which features a hierarchical view of the ontology.
 
 # Nodegroup Service
 
@@ -37,7 +37,7 @@ More information is [here](https://github.com/ge-semtk/semtk/wiki/Storing-Nodegr
 
 # Nodegroup Execution Service
 
-Executes a nodegroup to retrieve data programmatically, as an alternative to using the SparqlGraph UI. 
+The Nodegroup Execution Service executes a nodegroup to retrieve data programmatically, as an alternative to using the SparqlGraph UI. 
 
 # Results Service
 
