@@ -19,7 +19,7 @@ The Ingestion Service simplifies the insertion of triples into the triple store.
 
 The Ingestion Service supports both a direct mode (which inserts each record independently) as well as a pre-check mode (which only inserts any data if all the inputs are checked to be error-free).
 
-The format for the Json template will be presented in a later entry. 
+More information is [here](https://github.com/ge-semtk/semtk/wiki/Ingesting-CSV-Data)
 
 # Ontology Info Service
 
@@ -27,7 +27,9 @@ The Ontology Info Service returns information about the ontology (semantic model
 
 # Nodegroup Store Service
 
-The Nodegroup Store Service allows for storage and retrieval of nodegroups.  Nodegroups store information about how to generate semantic queries about a subgraph of interest.  Nodegroups may also store information such as a SPARQL connection and/or data loading specifications.  More information is [here](https://github.com/ge-semtk/semtk/wiki/Storing-Nodegroups)
+The Nodegroup Store Service allows for storage and retrieval of nodegroups.  Nodegroups store information about how to generate semantic queries about a subgraph of interest.  Nodegroups may also store information such as a SPARQL connection and/or data loading specifications.  
+
+More information is [here](https://github.com/ge-semtk/semtk/wiki/Storing-Nodegroups)
 
 # Results Service
 
