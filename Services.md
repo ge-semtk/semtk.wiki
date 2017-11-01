@@ -3,7 +3,9 @@ SemTK includes a number of web service components to simplify interaction with t
 * [Query Service](#query-service)
 * [Ingestion Service](#ingestion-service)
 * [Ontology Info Service](#ontology-info-service)
+* [Nodegroup Service](#nodegroup-service)
 * [Nodegroup Store Service](#nodegroup-store-service)
+* [Nodegroup Execution Service](#nodegroup-execution-service)
 * [Results Service](#results-service)
 * [Status Service](#status-service)
 * [Hive Service](#hive-service)
@@ -25,11 +27,15 @@ More information is [here](https://github.com/ge-semtk/semtk/wiki/Ingesting-CSV-
 
 The Ontology Info Service returns information about the ontology (semantic model).  Among other things, it is used to populate the lefthand pane in SparqlGraph, which features a hierarchical view of the ontology.
 
+# Nodegroup Service
+
 # Nodegroup Store Service
 
 The Nodegroup Store Service allows for storage and retrieval of nodegroups.  Nodegroups store information about how to generate semantic queries about a subgraph of interest.  Nodegroups may also store information such as a SPARQL connection and/or data loading specifications.  
 
 More information is [here](https://github.com/ge-semtk/semtk/wiki/Storing-Nodegroups)
+
+# Nodegroup Execution Service
 
 # Results Service
 
