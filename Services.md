@@ -37,6 +37,8 @@ More information is [here](https://github.com/ge-semtk/semtk/wiki/Storing-Nodegr
 
 # Nodegroup Execution Service
 
+Executes a nodegroup to retrieve data programmatically, as an alternative to using the SparqlGraph UI. 
+
 # Results Service
 
 The Results Service enables query results to be written to a cache, and then subsequently retrieved using a job ID.  
