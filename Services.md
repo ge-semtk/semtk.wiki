@@ -31,20 +31,16 @@ The Nodegroup Store Service allows for storage and retrieval of nodegroups.  Nod
 
 # Results Service
 
-The Results Service was introduced a response to nonuniform running times for various operations. Making these operations asynchronous allowed us to avoid trying to guess timeout values that would be useful while not extreme. The results service was originally intended to allow the writing of results to a cache when an operation was completed. A requester could then look up results by an ID. 
+The Results Service enables query results to be written to a cache, and then subsequently retrieved using a job ID.  
 
 # Status Service
 
-The Status Service was introduced as a mechanism to check back on the completion of asynchronous tasks. Using the request ID, one could check on the current completion and obtain status messages, if any. The worker process is also able to update this status using the request ID.
+The Status Service is a mechanism to keep track of in-progress and completed tasks.  Using a job id, it can provide the status and percent complete for the task, as well as accept status updates for a given job id.  Together with the Results Service, it enables jobs to be completed in an asynchronous manner.
 
 # Hive Service
 
-Provide access to Hive, as an option for data loading.
-
-**Note**: Although a service wrapper is provided, data loading from Hive uses the underlying library code.
+This service is a wrapper for Apache Hive, which is an option as a data source for ingestion to the semantic store.
 
 # Oracle Service
 
-Provide access to Oracle, as an option for data loading.
-
-**Note**: Although a service wrapper is provided, data loading from Oracle uses the underlying library code.
+This service is a wrapper for Oracle, which is an option as a data source for ingestion to the semantic store.
