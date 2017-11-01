@@ -6,6 +6,7 @@ SemTK includes a number of web service components to simplify interaction with t
 * [Nodegroup Service](#nodegroup-service)
 * [Nodegroup Store Service](#nodegroup-store-service)
 * [Nodegroup Execution Service](#nodegroup-execution-service)
+* [Dispatch Service](#dispatch-service)
 * [Results Service](#results-service)
 * [Status Service](#status-service)
 * [Hive Service](#hive-service)
@@ -38,6 +39,10 @@ More information is [here](https://github.com/ge-semtk/semtk/wiki/Storing-Nodegr
 # Nodegroup Execution Service
 
 The Nodegroup Execution Service executes a nodegroup to retrieve data programmatically, as an alternative to using the SparqlGraph UI. 
+
+# Dispatch Service
+
+The Dispatch Service accepts incoming SemTK requests, initiates queries to retrieve data, and sends the results to the results service.  Throughout this process, it calls the Status Service to update the job's progress.
 
 # Results Service
 
