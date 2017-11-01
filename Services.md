@@ -23,11 +23,11 @@ The format for the Json template will be presented in a later entry.
 
 # Ontology Info Service
 
-Return information about the model (the left pane in SparqlGraph)
+The Ontology Info Service returns information about the ontology (semantic model).  Among other things, it is used to populate the lefthand pane in SparqlGraph, which features a hierarchical view of the ontology.
 
 # Nodegroup Store Service
 
-Store and retrieve nodegroups.  Nodegroups store information about how to generate semantic queries about a subgraph of interest.  Nodegroups may also store information such as a SPARQL connection and/or data loading specifications.  More information is [here](https://github.build.ge.com/semtk/semtk-opensource/wiki/Storing-NodeGroups)
+The Nodegroup Store Service allows for storage and retrieval of nodegroups.  Nodegroups store information about how to generate semantic queries about a subgraph of interest.  Nodegroups may also store information such as a SPARQL connection and/or data loading specifications.  More information is [here](https://github.build.ge.com/semtk/semtk-opensource/wiki/Storing-NodeGroups)
 
 # Results Service
 
