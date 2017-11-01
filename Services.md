@@ -27,7 +27,7 @@ The Ontology Info Service returns information about the ontology (semantic model
 
 # Nodegroup Store Service
 
-The Nodegroup Store Service allows for storage and retrieval of nodegroups.  Nodegroups store information about how to generate semantic queries about a subgraph of interest.  Nodegroups may also store information such as a SPARQL connection and/or data loading specifications.  More information is [here](https://github.build.ge.com/semtk/semtk-opensource/wiki/Storing-NodeGroups)
+The Nodegroup Store Service allows for storage and retrieval of nodegroups.  Nodegroups store information about how to generate semantic queries about a subgraph of interest.  Nodegroups may also store information such as a SPARQL connection and/or data loading specifications.  More information is [here](https://github.com/ge-semtk/semtk/wiki/Storing-Nodegroups)
 
 # Results Service
 
