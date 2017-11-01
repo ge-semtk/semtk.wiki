@@ -42,7 +42,7 @@ The Nodegroup Execution Service executes a nodegroup to retrieve data programmat
 
 # Dispatch Service
 
-The Dispatch Service accepts incoming SemTK requests, initiates queries to retrieve data, and sends the results to the results service.  Throughout this process, it calls the Status Service to update the job's progress.
+The Dispatch Service fulfills incoming queries by initiating SPARQL queries to retrieve data and sending the results to the Results Service.  It updates the job's status and percent completion using the Status Service.
 
 # Results Service
 
