@@ -1,3 +1,5 @@
+### IEEE Big Data 2017 Integrated Access to Big Data Polystores through a Knowledge-driven Framework
+Justin McHugh, Paul Cuddihy, Jenny Williams, Kareem Aggour, Vijay Kumar, and Varish Mulwad
 
 ### arXiv 2017: SemTK: An Ontology-first, Open Source Semantic Toolkit for Managing and Querying Knowledge Graphs
 [Paul Cuddihy, Justin McHugh, Jenny Weisenberg Williams, Varish Mulwad, Kareem S. Aggour. 2017. SemTK: An Ontology-first, Open Source Semantic Toolkit for Managing and Querying Knowledge Graphs.  https://arxiv.org/abs/1710.11531.](https://arxiv.org/abs/1710.11531)
