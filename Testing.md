@@ -12,19 +12,3 @@ $ mvn test
 ```
 $ mvn failsafe:integration-test
 ```
- ## To run all tests 
-
-Follow prerequisites above for integration tests, and then run
-
-```
-$ ./runTests.sh
-```
-Here is sample output:
-```
-williams@vesuvius37 -bash semtk-ge> ./runTests.sh
-Writing full test output to /home/williams /projects/semtk-ge/runTests-20180111T110050.log
-Running unit tests in /home/williams/projects/semtk-ge...
-Running integration tests in /home/williams/projects/semtk-ge...
-Tests run: 28, Failures: 0, Errors: 0, Skipped: 0
-Tests run: 80, Failures: 0, Errors: 0, Skipped: 0
-```
