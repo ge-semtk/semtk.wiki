@@ -1,9 +1,12 @@
 # Building an Import Map
 <need a picture>
 The Import Map tab shows a box for each value that can be imported from a table of data.   Ingesting will be performed such that each row of data is an independent set of triples.   Each mapping line is built by dragging and dropping:
+
 * column name - this will resolve to the value of this column in the input data
-* transform - can be dropped on a column name to perform a transformation
-* text item - plain text
+
+* transform - can be dropped on a column name to perform a transformation (described below)
+
+* text item - plain text (described below)
 
 The final value will be a concatenation of the transformed columns and text items in the import map row.
 
