@@ -1,26 +1,26 @@
 # Building an Import Map
 <need a picture>
-The Import Map tab shows a box for each value that can be imported from a table of data.   Ingesting will be performed such that each row of data is an independent set of triples.   Each mapping line is built by dragging and dropping:
+The Import Map tab shows a box for each value that can be imported from a table of data.   Ingesting will be performed such that each row of data is an independent set of triples.   Each mapping line is built by dragging and dropping any combination of the following:
 
-* column name - this will resolve to the value of this column in the input data
+* column names - these will resolve to the value of this column in the input data
 
-* transform - can be dropped on a column name to perform a transformation (described below)
+* transforms - can be dropped on a column name to perform a transformation (described below)
 
-* text item - plain text (described below)
+* text items - plain text (described below)
 
 The final value will be a concatenation of the transformed columns and text items in the import map row.
 
 # URI's
 Lines in the import mapping that represent a node (these are **bolded**) specify how a URI is to be constructed.
 
+## For non-enumerated ("normal case") types
+* if blank, a UUID will be generated after pruning (below)
+* if not blank, the import specification is processed as usual except **no column value may be null**.  Null values during URI-generation often lead to hard-to-debug URI collisions, so they are not allowed.
+
 ## For enumerated types
 If the node's class is subject to owl:oneOf, the import specification must resolve to a valid value, either:
 * the full URI of a valid value of the enumerated type
 * an un-prefixed fragment that matches a valid value.  In this case the ingestion engine will use the full prefixed URI.
-
-## For non-enumerated ("normal case") types
-* if blank, a UUID will be generated after pruning (below)
-* if not blank, the import specification is processed as usual except **no column value may be null**.  Null values during URI-generation often lead to hard-to-debug URI collisions, so they are not allowed.
 
 # Properties
 Non-bolded rows are properties. 
