@@ -10,7 +10,7 @@ To confirm that the nodegroup stored successfully, load it using the menu option
 
 ### To store a nodegroup using service endpoints (this is for reference only, should not be needed in most cases)
 
-To store a nodegroup, use the `/nodeGroupStore/storeNodeGroup` endpoint, which requires input like in the sample below.  
+Use the `/nodeGroupStore/storeNodeGroup` endpoint, which requires input like in the sample below.  
 ```
 {
   "name": "GetMachineTestInfo",
@@ -21,7 +21,7 @@ To store a nodegroup, use the `/nodeGroupStore/storeNodeGroup` endpoint, which r
 ```
 Get the jsonRenderedNodegroup string by creating a query using SparqlGraph and downloading it to a file. (When testing with Swagger, need to escape the double-quotes (substitute `\"` for `"`), eliminate line returns and tabs (substitute spaces for `\n`, `\r`, `\t`), and replace `..` with `.`)
 
-After storing the nodegroup, the user can confirm that it worked by using the /nodeGroupStore/getNodeGroupById endpoint, with the following input, which will display the stored nodegroup.
+Confirm that it worked by using the /nodeGroupStore/getNodeGroupById endpoint, with the following input, which will display the stored nodegroup.
 ```
 {
   "id": "GetMachineTestInfo"
