@@ -1,4 +1,4 @@
-The Nodegroup Store Service and Nodegroup Execution Service allow users to store a nodegroup (typically a query, but could also contain data loading specs and/or a SPARQL connection) and execute it repeatedly in the future.  
+The Nodegroup Store Service and Nodegroup Execution Service allow users to store a nodegroup and execute it repeatedly in the future.  (A nodegroup is typically a semantic query, but could also contain data loading specifications and/or a SPARQL connection.)
 
 ### To store a nodegroup using SparqlGraph
 
