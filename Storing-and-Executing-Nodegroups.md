@@ -41,7 +41,7 @@ In the SparqlForm UI, load the nodegroup using the menu option Query > Load From
 ### To execute a stored nodegroup using service endpoints
 
 #### 1. Submit the query
-Use the `/nodeGroupExecution/dispatchById` endpoint.  Sample input is like this:
+Use the `/nodeGroupExecution/dispatchById` endpoint.  Sample input is below. The SPARQL connection specified here overrides any SPARQL connection stored with the nodegroup.
 ```
 {
   "nodeGroupId": "GetMachineTestInfo",
@@ -65,7 +65,11 @@ The output is a job id, like this:
 ```
 
 #### 2. Check the status until execution is complete
-While running, the job status can be checked using the `nodeGroupExecution/getJobCompletionPercentage` endpoint.
+While running, the job status can be checked using the Status Service, for example with the CURL call below.  Note that you must paste in the job id from above.
+```
+curl -X POST http://host:port/status/getStatus --header "Content-Type: application/json" --header "Accept: */*" --data '{ "jobId": "XXXX" }'
+```
+The status is also available as a passthrough in the Nodegroup Execution Service (`nodeGroupExecution/getJobCompletionPercentage`).
 
 #### 3. Retrieve the results
 When complete, the location of results can be found using the `/nodeGroupExecution/getResultsLocation` endpoint, which gives a CSV file location containing query results.
