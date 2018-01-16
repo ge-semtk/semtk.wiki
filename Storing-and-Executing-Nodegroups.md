@@ -4,9 +4,9 @@ The Nodegroup Store Service and Nodegroup Execution Service allow users to store
 
 ### To store a nodegroup using the UI
 
-Create a query in the SparqlGraph or SparqlForm UI.  If needed, designate attributes as runtime-constrainable (meaning that they can be filled in at query runtime, and vary with each execution) using the "runtime constrained" checkbox in the Filter dialog.  To store the query, use menu option Nodegroup > Save To Store, which will ask for an ID. _Example: create a nodegroup with ID "GetMachineTestInfo" to retrieve ids, dates, and personnel for machine tests.  Designate the date and personnel attributes as runtime-constrainable._
+Create a query in the SparqlGraph or SparqlForm UI.  If needed, designate attributes as runtime-constrainable (meaning that they can be filled in at query runtime, and vary with each execution) using the "runtime constrained" checkbox in the Filter dialog.  To store the query, use menu option Nodegroup > Save To Store (or Query > Save To Store), which will ask for an ID. _Example: create a nodegroup with ID "GetMachineTestInfo" to retrieve ids, dates, and personnel for machine tests.  Designate the date and personnel attributes as runtime-constrainable._
 
-To confirm that the nodegroup stored successfully, load it using the menu option Nodegroup > Load From Store.
+To confirm that the nodegroup stored successfully, load it using the menu option Nodegroup > Load From Store (or Query > Load From Store).
 
 ### To store a nodegroup using service endpoints (this is for reference only, should not be needed in most cases)
 
@@ -29,6 +29,13 @@ Confirm that it worked by using the /nodeGroupStore/getNodeGroupById endpoint, w
 ```
 
 ## Executing a stored nodegroup
+
+### To execute a stored nodegroup using the UI
+
+In the SparqlGraph or SparqlForm UI, load the nodegroup using the menu option Nodegroup > Load From Store (or Query > Load From Store), and then execute it.
+
+### To execute a stored nodegroup using service endpoints
+
 The user executes the stored nodegroup, referencing it by ID and providing the runtime constraints for this execution. _Example: Execute "GetMachineTestInfo" for tests run by Bob Smith._
 
 To execute a stored nodegroup, use the `/nodeGroupExecution/dispatchById` endpoint.  Sample input is like this:
