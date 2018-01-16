@@ -2,8 +2,33 @@ There are two ways in which SemTK queries can be executed: 1) using the UI and 2
 
 The Nodegroup Execution Service allows users to identify a query that needs to be executed repeatedly, where the attributes remain constant but the constraints applied to those attributes may change.  The user stores this query in a nodegroup, and then executes the nodegroup when needed using varying runtime constraints.
 
-## Storing a nodegroup
-The user creates a nodegroup using the SparqlGraph UI and [stores it using the Nodegroup Store Service](https://github.build.ge.com/semtk/semtk-opensource/wiki/Storing-Nodegroups).  Some attributes of the nodegroup may be designated as runtime-constrainable.  These can be populated at run time each time the query is executed, and can vary with each execution.  When the user stores the nodegroup, he gives it an ID for future reference. _Example: create a nodegroup called "GetMachineTestInfo" to retrieve ids, dates, and personnel for machine tests.  Designate the date and personnel attributes as runtime-constrainable._
+This page documents how to use the Nodegroup Store Service.  Nodegroups contain information about how to generate semantic queries about a subgraph of interest.  Nodegroups may also contain information such as a SPARQL connection and/or data loading specifications.  The Nodegroup Store Service services allows users to store nodegroups for possible future execution.
+
+### To store a nodegroup using SparqlGraph
+
+To store a nodegroup, create a query in the SparqlGraph or SparqlForm UI, and then use menu option Nodegroup > Save To Store.  Some attributes of the nodegroup may be designated as runtime-constrainable.  These can be populated at run time each time the query is executed, and can vary with each execution.  When the user stores the nodegroup, he gives it an ID for future reference. _Example: create a nodegroup called "GetMachineTestInfo" to retrieve ids, dates, and personnel for machine tests.  Designate the date and personnel attributes as runtime-constrainable._
+
+To confirm that the nodegroup stored successfully, load it using the menu option Nodegroup > Load From Store.
+
+### To store a nodegroup using service endpoints (for reference only, should not be needed in most cases)
+
+To store a nodegroup, use the `/nodeGroupStore/storeNodeGroup` endpoint, which requires input like in the sample below.  
+```
+{
+  "name": "GetMachineTestInfo",
+  "creator": "Jane Smith",
+  "comments": "Retrieve ids, dates, and personnel for machine tests",
+  "jsonRenderedNodeGroup": "...paste long string here - see below..."
+}
+```
+Get the jsonRenderedNodegroup string by creating a query using SparqlGraph and downloading it to a file. (When testing with Swagger, need to escape the double-quotes (substitute `\"` for `"`), eliminate line returns and tabs (substitute spaces for `\n`, `\r`, `\t`), and replace `..` with `.`)
+
+After storing the nodegroup, the user can confirm that it worked by using the /nodeGroupStore/getNodeGroupById endpoint, with the following input, which will display the stored nodegroup.
+```
+{
+  "id": "GetMachineTestInfo"
+}
+```
 
 ## Executing a stored nodegroup
 The user executes the stored nodegroup, referencing it by ID and providing the runtime constraints for this execution. _Example: Execute "GetMachineTestInfo" for tests run in 2006 by Bob Smith.  Execute "GetMachineTestInfo" for tests run in 2010 or 2011 by Theresa Jones"._
