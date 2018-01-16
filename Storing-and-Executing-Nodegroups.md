@@ -4,7 +4,7 @@ The Nodegroup Store Service and Nodegroup Execution Service allow users to store
 
 ### To store a nodegroup using the UI
 
-To store a nodegroup, create a query in the SparqlGraph or SparqlForm UI, and then use menu option Nodegroup > Save To Store.  Some attributes of the nodegroup may be designated as runtime-constrainable.  These can be populated at run time each time the query is executed, and can vary with each execution.  When the user stores the nodegroup, he gives it an ID for future reference. _Example: create a nodegroup called "GetMachineTestInfo" to retrieve ids, dates, and personnel for machine tests.  Designate the date and personnel attributes as runtime-constrainable._
+Create a query in the SparqlGraph or SparqlForm UI, and then use menu option Nodegroup > Save To Store.  Some attributes of the nodegroup may be designated as runtime-constrainable (populated at run time each time the query is executed, and can vary with each execution) using the "runtime constrained" checkbox in the Filter dialog.  When the user stores the nodegroup, he gives it an ID for future reference. _Example: create a nodegroup called "GetMachineTestInfo" to retrieve ids, dates, and personnel for machine tests.  Designate the date and personnel attributes as runtime-constrainable._
 
 To confirm that the nodegroup stored successfully, load it using the menu option Nodegroup > Load From Store.
 
@@ -29,7 +29,7 @@ After storing the nodegroup, the user can confirm that it worked by using the /n
 ```
 
 ## Executing a stored nodegroup
-The user executes the stored nodegroup, referencing it by ID and providing the runtime constraints for this execution. _Example: Execute "GetMachineTestInfo" for tests run in 2006 by Bob Smith.  Execute "GetMachineTestInfo" for tests run in 2010 or 2011 by Theresa Jones"._
+The user executes the stored nodegroup, referencing it by ID and providing the runtime constraints for this execution. _Example: Execute "GetMachineTestInfo" for tests run by Bob Smith._
 
 To execute a stored nodegroup, use the `/nodeGroupExecution/dispatchById` endpoint.  Sample input is like this:
 ```
