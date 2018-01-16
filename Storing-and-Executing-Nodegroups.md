@@ -61,7 +61,7 @@ The output is a job id, like this:
 While running, the job status can be checked using the `nodeGroupExecution/getJobCompletionPercentage` endpoint.
 When complete, the location of results can be found using the `/nodeGroupExecution/getResultsLocation` endpoint, which gives a CSV file location containing query results.
 
-### Runtime constraints
+## Runtime constraint details
 
 Supported runtime-constrainable types are as follows (from `com.ge.research.semtk.load.utility.ImportSpecHandler`):
 ```
