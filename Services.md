@@ -34,11 +34,13 @@ The Ontology Info Service provides information about the ontology (semantic mode
 
 The Nodegroup Store Service allows for storage and retrieval of nodegroups.  Nodegroups store information about how to generate semantic queries about a subgraph of interest.  Nodegroups may also store information such as a SPARQL connection and/or data loading specifications.  
 
-More information is [here](https://github.com/ge-semtk/semtk/wiki/Storing-Nodegroups)
+More information is [here](https://github.com/ge-semtk/semtk/wiki/Storing-and-Executing-Nodegroups)
 
 # Nodegroup Execution Service
 
 The Nodegroup Execution Service executes a nodegroup to retrieve data programmatically, as an alternative to using the SparqlGraph UI. 
+
+More information is [here](https://github.com/ge-semtk/semtk/wiki/Storing-and-Executing-Nodegroups)
 
 # Dispatch Service
 
