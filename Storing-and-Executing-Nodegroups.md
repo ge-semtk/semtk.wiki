@@ -1,8 +1,4 @@
-There are two ways in which SemTK queries can be executed: 1) using the UI and 2) using the Nodegroup Execution Service.  This page describes the latter.
-
-The Nodegroup Execution Service allows users to identify a query that needs to be executed repeatedly, where the attributes remain constant but the constraints applied to those attributes may change.  The user stores this query in a nodegroup, and then executes the nodegroup when needed using varying runtime constraints.
-
-This page documents how to use the Nodegroup Store Service.  Nodegroups contain information about how to generate semantic queries about a subgraph of interest.  Nodegroups may also contain information such as a SPARQL connection and/or data loading specifications.  The Nodegroup Store Service services allows users to store nodegroups for possible future execution.
+The Nodegroup Store Service and Nodegroup Execution Service allow users to store a nodegroup (typically a query, but could also contain data loading specs and/or a SPARQL connection) and execute it repeatedly in the future.  
 
 ### To store a nodegroup using SparqlGraph
 
