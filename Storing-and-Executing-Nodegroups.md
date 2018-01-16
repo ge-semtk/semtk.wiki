@@ -72,7 +72,12 @@ curl -X POST http://host:port/status/getStatus --header "Content-Type: applicati
 The status is also available as a passthrough in the Nodegroup Execution Service (`nodeGroupExecution/getJobCompletionPercentage`).
 
 #### 3. Retrieve the results
-When complete, the location of results can be found using the `/nodeGroupExecution/getResultsLocation` endpoint, which gives a CSV file location containing query results.
+
+When the status indicates that the job is complete, the results can be found using a call like below.  Note that you must paste in the job id from above.
+```
+curl -X POST http://host:port/results/getTableResultsJson --header "Content-Type: application/json" --header "Accept: */*" --data '{ "jobId": "XXXX" }'
+```
+The results are also available as a passthrough in the Nodegroup Execution Service (`/nodeGroupExecution/getResultsLocation` endpoint, which gives a CSV file location containing query results).
 
 ## Runtime constraint details
 
