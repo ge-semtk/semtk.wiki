@@ -4,7 +4,7 @@ The Nodegroup Store Service and Nodegroup Execution Service allow users to store
 
 ### To store a nodegroup using the UI
 
-Create a query in the SparqlGraph or SparqlForm UI, and then use menu option Nodegroup > Save To Store.  Some attributes of the nodegroup may be designated as runtime-constrainable (populated at run time each time the query is executed, and can vary with each execution) using the "runtime constrained" checkbox in the Filter dialog.  When the user stores the nodegroup, he gives it an ID for future reference. _Example: create a nodegroup called "GetMachineTestInfo" to retrieve ids, dates, and personnel for machine tests.  Designate the date and personnel attributes as runtime-constrainable._
+Create a query in the SparqlGraph or SparqlForm UI.  If needed, designate attributes as runtime-constrainable (meaning that they can be filled in at query runtime, and vary with each execution) using the "runtime constrained" checkbox in the Filter dialog.  To store the query, use menu option Nodegroup > Save To Store, which will ask for an ID. _Example: create a nodegroup with ID "GetMachineTestInfo" to retrieve ids, dates, and personnel for machine tests.  Designate the date and personnel attributes as runtime-constrainable._
 
 To confirm that the nodegroup stored successfully, load it using the menu option Nodegroup > Load From Store.
 
