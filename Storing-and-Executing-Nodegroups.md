@@ -40,7 +40,7 @@ In the SparqlForm UI, load the nodegroup using the menu option Query > Load From
 
 ### To execute a stored nodegroup using service endpoints
 
-#### 1. Execute the nodegroup
+#### 1. Submit the query
 Use the `/nodeGroupExecution/dispatchById` endpoint.  Sample input is like this:
 ```
 {
@@ -48,6 +48,10 @@ Use the `/nodeGroupExecution/dispatchById` endpoint.  Sample input is like this:
   "runtimeConstraints": "[ { \"SparqlID\" : \"?personnel\", \"Operator\" : \"MATCHES\", \"Operands\" : [\"Bob Smith\"] } ]",
   "sparqlConnection": "{   \"name\": \"MachineTests\",   \"type\": \"virtuoso\",   \"dsURL\": \"http://localhost:2420\",   \"dsKsURL\": \"\",   \"dsDataset\": \"http://research.ge.com/machineTestDataset\",   \"domain\": \"http://research.ge.com\"  }"
 }
+```
+The corresponding CURL call would look like this:
+```
+curl -X POST http://host:port/nodeGroupExecution/dispatchById --header "Content-Type: application/json" --header "Accept: */*" --data '{ "nodeGroupId": "GetMachineTestInfo", "runtimeConstraints": "[ { \"SparqlID\" : \"?personnel\", \"Operator\" : \"MATCHES\", \"Operands\" : [\"Bob Smith\"] } ]", "sparqlConnection":"{ \"name\": \"MachineTests\", \"type\": \"virtuoso\", \"dsURL\": \"http://localhost:2420\", \"dsKsURL\": \"\", \"dsDataset\": \"http://research.ge.com/machineTestDataset\", \"domain\": \"http://research.ge.com\" }" }'
 ```
 The output is a job id, like this:
 ```
