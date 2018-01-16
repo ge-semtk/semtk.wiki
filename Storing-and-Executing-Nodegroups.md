@@ -30,15 +30,17 @@ Confirm that it worked by using the /nodeGroupStore/getNodeGroupById endpoint, w
 
 ## Executing a stored nodegroup
 
+The user executes a stored nodegroup by providing the nodegroup ID and the runtime constraints for this execution. _Example: Execute "GetMachineTestInfo" for tests run by Bob Smith._
+
 ### To execute a stored nodegroup using the UI
 
-In the SparqlGraph or SparqlForm UI, load the nodegroup using the menu option Nodegroup > Load From Store (or Query > Load From Store), and then execute it.
+In the SparqlGraph UI, load the nodegroup using the menu option Nodegroup > Load From Store, and then execute it.
+
+In the SparqlForm UI, load the nodegroup using the menu option Query > Load From Store, and then execute it.
 
 ### To execute a stored nodegroup using service endpoints
 
-The user executes the stored nodegroup, referencing it by ID and providing the runtime constraints for this execution. _Example: Execute "GetMachineTestInfo" for tests run by Bob Smith._
-
-To execute a stored nodegroup, use the `/nodeGroupExecution/dispatchById` endpoint.  Sample input is like this:
+Use the `/nodeGroupExecution/dispatchById` endpoint.  Sample input is like this:
 ```
 {
   "nodeGroupId": "GetMachineTestInfo",
