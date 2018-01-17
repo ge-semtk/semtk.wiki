@@ -69,7 +69,7 @@ While running, the job status can be checked using the Status Service, for examp
 ```
 curl -X POST http://host:port/status/getStatus --header "Content-Type: application/json" --header "Accept: */*" --data '{ "jobId": "XXXX" }'
 ```
-The output is a status message, like this:
+The output is a status message, like these:
 ```
 {
     "message": "operations succeeded.",
@@ -78,8 +78,6 @@ The output is a status message, like this:
         "status": "InProgress"
     }
 }
-```
-```
 {
     "message": "operations succeeded.",
     "status": "success",
