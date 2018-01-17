@@ -69,6 +69,25 @@ While running, the job status can be checked using the Status Service, for examp
 ```
 curl -X POST http://host:port/status/getStatus --header "Content-Type: application/json" --header "Accept: */*" --data '{ "jobId": "XXXX" }'
 ```
+The output is a status message, like this:
+```
+{
+    "message": "operations succeeded.",
+    "status": "success",
+    "simpleresults": {
+        "status": "InProgress"
+    }
+}
+```
+```
+{
+    "message": "operations succeeded.",
+    "status": "success",
+    "simpleresults": {
+        "status": "Success"
+    }
+}
+```
 The status is also available as a passthrough in the Nodegroup Execution Service (`nodeGroupExecution/getJobCompletionPercentage`).
 
 #### 3. Retrieve the results
