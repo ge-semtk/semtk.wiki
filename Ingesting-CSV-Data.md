@@ -54,7 +54,8 @@ For non-enumerated ("normal case") URI's:
 If the node's class is subject to owl:oneOf, the import specification must resolve to a valid value, either:
 * the full URI of a valid value of the enumerated type
 * an un-prefixed fragment that matches a valid value.  In this case the ingestion engine will use the full prefixed URI.
-* empty columns do not cause special error handling.  They simple resolve to no text before the above rules are applied.
+
+Empty columns do not cause special error handling.  They simple resolve to no text before the above rules are applied.
 
 # Properties
 Non-bolded rows are properties. 
