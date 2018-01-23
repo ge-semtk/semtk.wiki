@@ -1,5 +1,5 @@
 # Building an Import Map
-<need a picture>
+![](../raw/master/documentationFiles/SPARQLgraph%20durabattery%20map.jpg)
 The Import Map tab shows a box for each value that can be imported from a table of data.   Ingesting will be performed such that each row of data is an independent set of triples.   Each mapping line is built by dragging and dropping any combination of the following:
 
 * column names - these will resolve to the value of this column in the input data
