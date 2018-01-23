@@ -31,9 +31,9 @@ Later, when the import tab is used to apply a nodegroup to the csv file, an impo
 
 * the types of incoming data are checked against the model as described [here](Ingestion-type-handling).
 
-* rows of data are processed independently, each row of data will generate the triples required to form a copy of the nodegroup.
+* rows of data are processed independently, each row of data will generate the triples required to form a copy of the nodegroup.  For ingestion, the nodegroup has all optionals and constraints stripped out.
 
-* nodegroup connections are made, and column data is transformed and mapped into the nodegroup. 
+* nodegroup connections are made, and column data is transformed and mapped into the nodegroup.
 
 * pruning removes any sub-graphs in the nodegroup that has no data in it.
 
