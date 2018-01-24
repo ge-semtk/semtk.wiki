@@ -11,9 +11,10 @@ To delete a specific subset of data, you may create a nodegroup that specifies d
 
 **To indicate that triples for a node should be deleted, **
 
-**To indicate that individual attributes should be deleted,**
+**To indicate that a given property should be deleted from a node,** open the filter dialog for the property and check the "mark for delete" checkbox.  This deletes instances of the specific property as matched in the rest of the query.
+![IMAGE](../raw/master/documentationFiles/deleteNodegroupProperty.jpg)
  
-**To indicate that a link between nodes should be deleted,** click on the link.  This opens a dialog.  Using the "Delete query" dropdown, select "Mark for delete".  _Note: the "delete this link" checkbox is unrelated, and is used to remove the link from the nodegroup-in-progress.  It will be renamed "remove this link"_
-![](../raw/master/documentationFiles/deleteNodegroupLink.jpg)
+**To indicate that a link between nodes should be deleted,** click on the link between the two nodes to open a dialog.  Using the "Delete query" dropdown, select "Mark for delete".  _Note: the "delete this link" checkbox is unrelated - it removes the link from the nodegroup-in-progress._
+![IMAGE](../raw/master/documentationFiles/deleteNodegroupLink.jpg)
 
 Once the nodegroup is created, with deletes specified as above, the nodegroup can be run as a "delete" query (versus, for example, the usual "select distinct" query) within SparqlGraph, which will generate and run the corresponding SPARQL DELETE query on the designated data.  _Care must be taken when toggling between running a nodegroup as a delete query and a select query, to avoid unintentionally deleting data._
