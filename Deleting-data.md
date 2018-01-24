@@ -8,6 +8,7 @@ To remove all data with a given prefix from a given dataset, use the Clear Prefi
 
 ## Deleting a specific subset of data from a dataset
 To delete a specific subset of data, you may create a nodegroup that specifies deletion modes for nodes, attributes, and links between nodes.  
+![IMAGE](../raw/master/documentationFiles/deleteNodegroupNode.jpg)
 
 **To indicate that information for a node should be deleted,** open the filter dialog for the node and use the dropdown as in the screenshot below.  The node supports several deletion modes, allowing for various degrees of removal. 
 * **NO_DELETE**: This is the default action. Nothing will be deleted from this node. 
