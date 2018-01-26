@@ -96,6 +96,17 @@ curl -X POST http://host:port/results/getTableResultsJson --header "Content-Type
 ```
 The results are also available as a passthrough in the Nodegroup Execution Service (`/nodeGroupExecution/getResultsLocation` endpoint, which gives a CSV file location containing query results).
 
+## Using the Connection from the NodeGroup
+
+Nodegroups may be stored with sparqlConnection information included.  It is usually safest to provide a sparqlConnection as shown above, but the following endpoint parameters will use the sparqlConnection stored with the "GetMachineTestInfo" nodegroup:
+```
+{ 
+  "nodeGroupId": "GetMachineTestInfo",
+  "sparqlConnection": "{\"name\": \"%NODEGROUP%\",\"domain\": \"%NODEGROUP%\",\"model\": [],\"data\": []}"
+} 
+
+```
+
 ## Runtime constraint details
 
 Supported runtime-constrainable types are as follows (from `com.ge.research.semtk.load.utility.ImportSpecHandler`):
