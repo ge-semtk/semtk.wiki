@@ -41,7 +41,7 @@ In the SparqlForm UI, load the nodegroup using the menu option Query > Load From
 ### To execute a stored nodegroup using service endpoints
 
 #### 1. Submit the query
-Use the `/nodeGroupExecution/dispatchById` endpoint.  Sample input is below. 
+Use the `/nodeGroupExecution/dispatchById` endpoint to execute a nodegroup with a given id.  You may either specify a SPARQL connection, or use the one stored with the nodegroup.  You may optionally add runtime constraints, if supported by the nodegroup. Sample inputs are below. 
 
 The SPARQL connection specified here overrides any SPARQL connection stored with the nodegroup.
 ```
