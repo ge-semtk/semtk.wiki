@@ -50,7 +50,7 @@ The SPARQL connection specified here overrides any SPARQL connection stored with
   "sparqlConnection": "{\"name\": \"MachineTests\", \"type\": \"virtuoso\", \"dsURL\": \"http://localhost:2420\", \"dsKsURL\": \"\", \"dsDataset\": \"http://research.ge.com/machineTestDataset\", \"domain\": \"http://research.ge.com\"}"
 }
 ```
-To run the nodegroup using the SPARQL connection stored with the query, hardcode sparqlConnection as below:
+Nodegroups may be stored with sparqlConnection information included. It is usually safest to provide a sparqlConnection as shown above, but the following hardcoded sparqlConnection parameter will execute the query using sparqlConnection stored with the "GetMachineTestInfo" nodegroup:
 ```
 {
   "nodeGroupId": "GetMachineTestInfo",
@@ -111,17 +111,6 @@ When the status indicates that the job is complete, the results can be found usi
 curl -X POST http://host:port/results/getTableResultsJson --header "Content-Type: application/json" --header "Accept: */*" --data '{ "jobId": "XXXX" }'
 ```
 The results are also available as a passthrough in the Nodegroup Execution Service (`/nodeGroupExecution/getResultsLocation` endpoint, which gives a CSV file location containing query results).
-
-## Using the Connection from the NodeGroup
-
-Nodegroups may be stored with sparqlConnection information included.  It is usually safest to provide a sparqlConnection as shown above, but the following endpoint parameters will use the sparqlConnection stored with the "GetMachineTestInfo" nodegroup:
-```
-{ 
-  "nodeGroupId": "GetMachineTestInfo",
-  "sparqlConnection": "{\"name\": \"%NODEGROUP%\",\"domain\": \"%NODEGROUP%\",\"model\": [],\"data\": []}"
-} 
-
-```
 
 ## Runtime constraint details
 
