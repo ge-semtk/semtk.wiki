@@ -41,15 +41,31 @@ In the SparqlForm UI, load the nodegroup using the menu option Query > Load From
 ### To execute a stored nodegroup using service endpoints
 
 #### 1. Submit the query
-Use the `/nodeGroupExecution/dispatchById` endpoint.  Sample input is below. The SPARQL connection specified here overrides any SPARQL connection stored with the nodegroup.
+Use the `/nodeGroupExecution/dispatchById` endpoint.  Sample input is below. 
+
+The SPARQL connection specified here overrides any SPARQL connection stored with the nodegroup.
 ```
 {
   "nodeGroupId": "GetMachineTestInfo",
-  "runtimeConstraints": "[ { \"SparqlID\" : \"?personnel\", \"Operator\" : \"MATCHES\", \"Operands\" : [\"Bob Smith\"] } ]",
   "sparqlConnection": "{   \"name\": \"MachineTests\",   \"type\": \"virtuoso\",   \"dsURL\": \"http://localhost:2420\",   \"dsKsURL\": \"\",   \"dsDataset\": \"http://research.ge.com/machineTestDataset\",   \"domain\": \"http://research.ge.com\"  }"
 }
 ```
-The corresponding CURL call would look like this:
+To run the nodegroup using the SPARQL connection stored with the query, hardcode sparqlConnection as below:
+```
+{
+  "nodeGroupId": "GetMachineTestInfo",
+"sparqlConnection": "{\"name\": \"%NODEGROUP%\",\"domain\": \"%NODEGROUP%\",\"model\": [],\"data\": []}"
+}
+```
+To add runtime constraints to the query, use this format: 
+```
+{
+  "nodeGroupId": "GetMachineTestInfo",
+  "sparqlConnection": "{   \"name\": \"MachineTests\",   \"type\": \"virtuoso\",   \"dsURL\": \"http://localhost:2420\",   \"dsKsURL\": \"\",   \"dsDataset\": \"http://research.ge.com/machineTestDataset\",   \"domain\": \"http://research.ge.com\"  }",
+  "runtimeConstraints": "[ { \"SparqlID\" : \"?personnel\", \"Operator\" : \"MATCHES\", \"Operands\" : [\"Bob Smith\"] } ]",
+}
+```
+A corresponding CURL call would look like this:
 ```
 curl -X POST http://host:port/nodeGroupExecution/dispatchById --header "Content-Type: application/json" --header "Accept: */*" --data '{ "nodeGroupId": "GetMachineTestInfo", "runtimeConstraints": "[ { \"SparqlID\" : \"?personnel\", \"Operator\" : \"MATCHES\", \"Operands\" : [\"Bob Smith\"] } ]", "sparqlConnection":"{ \"name\": \"MachineTests\", \"type\": \"virtuoso\", \"dsURL\": \"http://localhost:2420\", \"dsKsURL\": \"\", \"dsDataset\": \"http://research.ge.com/machineTestDataset\", \"domain\": \"http://research.ge.com\" }" }'
 ```
