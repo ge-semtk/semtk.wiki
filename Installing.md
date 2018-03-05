@@ -50,6 +50,10 @@ $ sudo
 ```
 $ ./updateWebapps.sh WEBAPPS
 ```
+The output from this command will include messages like below.  Inspect each entry and configure for the correct server. Some (but not all) of these configurations are listed below.
+```
+WARNING: file needs to be modified for local configuration: /no_backup/tomcat/apache-tomcat-8.0.18/webapps/*
+```
 
 ## Configuration
 
