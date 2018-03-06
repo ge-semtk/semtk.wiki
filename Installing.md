@@ -54,9 +54,6 @@ The output from this command will include messages like below.  Inspect each ent
 ```
 WARNING: file needs to be modified for local configuration: /no_backup/tomcat/apache-tomcat-8.0.18/webapps/*
 ```
-
-## Configuration
-
 SPARQLgraph and SPARQLform use a number of services whose ports are determined in startServices.sh.
 
 You must change two configuration files so that the urls of the services point to your machine:
