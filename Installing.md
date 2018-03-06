@@ -46,7 +46,7 @@ $ sudo
 ```
  
 
-## Install pages on your server (might need sudo):
+## Install the SparqlGraph UI your server (might need sudo):
 ```
 $ ./updateWebapps.sh WEBAPPS
 ```
