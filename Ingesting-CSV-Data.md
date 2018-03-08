@@ -58,6 +58,20 @@ If the node's class is subject to owl:oneOf, the import specification must resol
 
 Empty columns do not cause special error handling.  They simple resolve to no text before the above rules are applied.
 
+## Looking up URI's
+
+URI's can looked up instead of being generated.  This is done by clicking the icon next to any item(s) and then selecting the URI item that you would like to look up.  The following apply:
+* multiple items from anywhere in the nodegroup may be used to look up a URI
+* a URI will be found if all the links to all of the lookup items match the values mapped from the input data
+* a lookup will fail if any of the lookup items evaluate to empty for any row of ingestion data
+
+### Lookup mode
+When a URI is designated to be looked up, the icon on it's row will become active, and can be used to set the lookup mode to one of:
+* "Error if missing" - ingestion will fail if no URI can be found to match all the lookup items
+* "Create if missing" - the URI will be created if it is not found.
+
+Lookup will always fail if more than one match is found.
+
 ## Mapping Properties
 Non-bolded rows are properties. 
 * if the mapping line is blank, the no value will be ingested for the property for any record
