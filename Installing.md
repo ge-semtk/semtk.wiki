@@ -40,7 +40,6 @@ $ git clone https://github.com/ge-semtk/semtk.git
 ## Make and start the services:
 ```
 $ mvn clean install -DskipTests
-$ chmod +x *.sh
 $ sudo 
 ./startServices.sh
 ```
