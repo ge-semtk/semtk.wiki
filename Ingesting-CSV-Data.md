@@ -63,7 +63,7 @@ Empty columns do not cause special error handling.  They simple resolve to no te
 URI's can looked up instead of being simply generated.  This is done by clicking the icon next to any item(s) and then selecting the URI item that you would like to look up.  The following apply:
 * multiple items from anywhere in the nodegroup may be used to look up a URI
 * a URI will be found if all the links to all of the lookup items match the values mapped from the input data
-* a lookup will fail if any of the lookup items evaluate to empty for any row of ingestion data
+* a lookup will fail if any of the lookup items evaluate to empty for any row of ingestion data, unless the URI being looked up is subsequently removed during "Pruning of the nodegroup" before the row is ingested
 
 Under the hood, a lookup is performed with the following process:
 * create a copy of the nodegroup
