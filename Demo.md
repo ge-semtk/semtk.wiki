@@ -45,4 +45,20 @@ The results show all 9 of the values and timestamps.
 ## Saving
 If you create a nodegroup you want to save and reuse, use "Nodegroup->download" to get the json file.  This can be dragged back onto the canvas later.
 
-You could also use "Nodegroup->Save to store..."
+You could also use "Nodegroup->Save to store..." but remember this is a public demo with no permissions, so anyone could use "Nodegroup->Delete from store..." and you'd be out of luck.   However, in real life uses, nodegroups saved to the store would be available to users and applications to execute by name.
+
+## Runtime constraints
+To see how runtime constraints work:
+* click on "variableName" again (inside ?Measurement)
+* remove the VALUES clause manually, or using the "Clear" button
+* check "return" and "runtime constrained" before hitting "Submit"
+* now hit "Run"
+* you'll get an extra dialog asking how to constrain "variableName"
+* keep "="
+* use the ">>" button to allow SPARQLgraph to find all valid variable names
+* choose one or both and continue running
+
+This demonstrates how applications often use stored SELECT queries.
+
+## More
+If you'd like to experiment further, consider the ["Hello World" demo](hello-world-sparqlgraph) using your own graph name for the connection step.  Then you can ingest data and try DELETE queries without disturbing this graph.
