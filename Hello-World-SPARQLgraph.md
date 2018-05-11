@@ -124,7 +124,7 @@ Drag the columns, texts, and transform to the left until your screen looks like 
 `<image src="../raw/master/documentationFiles/SPARQLgraph battery map.jpg">`
 
 ## Import the data
-Return to the **Import** tab.   The nodegroup will be populated from your query, and the data file will be populated from the **Mapping** tab activities.  You can simply hit the **Import** button.  
+Return to the **Import** tab.   Make sure that "data: http://battery/demo" is selected in the dropdown.  At the bottom, the nodegroup will be populated from your query, and the data file will be populated from the **Mapping** tab activities.  You can simply hit the **Import** button.  
 
 Now return to the **Query** tab and hit the **Execute** button at the top.   Your data will appear at the bottom in the **Results** section.
 
