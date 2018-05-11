@@ -118,14 +118,15 @@ Click on **+New** to create a transform:
 This will be used to change spaces to underscores in some of the incoming data.
 
 ### Build the mapping
-Drag the columns, texts, and transform to the left until your screen looks like this:
+Drag the columns, texts, and transform to the left until your screen looks like the picture below.  Note that all items are dragged from right to left into the rows provided for each element of the nodegroup.   The "RMSPACE" transform should be dropped directly on top of "BATTERY NAME".
+
 ![](../raw/master/documentationFiles/SPARQLgraph%20battery%20map.jpg)
 `<image src="../raw/master/documentationFiles/SPARQLgraph battery map.jpg">`
 
 ## Import the data
 Return to the **Import** tab.   The nodegroup will be populated from your query, and the data file will be populated from the **Mapping** tab activities.  You can simply hit the **Import** button.  
 
-Not return to the **Query** tab and hit the **Execute** button at the top.   Your data will appear at the bottom in the **Results** section.
+Now return to the **Query** tab and hit the **Execute** button at the top.   Your data will appear at the bottom in the **Results** section.
 
 ## Save
 Use Nodegroup->download to save your work.   The resulting json file can be dragged back onto the canvas, and the following will be restored:
