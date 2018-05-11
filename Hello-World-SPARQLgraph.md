@@ -13,15 +13,20 @@ Connect SPARQLgraph to the demo virtuoso server by pulling the File->Load menu.
 
 ![](../raw/master/documentationFiles/SPARQLgraph%20load.jpg)
 
-Enter these values
-* **Name: "Batteries"** or some related name
-* **Type: "Virtuoso"**
-* **Domain: "http://kdl.ge.com/"** This will cause SPARQLgraph to treat URI's with this prefix to be displayed in the model pane.  Path-finding will be restricted to this domain.
-* **Server URL: http://localhost:2420** This tells SPARQLgraph that virtuoso is on the same server as the SPARQLgraph services.
-* **Dataset: make something up** It should be unique so you don't collide with other users.  This is a demo server, so no guarantees!
+1. Hit the "New" button, and "OK" on the message dialog which will appear if you do not yet have any other connection information.
+
+1. Enter these values
+    * **Name: "Batteries"** or some related name
+    * **Domain: "http://kdl.ge.com/"** This will cause SPARQLgraph to treat URI's with this prefix to be displayed in the 
+model pane.  Path-finding will be restricted to this domain.
+    * **Server URL: http://localhost:2420** This tells SPARQLgraph that virtuoso is on the same server as the SPARQLgraph services.
+    * **Type: "Virtuoso"**
+    * **Dataset: make something up** It should be unique so you don't collide with other users.  This is a demo server, so no guarantees!  e.g. **http://battery_demo/something/unique**  Note that the protocol and ':' are required.
 * repeat **Server URL** and **Dataset** under "Ontology Endpoint".  This tells SPARQLgraph where your data will be stored.
 
-Now hit **Save**, then **Submit**.
+Now hit **Submit**.
+
+You've connected to virtuoso with a named graph.
 
 You should get a message
 ```
