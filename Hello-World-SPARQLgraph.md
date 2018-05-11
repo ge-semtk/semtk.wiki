@@ -121,7 +121,6 @@ This will be used to change spaces to underscores in some of the incoming data.
 Drag the columns, texts, and transform to the left until your screen looks like the picture below.  Note that all items are dragged from right to left into the rows provided for each element of the nodegroup.   The "RMSPACE" transform should be dropped directly on top of "BATTERY NAME".
 
 ![](../raw/master/documentationFiles/SPARQLgraph%20battery%20map.jpg)
-`<image src="../raw/master/documentationFiles/SPARQLgraph battery map.jpg">`
 
 ## Import the data
 Return to the **Import** tab.   Make sure that "data: http://battery/demo" is selected in the dropdown.  At the bottom, the nodegroup will be populated from your query, and the data file will be populated from the **Mapping** tab activities.  You can simply hit the **Import** button.  
