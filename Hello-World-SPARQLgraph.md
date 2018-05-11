@@ -98,17 +98,17 @@ blue one,B101,blue
 ```
 Drag your downloaded file to **Drop CSV file** and all the column headers will appear on the right.
 
-###Create a Base URI
+### Create a Base URI
 Open **Options** and enter "http://data" in the "Base URI" field
 
-###Create some text fields
+### Create some text fields
 Click on **+New** and create two text fields:
 * "Battery_"
 * "Cell_"
 
 These will be used in a moment to help name our battery and cell data.
 
-###Create a Transform
+### Create a Transform
 Click on **+New** to create a transform:
 * Name: RmSpace
 * Type: Replace All
@@ -117,17 +117,17 @@ Click on **+New** to create a transform:
 
 This will be used to change spaces to underscores in some of the incoming data.
 
-###Build the mapping
+### Build the mapping
 Drag the columns, texts, and transform to the left until your screen looks like this:
 ![](../raw/master/documentationFiles/SPARQLgraph%20battery%20map.jpg)
 `<image src="../raw/master/documentationFiles/SPARQLgraph battery map.jpg">`
 
-##Import the data
+## Import the data
 Return to the **Import** tab.   The nodegroup will be populated from your query, and the data file will be populated from the **Mapping** tab activities.  You can simply hit the **Import** button.  
 
 Not return to the **Query** tab and hit the **Execute** button at the top.   Your data will appear at the bottom in the **Results** section.
 
-##Save
+## Save
 Use Nodegroup->download to save your work.   The resulting json file can be dragged back onto the canvas, and the following will be restored:
 * connection to virtuoso
 * query
@@ -135,7 +135,7 @@ Use Nodegroup->download to save your work.   The resulting json file can be drag
 
 Your data, of course, is stored in virtuoso.  Remember that on the demo virtuoso server it is removed daily.
 
-##Explore import results
+## Explore import results
 
 Make sure that the **show namespace** button is checked when you hit the **Execute** button, and look carefully at the data that was returned. 
 
