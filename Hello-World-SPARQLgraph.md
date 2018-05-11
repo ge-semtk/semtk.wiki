@@ -83,7 +83,7 @@ If you accidentally click "?Battery : Cell" or "?Cell : color" and create new no
 
 All of these have been added to a "Select distinct" query.  When you hit the **Execute** button, you'll see that that results are empty.  No data has been loaded yet.  The **Query** section will show the text of the query generated.
 ![](../raw/master/documentationFiles/SPARQLgraph%20battery%20query.jpg)
-##Load data
+## Load data
 Now go to the **Map Input** tab to begin loading data.  Notice that there is a row on the left for each possible value that could be loaded into the nodegroup you created on the **Query** tab.
 
 Download [sampleBattery.csv](../raw/master/documentationFiles/sampleBattery.csv).  It contains some data that looks like this:
