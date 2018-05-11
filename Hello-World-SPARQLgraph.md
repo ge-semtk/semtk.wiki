@@ -123,10 +123,12 @@ Drag the columns, texts, and transform to the left until your screen looks like 
 ![](../raw/master/documentationFiles/SPARQLgraph%20battery%20map.jpg)
 
 ## Import the data
-Return to the **Import** tab.   Make sure that "data: http://battery/demo" is selected in the dropdown.  At the bottom, the nodegroup will be populated from your query, and the data file will be populated from the **Mapping** tab activities.  You can simply hit the **Import** button.  
+Return to the **Import** tab.  At the bottom, the nodegroup will be populated from your query, and the data file will be populated from the **Mapping** tab activities.  You can simply hit the **Import** button.  
 
 Now return to the **Query** tab and hit the **Execute** button at the top.   Your data will appear at the bottom in the **Results** section.
 
+
+![](../raw/master/documentationFiles/SPARQLgraph%20battery%20results.PNG)
 ## Save
 Use Nodegroup->download to save your work.   The resulting json file can be dragged back onto the canvas, and the following will be restored:
 * connection to virtuoso
