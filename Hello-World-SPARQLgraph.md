@@ -57,13 +57,15 @@ This SADL is compiled into an OWL model file.  A copy can be found in [sampleBat
 To load this model:
 * download [sampleBattery.owl](../raw/master/documentationFiles/sampleBattery.owl)
 * open the "Import" tab in SPARQLgraph
+* click '> Graph Tools' to open the pane
+* choose 'model: http://battery/demo' in the dataset dropdown
 ![](../raw/master/documentationFiles/SPARQLgraph%20battery%20import.jpg)
+
 Continue:
-* open "Graph Tools"
-* drag the file to "Drop OWL file"
+* drag the owl file to "Drop OWL file"
 * hit the "Upload Owl" button.
 
-Now a **Reload** button will appear.  Press it and go back to the query tab.
+Now a **Reload** button will appear.  Press it, then use the 'Query' button at the top to go back to the query tab.
 
 ##Build a simple query
 Back on the query tab, hit the **Expand** button or click through the tree to open and close items.  You'll see the model that you just uploaded.
