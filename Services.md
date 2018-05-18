@@ -10,7 +10,6 @@ SemTK includes a number of web service components to simplify interaction with t
 * [Results Service](#results-service)
 * [Status Service](#status-service)
 * [Hive Service](#hive-service)
-* [Oracle Service](#oracle-service)
 
 # Query Service
 
@@ -58,6 +57,3 @@ The Status Service is a mechanism to keep track of in-progress and completed tas
 
 This service is a wrapper for Apache Hive, which is an option as a data source for ingestion to the semantic store.
 
-# Oracle Service
-
-This service is a wrapper for Oracle, which is an option as a data source for ingestion to the semantic store.
