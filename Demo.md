@@ -11,7 +11,8 @@ You're connected to a virtuoso graph running on this AWS server.  If you run del
 
 **Connection is not saved locally.   Do you want to save it?**
 * Cancel - don't choose this or the demo will disappear
-* Don't Save  / Save - you're feeling lucky, choose either one
+* Don't Save - if you don't save it and you never save anything else, this demo will appear each time you visit
+* Save - the demo will stop popping up when you visit
 
 ## Execute a query
 
