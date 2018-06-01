@@ -9,6 +9,10 @@ You can get back here again some day by
 ## Before you start
 You're connected to a virtuoso graph running on this AWS server.  If you run delete queries or insert data, all users will see it.  If someone else has deleted or otherwise mucked up the graph, you'll have to wait until tomorrow after the site has completed its daily refresh.  If this is the case, try out the ["Hello World" demo](hello-world-sparqlgraph) using your own graph name instead.
 
+**Connection is not saved locally.   Do you want to save it?**
+* Cancel - don't choose this or the demo will disappear
+* Don't Save  / Save - you're feeling lucky, choose either one
+
 ## Execute a query
 
 There is a connection and a nodegroup pre-loaded.  Some data has been pre-loaded too.  You can execute the query by:
