@@ -15,7 +15,7 @@ To be ingested as a URI, a string must pass these validations:
 ### Prefixing
 First note that an ingestion template may use a text field ending in "#" to add a prefix to ingested data.
 
-After the entire URI value is built, if it contains no prefix (i.e. if the URI does not contain "#") 
+After the entire URI value is built, if it contains no prefix (i.e. if the URI contains neither of: "#", "://") 
 
 1) **Enumerated** - If a URI is being assigned to an instance of a Class that is specified by "owl:oneOf" (SADL "must be one of"), then input strings may be either the entire URL or case-sensitive local prefix.   Local prefixes will be changed to the matching full URI by the ingestion service.
 
