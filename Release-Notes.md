@@ -1,6 +1,8 @@
+## 2.1.1-SNAPSHOT
+
 Support URI's with no "#" during ingestion.  This allows compatibility with marginally-compliant external data that uses URLs as URIs.
 
-## Version 2.1
+## 2.1.RELEASE
 
 ## Jan 2018
 
