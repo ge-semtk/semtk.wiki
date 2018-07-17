@@ -4,6 +4,4 @@ Support URI's with no "#" during ingestion.  This allows compatibility with marg
 
 ## 2.1.RELEASE
 
-## Jan 2018
-
-**Ingestion by URI-lookup** - major improvement to ingestion allows new data to be attached to existing data by look-up instead of using formulae to generate matching URIs.
+* Ingestion by URI-lookup** - major improvement to ingestion allows new data to be attached to existing data by look-up instead of using formulae to generate matching URIs.
