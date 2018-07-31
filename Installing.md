@@ -96,25 +96,6 @@ When using a reverse proxy, the urls in the “Configuration” step above would
 url : "http://my.machine.ge.com/ingestion/ingestion/",                       
 url : "http://my.machine.ge.com/sparqlquery/sparqlQueryService/",
 ``` 
- 
-## Recipe: updating from github
-
-```
-$ cd SEMTK
-$ git pull
-
-  ** Or if you have changed things and want to overwrite changes:**
-   $ git fetch –all
-   $ git reset –hard origin/master
-
-$ chmod +x ./*.sh
-$ mvn clean install -DskipTests
-$ ./stopSparqlgraphServices.sh
-$ ./startSparqlgraphServices.sh
-$ sudo ./updateWebapps.sh WEBAPPS
-```
-
-Unless the configuration files have changed on github, this will preserve your local configuration.
 
 ## Load OWL models into triple store
 
