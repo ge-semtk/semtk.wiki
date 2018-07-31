@@ -62,17 +62,19 @@ $ ./startServices.sh
 ```
 
 ## Install the SemTK UI:
+Presuming you first set up Tomcat or an equivalent web server, and that it serves content from the folder: WEBAPPS...
+
 ```
 $ ./updateWebapps.sh WEBAPPS
 ```
 
-Hit the new URLs
+### Hit the new URLs
 
 **my.machine.com/sparqlGraph/index.html**
 
 **my.machine.com/sparqlForm/index.html**
  
-Using a reverse proxy instead
+### Using a reverse proxy instead
 
 If your web machine can only be reached on ports like 80, 8080, 443 then you’ll need to use a reverse proxy.
 
