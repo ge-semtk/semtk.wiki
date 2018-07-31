@@ -39,7 +39,7 @@ $ mvn clean install -DskipTests
 ## Create a local config file
 A default configuration file (`.env`) is included with the SemTK code.  Typically, some of the settings in this file will need to be overridden for the local environment.  This should be done by creating a file called `ENV_OVERRIDE`.
 
-For example, the `.env` file contains
+For example, the `.env` file contains a placeholder location which is likely non-existent in the new environment:
 ```
 export resultsFileLocation=/tmp/DISPATCH_RESULTS
 ```
@@ -50,46 +50,18 @@ export resultsFileLocation=/directory12345/semtk-results
 
 Note: the `ENV_OVERRIDE` file will not be changed if the SemTK code is updated (e.g. with a `git pull`)
 
+_Add list of typical configs that need to be overridden or checked_
+
 ## Start the SemTK services:
 ```
 $ ./startServices.sh
 ```
- 
 
 ## Install the SemTK UI:
 ```
 $ ./updateWebapps.sh WEBAPPS
 ```
-The output from this command will include messages like below.  Inspect each entry and configure for the correct server. Some (but not all) of these configurations are listed below.
-```
-WARNING: file needs to be modified for local configuration: /no_backup/tomcat/apache-tomcat-8.0.18/webapps/*
-```
-SPARQLgraph and SPARQLform use a number of services whose ports are determined in startServices.sh.
 
-You must change two configuration files so that the urls of the services point to your machine:
-
-_WEBAPPS_/sparqlGraph/main-oss/sparqlgraphconfigOss.js :
-```
-service : {
-                ingestion :{
-                        url : "http://my.machine.com:12091/ingestion/",
-                },
-
-                sparqlQuery:{
-                        url : "http://my.machine.com:12050/sparqlQueryService/",
-                },
-                ...
-        },
-```
-_WEBAPPS_/sparqlForm/main-oss/sparqlformconfig.js :
-```
-services : {
-                        "query" : {
-                                "url" : "http://my.machine.com:12050/sparqlQueryService/",
-                        },
-                        ...
-                },
-```
 Hit the new URLs
 
 **My.machine.com/sparqlGraph/index.html**
