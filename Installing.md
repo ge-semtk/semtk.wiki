@@ -6,8 +6,7 @@ These are instructions to get the SemTK services and UI (SPARQLgraph, SPARQLform
 
 Create a directory (referred to below as _SEMTK_) for SemTK code.
 
-Create a directory (referred to below as _WEBAPPS_) within your web server (e.g. Tomcat) for the SemTK web app.  
-Example: `/no_backup/tomcat/apache-tomcat-8.0.18/webapps/semtk`
+Create a directory (referred to below as _WEBAPPS_) within your web server (e.g. Tomcat) for the SemTK web app.  Example: `/no_backup/tomcat/apache-tomcat-8.0.18/webapps/semtk`
  
 ## If you need to install GIT
 
