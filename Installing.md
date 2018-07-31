@@ -37,9 +37,18 @@ $ mvn clean install -DskipTests
 ```
 
 ## Create a local config file
-A default configuration file (`.env`) is included with the SemTK code.  Typically, some of the settings in this file will need to be overridden for the local environment.  This should be done by creating a file called ENV_OVERRIDE.
+A default configuration file (`.env`) is included with the SemTK code.  Typically, some of the settings in this file will need to be overridden for the local environment.  This should be done by creating a file called `ENV_OVERRIDE`.
 
-Note: the ENV_OVERRIDE file will not be changed if the SemTK code is updated (e.g. with a `git pull`)
+For example, the `.env` file contains
+```
+export resultsFileLocation=/tmp/DISPATCH_RESULTS
+```
+This may be overridden in `ENV_OVERRIDE` to point to an arbitrary environment-specific location:
+```
+export resultsFileLocation=/directory12345/semtk-results
+```
+
+Note: the `ENV_OVERRIDE` file will not be changed if the SemTK code is updated (e.g. with a `git pull`)
 
 ## Start the SemTK services:
 ```
