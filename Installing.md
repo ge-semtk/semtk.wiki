@@ -1,13 +1,12 @@
-# Installing SPARQLgraph & SPARQLform on a LINUX server
+# Installing
 
-This document should get the web apps and services running on your web server.
-It presumes LINUX, but should easily translate to other web servers.
- 
+These are instructions to get the SemTK services and web apps (SPARQLgraph, SPARQLform) up and running.  It presumes Linux, but can run on Windows as well.
+
 ## Set up directories
 
-You should have a semtk folder, referred to herein as _SEMTK_.
+Create a directory (referred to below as _SEMTK_) for SemTK code.
 
-Your web server should have a webapps folder, referred to herein as _WEBAPPS_.
+Create a directory (referred to below as _WEBAPPS_) within your web server (e.g. Tomcat) for the SemTK web app.
  
 ## If you need to install GIT
 
@@ -28,18 +27,18 @@ $ sudo sed -i s/\$releasever/6/g /etc/yum.repos.d/epel-apache-maven.repo
 $ sudo yum install -y apache-maven
 ```
  
-## Installing semtk
+## Get and build the code
 
-This will get everything:
 ```
 $ cd SEMTK
 $ git clone https://github.com/ge-semtk/semtk.git
+$ mvn clean install -DskipTests
 ```
  
 
-## Make and start the services:
+## Start the SemTK services:
 ```
-$ mvn clean install -DskipTests
+
 $ sudo 
 ./startServices.sh
 ```
