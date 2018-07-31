@@ -27,6 +27,11 @@ $ sudo wget http://repos.fedorapeople.org/repos/dchen/apache-maven/epel-apache-m
 $ sudo sed -i s/\$releasever/6/g /etc/yum.repos.d/epel-apache-maven.repo
 $ sudo yum install -y apache-maven
 ```
+
+## Install Virtuoso triple store
+
+Virtuoso is available through OpenLink Software.   Installation instructions can be found on: 
+[http://virtuoso.openlinksw.com/howto/](http://virtuoso.openlinksw.com/howto/)
  
 ## Get and build the code
 
@@ -64,9 +69,9 @@ $ ./updateWebapps.sh WEBAPPS
 
 Hit the new URLs
 
-**My.machine.com/sparqlGraph/index.html**
+**my.machine.com/sparqlGraph/index.html**
 
-**My.machine.com/sparqlForm/index.html**
+**my.machine.com/sparqlForm/index.html**
  
 Using a reverse proxy instead
 
@@ -91,10 +96,6 @@ When using a reverse proxy, the urls in the “Configuration” step above would
 url : "http://my.machine.ge.com/ingestion/ingestion/",                       
 url : "http://my.machine.ge.com/sparqlquery/sparqlQueryService/",
 ``` 
-## Bonus: installing virtuoso
-
-Virtuoso is available through OpenLink Software.   Installation instructions can be found on: 
-[http://virtuoso.openlinksw.com/howto/](http://virtuoso.openlinksw.com/howto/)
  
 ## Recipe: updating from github
 
