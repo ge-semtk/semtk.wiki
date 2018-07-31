@@ -116,6 +116,12 @@ $ sudo ./updateWebapps.sh WEBAPPS
 
 Unless the configuration files have changed on github, this will preserve your local configuration.
 
+## Load OWL models into triple store
+
+The following OWL models are needed.  They can be found under `sparqlGraphLibrary/src/main/semantics/`.
+* `serviceJob.owl`: stores job status. Typically loaded to dataset `http://research.ge.com/semtk/services`
+* `prefabNodeGroup.owl`: Used by the node group store service to store nodegroups.  Typically loaded to dataset `http://research.ge.com/knowledge/prefab`
+
 ## Bonus: Docker support
 
 Some of the modules in semTK contain scripts that allow those modules to be containerized using Docker. A containerized module would contain a Dockerfile in its directory.
