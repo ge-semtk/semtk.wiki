@@ -6,13 +6,14 @@ These are instructions to get the SemTK services and web apps (SPARQLgraph, SPAR
 
 Create a directory (referred to below as _SEMTK_) for SemTK code.
 
-Create a directory (referred to below as _WEBAPPS_) within your web server (e.g. Tomcat) for the SemTK web app.
+Create a directory (referred to below as _WEBAPPS_) within your web server (e.g. Tomcat) for the SemTK web app.  
+Example: `/no_backup/tomcat/apache-tomcat-8.0.18/webapps/semtk`
  
 ## If you need to install GIT
 
 This might work for you
 ```
-$ Sudo yum install git
+$ sudo yum install git
 $ git config user.name “Your Name”
 $ git config user.email “You@email.com”`
 ```
@@ -34,17 +35,19 @@ $ cd SEMTK
 $ git clone https://github.com/ge-semtk/semtk.git
 $ mvn clean install -DskipTests
 ```
- 
+
+## Create a local config file
+A default configuration file (`.env`) is included with the SemTK code.  Typically, some of the settings in this file will need to be overridden for the local environment.  This should be done by creating a file called ENV_OVERRIDE.
+
+Note: the ENV_OVERRIDE file will not be changed if the SemTK code is updated (e.g. with a `git pull`)
 
 ## Start the SemTK services:
 ```
-
-$ sudo 
-./startServices.sh
+$ ./startServices.sh
 ```
  
 
-## Install the SparqlGraph UI your server (might need sudo):
+## Install the SemTK UI:
 ```
 $ ./updateWebapps.sh WEBAPPS
 ```
