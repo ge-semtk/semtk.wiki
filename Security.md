@@ -13,6 +13,10 @@ There are two layers of security described in the following sections:
 
 If no **user_name** header is found, all REST calls will be **anonymous**.  If no other security settings have been made, this will allow all actions to occur without security.
 
+# Security properties
+
+None yet.
+
 # Security JAVA code
 
 Security-related objects are found in the SparqlGraphLibrary package **com.ge.research.semtk.auth**
@@ -46,3 +50,6 @@ Two exceptions exist:
 1. The **AuthorizationManager** manages a list of job administrators, who can perform any action on any job
 2. A safe piece of code behind the reverse proxy can declare itsself with the ThreadAuthenticator to be the _jobAdmin_, in which case it is executed as a job administrator.  This is used primarily for tasks such as the clean up of old jobs.
 
+## Loading Job Administrators
+
+Job administrators can be loaded using **auth_job_admin.json** from SparqlGraphLibrary's src/main/resources/nodegroups folder.
