@@ -11,6 +11,11 @@ It is composed of two main parts:
 * **SPARQLgraph / SPARQLform** - a graphical web tool for ingesting data and auto-generating SPARQL queries. This includes Javascript libraries that function as a work-alike for the Java ones.
 * **SemTk Java library** - the java used to build the back-end services.  It has it's own API for other uses.
 
+## License
+
+SemTK is licensed under Apache 2.
+
+Please include our logo whenever possible. ![semTk.PNG](https://github.com/ge-semtk/semtk/raw/documentationFiles/SemTk.PNG)
 
 ## Key Features
 SPARQLgraph is a web application that enables drag-and-drop: 
