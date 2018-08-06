@@ -1,3 +1,8 @@
+### ISWC 2018 SemTK: A Semantics Toolkit for User-friendly SPARQL Generation and Semantic Data Management 
+Paul Cuddihy, Justin McHugh, Jenny Williams, Varish Mulwad, and Kareem Aggour
+
+Publication Oct 2018
+
 ### IEEE Big Data 2017 Integrated Access to Big Data Polystores through a Knowledge-driven Framework
 [Justin McHugh, Paul Cuddihy, Jenny Williams, Kareem Aggour, Vijay Kumar, and Varish Mulwad](http://ieeexplore.ieee.org/abstract/document/8258083/)
 
