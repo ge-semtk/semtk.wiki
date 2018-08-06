@@ -15,7 +15,11 @@ If no **user_name** header is found, all REST calls will be **anonymous**.  If n
 
 # Security properties
 
-None yet.
+> &#35; How often to re-cache security into AuthorizationManager<br>
+> auth.refreshFreqSeconds=300
+>
+> &#35; Name of the graph holding auth info (using jobEndpoint properties for rest of the connection) <br>
+> auth.graphName=http://research.ge.com/semtk/services
 
 # Security JAVA code
 
