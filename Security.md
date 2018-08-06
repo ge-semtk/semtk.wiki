@@ -33,3 +33,16 @@ This class has static functions to parse HttpHeaders and hold the **user_name** 
 It also allows a piece of code (running behind the reverse proxy) to declare itself to be a _jobAdmin_ or _graphAdmin_.  This will enable cleanup of old jobs, etc.
 
 The ThreadAuthenticator works with the RestClient to make sure that additional SemTK calls made out of this thread have the appropriate headers for downstream ThreadAuthenticators.
+
+## AuthorizationManager.java
+
+This reads and caches information from the triplestore's security graph, and makes decisions on whether a thread is allowed to access a resource.  If not, it will throw an **AuthenticationException**
+
+# Job Security
+
+The status and results services enforce authorization such that once a job is created, only its owner can perform any action pertaining to it.
+
+Two exceptions exist:
+1. The **AuthorizationManager** manages a list of job administrators, who can perform any action on any job
+2. A safe piece of code behind the reverse proxy can declare itsself with the ThreadAuthenticator to be the _jobAdmin_, in which case it is executed as a job administrator.  This is used primarily for tasks such as the clean up of old jobs.
+
