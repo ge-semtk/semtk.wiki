@@ -15,7 +15,7 @@ It is composed of two main parts:
 
 SemTK is licensed under Apache 2.
 
-Please include our logo whenever possible. ![semTk.PNG](https://github.com/ge-semtk/semtk/raw/documentationFiles/SemTk.PNG)
+Please include our logo whenever possible. ![SemTk.PNG](../raw/master/documentationFiles/SemTk.PNG)
 
 ## Key Features
 SPARQLgraph is a web application that enables drag-and-drop: 
