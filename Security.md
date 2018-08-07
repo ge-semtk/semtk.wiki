@@ -56,4 +56,6 @@ Two exceptions exist:
 
 ## Loading Job Administrators
 
-Job administrators can be loaded using **auth_job_admin.json** from SparqlGraphLibrary's src/main/resources/nodegroups folder.
+Job administrators can be loaded using **auth_user_groups.json** from SparqlGraphLibrary's src/main/resources/nodegroups folder.  The group name "JobAdmin" will gain administrator access to jobs.
+
+Alternatively, **src/main/Semantics/SADL/authorization.sadl** describes the authorization model that is loaded along with instance data into the property **auth.graphName** described above.
