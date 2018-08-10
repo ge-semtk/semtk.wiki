@@ -9,6 +9,13 @@ There are two layers of security described in the following sections:
 1. Job security - insures that users only interact with jobs they own
 2. Graph security - controls read/write access to graphs  (not yet released)
 
+## Reserved security graphs, users, groups
+
+These graphs, users, groups may have special privileges and may be created for unit testing.   These user names should not be allowed by the reverse proxy graphs and groups should be avoided:
+* users starting with **testuser_**
+* user groups starting with **securityTest**
+* the graph "http://securityTest"
+
 ## Operating without security
 
 If no **user_name** header is found, all REST calls will be **anonymous**.  If no other security settings have been made, this will allow all actions to occur without security.
