@@ -1,3 +1,5 @@
+## Publications
+
 ### ISWC 2018 SemTK: A Semantics Toolkit for User-friendly SPARQL Generation and Semantic Data Management 
 Paul Cuddihy, Justin McHugh, Jenny Williams, Varish Mulwad, and Kareem Aggour
 
@@ -9,8 +11,10 @@ Publication Oct 2018
 ### arXiv 2017: SemTK: An Ontology-first, Open Source Semantic Toolkit for Managing and Querying Knowledge Graphs
 [Paul Cuddihy, Justin McHugh, Jenny Weisenberg Williams, Varish Mulwad, Kareem S. Aggour. 2017. SemTK: An Ontology-first, Open Source Semantic Toolkit for Managing and Querying Knowledge Graphs.  https://arxiv.org/abs/1710.11531.](https://arxiv.org/abs/1710.11531)
 
-### U.S. Patent Application US20170351685A1 Dec 2017 
-[Method and tool for browsing semantic data and creating queries using a domain/range representation](https://patents.google.com/patent/US20170351685A1/en)
+### IEEE 2015: Semantics for Big Data access & integration: Improving industrial equipment design through increased data usability
+[Jenny Weisenberg Williams, Paul Cuddihy, Justin McHugh, Kareem S. Aggour, Arvind Menon, Steven M. Gusta fson, and Timothy Healy. 2015. Semantics for Big Data access & integration: Improving industrial equipment design through increased data usability. In Proceedings of the IEEE International Conference on Big Data. 1103–1112. https://doi.org/10.1109/BigData.2015.7363864](https://doi.org/10.1109/BigData.2015.7363864)
+
+## Patents
 
 ### U.S. Patent 2017: Method and tool for browsing semantic data and creating queries using a domain/range representation
 [PE Cuddihy, JDS McHugh, RKR Palla. Method and tool for browsing semantic data and creating queries using a domain/range representation. US Patent 9,760,614. 2017.](https://www.google.com/patents/US9760614)
@@ -18,5 +22,8 @@ Publication Oct 2018
 ### U.S. Patent application Mar 2016
 [Systems and methods for semantically-informed querying of time series data stores](https://patents.google.com/patent/US20160078128A1/en)
 
-### IEEE 2015: Semantics for Big Data access & integration: Improving industrial equipment design through increased data usability
-[Jenny Weisenberg Williams, Paul Cuddihy, Justin McHugh, Kareem S. Aggour, Arvind Menon, Steven M. Gusta fson, and Timothy Healy. 2015. Semantics for Big Data access & integration: Improving industrial equipment design through increased data usability. In Proceedings of the IEEE International Conference on Big Data. 1103–1112. https://doi.org/10.1109/BigData.2015.7363864](https://doi.org/10.1109/BigData.2015.7363864)
+### US Patent App. 20165
+[System and method for automatically publishing a web form from a semantic query]
+(https://patents.google.com/patent/US20160078128A1/en)
+
+
