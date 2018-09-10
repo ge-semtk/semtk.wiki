@@ -21,7 +21,7 @@ Publication Oct 2018
 
 ### US Patent App. Sep 2016
 [System and method for automatically publishing a web form from a semantic query]
-(https://patents.google.com/patent/US20160078128A1/en)
+(https://patents.google.com/patent/US20160224569A1/en)
 
 ### U.S. Patent application Mar 2016
 [Systems and methods for semantically-informed querying of time series data stores](https://patents.google.com/patent/US20160078128A1/en)
