@@ -19,11 +19,10 @@ Publication Oct 2018
 ### U.S. Patent 2017: Method and tool for browsing semantic data and creating queries using a domain/range representation
 [PE Cuddihy, JDS McHugh, RKR Palla. Method and tool for browsing semantic data and creating queries using a domain/range representation. US Patent 9,760,614. 2017.](https://www.google.com/patents/US9760614)
 
-### U.S. Patent application Mar 2016
-[Systems and methods for semantically-informed querying of time series data stores](https://patents.google.com/patent/US20160078128A1/en)
-
-### US Patent App. 20165
+### US Patent App. Sep 2016
 [System and method for automatically publishing a web form from a semantic query]
 (https://patents.google.com/patent/US20160078128A1/en)
 
+### U.S. Patent application Mar 2016
+[Systems and methods for semantically-informed querying of time series data stores](https://patents.google.com/patent/US20160078128A1/en)
 
