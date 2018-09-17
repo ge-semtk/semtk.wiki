@@ -26,4 +26,4 @@ Publication Oct 2018
 [Systems and methods for semantically-informed querying of time series data stores](https://patents.google.com/patent/US20160078128A1/en)
 
 ## References
-[Alex Iankulski et al.  Depend on Docker.  Docker Con 2018](https://github.com/bhgedigital/depend-on-docker/)
+[Alex Iankulski et al.  Depend on Docker.  DockerCon 2018](https://github.com/bhgedigital/depend-on-docker/blob/master/docs/DCSF18-DependOnDocker-20180620.pdf)
