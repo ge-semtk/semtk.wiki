@@ -29,6 +29,13 @@ The Ontology Info Service provides information about the ontology (semantic mode
 
 # Nodegroup Service
 
+The Nodegroup Service allows creation and editing of nodegroups.  The general flow is for a caller to provide nodegroup JSON and connection information for the ontology, and recieve new nodegroup JSON in return.
+
+Note the following:
+* the **jsonRenderedNodeGroup** endpoint parameter may be the JSON from a SparqlGraphJson (including the connection information, NodeGroup, and ImportSpec) or simply a NodeGroup.   Endpoints that require the ontology via connection JSON will throw an error if the connection is missing from the **jsonRenderedNodeGroup**, while those that don't need the ontology will process either form of the parameter.
+
+* endpoints that use a **conn** or **jsonRenderedNodeGroup** connection to retrieve an ontology will cache the ontology for future calls to the Nodegroup Service.   If the ontology changes between calls, it may take several minutes before the services sees the new version.
+
 # Nodegroup Store Service
 
 The Nodegroup Store Service allows for storage and retrieval of nodegroups.  Nodegroups store information about how to generate semantic queries about a subgraph of interest.  Nodegroups may also store information such as a SPARQL connection and/or data loading specifications.  
