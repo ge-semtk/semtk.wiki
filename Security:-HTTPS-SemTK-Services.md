@@ -1,6 +1,8 @@
 This page describes how to configure the SemTK Services to run using HTTPS instead of HTTP.
 
-1) Configure the SemTK Services to accept HTTPS requests.  Set these environment variables in semtk-opensource/ENV_OVERRIDE:
+## Configure the SemTK Services to accept HTTPS requests.  
+
+Set these environment variables in semtk-opensource/ENV_OVERRIDE:
 ```
 export SSL_ENABLED=true
 export SSL_KEY_STORE_TYPE=PKCS12
@@ -16,7 +18,9 @@ To confirm that services are starting up with HTTPS settings, check for ssl.enab
 2018-10-15 11:40:34 --------------------------------------
 ```
 
-2) Configure SemTK Java clients to make HTTPS calls by overriding $SERVICE_PROTOCOL (and all environment variables that depend on it) in semtk-opensource/ENV_OVERRIDE:
+##  Configure SemTK Java clients to make HTTPS calls
+
+Override $SERVICE_PROTOCOL (and all environment variables that depend on it) in semtk-opensource/ENV_OVERRIDE:
 ```
 export SERVICE_PROTOCOL=https
 export SPARQLQUERY_SERVICE_PROTOCOL=${SERVICE_PROTOCOL}
