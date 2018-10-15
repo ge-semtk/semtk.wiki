@@ -1,6 +1,6 @@
 This page describes how to configure the SemTK Services to run using HTTPS instead of HTTP.
 
-## Configure the SemTK Services to accept HTTPS requests
+## Configure SemTK Services to accept HTTPS requests
 
 Set these environment variables in semtk-opensource/ENV_OVERRIDE:
 ```
@@ -9,7 +9,7 @@ export SSL_KEY_STORE_TYPE=PKCS12
 export SSL_KEY_STORE=/path/to/keystore/keystore.p12
 export SSL_KEY_STORE_PASSWORD=whatever
 ```
-To confirm that services are starting up with HTTPS settings, check for ssl.enabled to print in the service logs, at startup time:
+To confirm that services are starting up with HTTPS settings, check the service logs at startup time:
 ```
 2018-10-15 11:40:33 ----- PROPERTIES: --------------------
 ...
