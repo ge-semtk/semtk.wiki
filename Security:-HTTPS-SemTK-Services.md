@@ -1,6 +1,6 @@
 This page describes how to configure the SemTK Services to run using HTTPS instead of HTTP.
 
-## Configure the SemTK Services to accept HTTPS requests.  
+## Configure the SemTK Services to accept HTTPS requests
 
 Set these environment variables in semtk-opensource/ENV_OVERRIDE:
 ```
