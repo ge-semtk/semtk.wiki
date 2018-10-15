@@ -7,7 +7,7 @@ export SSL_KEY_STORE_TYPE=PKCS12
 export SSL_KEY_STORE=/path/to/keystore/keystore.p12
 export SSL_KEY_STORE_PASSWORD=whatever
 ```
-To confirm, check for ssl.enabled to print in the service logs, at startup time:
+To confirm that services are starting up with HTTPS settings, check for ssl.enabled to print in the service logs, at startup time:
 ```
 2018-10-15 11:40:33 ----- PROPERTIES: --------------------
 ...
@@ -46,4 +46,8 @@ export NGEXEC_URL=${SERVICE_PROTOCOL}://${NODEGROUPEXECUTION_SERVICE_HOST}:${POR
 export NG_URL=${SERVICE_PROTOCOL}://${NODEGROUP_SERVICE_HOST}:${PORT_NODEGROUP_SERVICE}/nodeGroup/
 
 export WEB_PROTOCOL=${SERVICE_PROTOCOL}
+```
+To confirm that clients are using HTTPS to make service calls, look for entries like this in the logs:
+```
+2018-10-15 11:47:24 Connecting to: https://host:12051/status/setPercentComplete
 ```
