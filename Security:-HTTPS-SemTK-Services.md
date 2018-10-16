@@ -8,6 +8,9 @@ export SSL_ENABLED=true
 export SSL_KEY_STORE_TYPE=PKCS12
 export SSL_KEY_STORE=/path/to/keystore/keystore.p12
 export SSL_KEY_STORE_PASSWORD=whatever
+
+## for CURL command to check if the services are up
+export no_proxy=localhost,127.0.0.1,.ge.com
 ```
 To confirm that services are starting up with HTTPS settings, check the service logs at startup time:
 ```
