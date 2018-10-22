@@ -58,3 +58,5 @@ To confirm that clients are using HTTPS to make service calls, look for entries 
 ```
 2018-10-15 11:47:24 Connecting to: https://host:12051/status/setPercentComplete
 ```
+
+Note: the CURL command in startServices.sh uses the --insecure option, which makes it perform encryption only (while skipping certificate validation)
