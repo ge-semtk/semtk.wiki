@@ -18,7 +18,8 @@ These graphs, users, groups may have special privileges and may be created for u
 
 ## Operating without security
 
-If no **user_name** header is found, all REST calls will be **anonymous**.  If no other security settings have been made, this will allow all actions to occur without security.
+If there is no security proxy such that the **user_name** header is found, all REST calls will be authenticated to **anonymous**.
+If the **auth.graphName** property is missing or empty, no attempt at authorization will take place.
 
 # Security properties
 
