@@ -29,6 +29,31 @@ These graphs, users, groups may have special privileges and may be created for u
 > &#35; Name of the graph holding auth info (using jobEndpoint properties for rest of the connection) <br>
 > auth.graphName=http://research.ge.com/semtk/services
 
+Security uses the same endpoint as other semtk services, specified by
+> .jobEndpointType
+> .jobEndpointDomain
+> .jobEndpointServerUrl
+> .JobEndpointUsername
+> .JobEndpointPassword
+
+These are used by 
+* the status and results services to load additional job administrators
+* the query service to authorize queries by graph
+
+# Job Security
+
+The status and results services enforce authorization such that once a job is created, only its owner can perform any action pertaining to it.
+
+Two exceptions exist:
+1. The **AuthorizationManager** manages a list of job administrators, who can perform any action on any job
+2. A safe piece of code behind the reverse proxy can declare itsself with the ThreadAuthenticator to be the _jobAdmin_, in which case it is executed as a job administrator.  This is used primarily for tasks such as the clean up of old jobs.
+
+## Loading Job Administrators
+
+Job administrators can be loaded using **auth_user_groups.json** from SparqlGraphLibrary's src/main/resources/nodegroups folder.  The group name "JobAdmin" will gain administrator access to jobs.
+
+Alternatively, **src/main/resources/Semantics/SADL/authorization.sadl** describes the authorization model that is loaded along with instance data into the property **auth.graphName** described above.
+
 # Security JAVA code
 
 Security-related objects are found in the SparqlGraphLibrary package **com.ge.research.semtk.auth**
@@ -53,17 +78,3 @@ The ThreadAuthenticator works with the RestClient to make sure that additional S
 ## AuthorizationManager.java
 
 This reads and caches information from the triplestore's security graph, and makes decisions on whether a thread is allowed to access a resource.  If not, it will throw an **AuthenticationException**
-
-# Job Security
-
-The status and results services enforce authorization such that once a job is created, only its owner can perform any action pertaining to it.
-
-Two exceptions exist:
-1. The **AuthorizationManager** manages a list of job administrators, who can perform any action on any job
-2. A safe piece of code behind the reverse proxy can declare itsself with the ThreadAuthenticator to be the _jobAdmin_, in which case it is executed as a job administrator.  This is used primarily for tasks such as the clean up of old jobs.
-
-## Loading Job Administrators
-
-Job administrators can be loaded using **auth_user_groups.json** from SparqlGraphLibrary's src/main/resources/nodegroups folder.  The group name "JobAdmin" will gain administrator access to jobs.
-
-Alternatively, **src/main/resources/Semantics/SADL/authorization.sadl** describes the authorization model that is loaded along with instance data into the property **auth.graphName** described above.
