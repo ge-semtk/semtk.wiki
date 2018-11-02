@@ -109,6 +109,12 @@ The following OWL models are needed.  They can be found under `sparqlGraphLibrar
 $ ./stopServices.sh
 ```
 
+## Installing outside GE firewall (e.g. AWS)
+
+1. build inside GE firewall
+1. inside semtk-ge:  ./buildServiceJars.sh
+1. inside semtk-opensource:  ./buildServiceJars.sh
+
 ## Bonus: Docker support
 
 Some of the modules in semTK contain scripts that allow those modules to be containerized using Docker. A containerized module would contain a Dockerfile in its directory.
