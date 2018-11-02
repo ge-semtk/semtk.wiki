@@ -78,7 +78,7 @@ $ ./updateWebapps.sh WEBAPPS
 
 If your web machine can only be reached on ports like 80, 8080, 443 then you’ll need to use a reverse proxy.
 
-There are many ways to do this, but here are some example lines for a reverse proxy .conf file:
+There are many ways to do this, but here are some example lines for a reverse proxy .conf file (e.g. /etc/httpd/conf.d/default-site.conf)
 ```
     ProxyPass               /sparqlquery          http://127.0.0.1:12050/
     ProxyPassReverse        /sparqlquery          http://127.0.0.1:12050/
@@ -135,6 +135,8 @@ setup httpd [aws docs](https://docs.aws.amazon.com/efs/latest/ug/wt2-apache-web-
 * find root directory for server:  grep DocumentRoot /etc/httpd/conf/httpd.conf
 * we'll refer to this folder (e.g. /var/www/html) as **WEBAPPS** for the rest of these instructions
 
+Set up /etc/httpd/conf.d/default-site.conf as outlined above in the "proxy" section.
+
 setup in the os directory, and ENV_OVERRIDE file that looks something like this:
 ```
 # I needed to copy this whole folder to the node
@@ -156,6 +158,18 @@ export WEB_ONTOLOGYINFO_HOST=${HOST_IP}
 export WEB_NODEGROUPEXECUTION_HOST=${HOST_IP}
 export WEB_NODEGROUP_HOST=${HOST_IP}
 
+# set the ports to use a proxy
+export WEB_NODEGROUP_PORT=80/nodegroup
+export WEB_INGESTION_PORT=80/ingestion
+export WEB_SPARQL_QUERY_PORT=80/sparqlquery
+export WEB_STATUS_PORT=80/status
+export WEB_RESULTS_PORT=80/results
+export WEB_HIVE_PORT=80/hive
+export WEB_DISPATCH_PORT=80/dispatch
+export WEB_NODEGROUPSTORE_PORT=80/nodegroupstore
+export WEB_ONTOLOGYINFO_PORT=80/ontologyinfo
+export WEB_NODEGROUPEXECUTION_PORT=80/nodegroupexec
+
 # this is the only way to load a GE-specific variable that is needed in semtk-oss
 export DISPATCHER_CLASS_NAME=com.ge.research.semtk.sparqlX.dispatch.EdcDispatcher
 
@@ -172,7 +186,6 @@ function sethostname
                 export HOST_NAME=$(hostname)
 }
 ```
-
 In semtk-ge:    sudo ./updateWebapps-GE.sh /var/www/html
 
 export JAVA_HOME=/usr
