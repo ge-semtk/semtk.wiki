@@ -111,9 +111,74 @@ $ ./stopServices.sh
 
 ## Installing outside GE firewall (e.g. AWS)
 
-1. build inside GE firewall
-1. inside semtk-ge:  ./buildServiceJars.sh
-1. inside semtk-opensource:  ./buildServiceJars.sh
+build GE and opensource projects inside the GE firewall
+
+in the top-level folder of each project, scp to bastion.
+```
+$ ./buildServiceJars.sh
+$ scp *.gz you@bastion:~/
+```
+
+from your bastion, scp to node
+```
+$ scp *.gz you@node.ip:~/
+```
+
+on the node, move to desired directory and extract each file:
+```
+$ gunzip semtk1.tar.gz
+$ tar -xvf semtk1.tar
+```
+
+setup httpd [aws docs](https://docs.aws.amazon.com/efs/latest/ug/wt2-apache-web-server.html)
+* start http:  sudo service httpd start
+* find root directory for server:  grep DocumentRoot /etc/httpd/conf/httpd.conf
+* we'll refer to this folder (e.g. /var/www/html) as **WEBAPPS** for the rest of these instructions
+
+setup in the os directory, and ENV_OVERRIDE file that looks something like this:
+```
+# I needed to copy this whole folder to the node
+export storeTemplateLocation=/run/semtk/semtk-opensource/sparqlGraphLibrary/src/main/resources/nodegroups/store.json
+
+# TODO: I needed to create this folder
+export resultsFileLocation=/tmp/DISPATCH_RESULTS
+
+# TODO: on this host I can't find a name that works
+export HOST_IP=10.200.100.200
+export WEB_INGESTION_HOST=${HOST_IP}
+export WEB_SPARQL_QUERY_HOST=${HOST_IP}
+export WEB_STATUS_HOST=${HOST_IP}
+export WEB_RESULTS_HOST=${HOST_IP}
+export WEB_DISPATCH_HOST=${HOST_IP}
+export WEB_HIVE_HOST=${HOST_IP}
+export WEB_NODEGROUPSTORE_HOST=${HOST_IP}
+export WEB_ONTOLOGYINFO_HOST=${HOST_IP}
+export WEB_NODEGROUPEXECUTION_HOST=${HOST_IP}
+export WEB_NODEGROUP_HOST=${HOST_IP}
+
+# this is the only way to load a GE-specific variable that is needed in semtk-oss
+export DISPATCHER_CLASS_NAME=com.ge.research.semtk.sparqlX.dispatch.EdcDispatcher
+
+# set this to FQDN in order to get maximum speed to DGX within GE network
+export resultsBaseURL=http://10.200.100.200/${PORT_SPARQLGRAPH_RESULTS_SERVICE}
+
+
+```
+
+TODO: I needed to edit semtk-opensource .fun because the **host** function didn't work
+```
+function sethostname
+{
+                export HOST_NAME=$(hostname)
+}
+```
+
+In semtk-ge:    sudo ./updateWebapps-GE.sh /var/www/html
+
+export JAVA_HOME=/usr
+
+In semtk-opensource: ./startServices.sh
+
 
 ## Bonus: Docker support
 
