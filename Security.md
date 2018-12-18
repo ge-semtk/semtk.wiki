@@ -71,10 +71,26 @@ This reads the appropriate headers and authenticates the thread with ThreadAuthe
 
 This class has static functions to parse HttpHeaders and hold the **user_name** in a ThreadLocal variable.
 
-It also allows a piece of code (running behind the reverse proxy) to declare itself to be a _jobAdmin_ or _graphAdmin_.  This will enable cleanup of old jobs, etc.
-
 The ThreadAuthenticator works with the RestClient to make sure that additional SemTK calls made out of this thread have the appropriate headers for downstream ThreadAuthenticators.
+
+### Passing headers in rest controllers
+* rest controller endpoint needs parameter:   `@RequestHeader HttpHeaders headers`
+* first line of rest controller endpoint:    ` HeadersManager.setHeaders(headers);`
+
+These headers are presumed to be provided by a proxy that has done authentication.  If they're missing, the thread runs as 'anonymous'.
+
+The RestController class will ensure that headers are passed through to additional REST calls.
+
+### Authenticating a sub-thread
+* thread constructor should have:     `this.headerTable = ThreadAuthenticator.getThreadHeaderTable();`
+* thread run() should start with:     `ThreadAuthenticator.authenticateThisThread(this.headerTable);`
 
 ## AuthorizationManager.java
 
-This reads and caches information from the triplestore's security graph, and makes decisions on whether a thread is allowed to access a resource.  If not, it will throw an **AuthenticationException**
+This reads and caches information from the auth properties files, and makes decisions on whether a thread is allowed to access a resource.  If not, it will throw an **AuthorizationException**
+
+Most commonly, the SparqlEndpointInterface uses the AuthorizationManager to authorize all queries based on the user and the graph names.
+
+### "Super-user" queries
+
+SemTK code often has to access graphs that do not have general read/write permissions.  These include the results graph.   Library code deployed behind the proxy can use AuthorizationManager.nextQuerySemtkSuper() to indicate the next query will be executed as SemTk, and not as the authenticated user.
