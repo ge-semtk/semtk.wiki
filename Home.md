@@ -32,3 +32,9 @@ The tool is designed for triple-stores with an ontology-based model.   We use [S
 It uses a modified [A* path-finding algorithm](https://en.wikipedia.org/wiki/A*_search_algorithm) to make query-generation simple.
 
 The front end is Javascript, while the ingestion and querying are performed via JAVA services. 
+
+## Capabilities Overview
+
+SemTk was designed as a SPARQL-generator, first mainly for SELECT queries.  It then evolved with important features for ingesting data with SPARQL auto-generated IMPORT queries.   A cloud infrastructure was added to support the storage of nodegroups (subgraphs of interest along with their connection information) and stored-procedure like capabilities which support application development.
+
+![](master/documentationFiles/SPARQLgraph%20load.jpg)
