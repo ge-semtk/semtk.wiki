@@ -1,6 +1,8 @@
 # SemTk: Semantics Toolkit
 Built on the [W3C](<http://www.w3.org/2001/sw/>) [ ![](https://www.w3.org/Icons/SW/sw-horz.png)](<http://www.w3.org/2001/sw/>)
 
+Contact: [Paul Cuddihy](mailto://cuddihy@ge.com)
+
 **See the live demos at**
 [semtk.research.ge.com](http://semtk.research.ge.com) and out the ["Hello World" demo](hello-world-sparqlgraph)
 
