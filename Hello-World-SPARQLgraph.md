@@ -35,7 +35,7 @@ This means you have no model loaded yet.
 
 ## Load a model
 
-SPARQLgraph depends on your data being modeled.  We love [SADL](sadl.sourceforge.net), but you can use OWL.
+SPARQLgraph depends on your data being modeled.  We love [SADL](sadl.sourceforge.net), but you can use [web protege](https://webprotege.stanford.edu/) or even plain OWL.
 
 Our [sampleBattery.sadl](../raw/master/documentationFiles/sampleBattery.sadl) file looks like this:
 ```
