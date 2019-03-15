@@ -1,4 +1,4 @@
-# Installation
+# What needs to be installed
 
 Start with a basic architecture of SemTk:
 * your browser loads javascript from semtk.research.ge.com
@@ -16,10 +16,10 @@ Alternatively, nodegroups can be downloaded and saved as json files.
 
 ## Installing your own triplestore
 
-Requirements:
+### Requirements:
 * a machine with a static ip or fully qualified domain name that is accessible from the outside world.  
 > If you do not have this, you'll need to install a local copy of the entire SemTK system as described in ["Installing"](../Installing) 
 
-Installing:
+### Installing:
 
-Testing:
+### Testing:
