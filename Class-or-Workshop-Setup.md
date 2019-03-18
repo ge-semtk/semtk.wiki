@@ -1,4 +1,6 @@
-# Install a triplestore (Opensource virtuoso is recommended)
+# Install local copy of Opensource Virtuoso
+
+This section presumes some basic familiarity with SemTk as might be gained through the [Demo](Demo) and [Hello World](hello-world-sparqlgraph) pages.   It lays out basic considerations and instructions for group exercises using SPARQLgraph to learn semantic web technologies.  It also gives some topic areas for exploration.
 
 ## Background: basic architecture of SemTk:
 * your browser loads javascript from semtk.research.ge.com
@@ -39,3 +41,41 @@ After hitting **Submit**, you should get a message
 Top-level class query returned no rows. Dataset is empty.
 ```
 This means your connection succeeded, and have no model loaded yet.
+
+# Build and load models and data
+
+The [Hello World SPARQLgraph wiki page](hello-world-sparqlgraph#load-a-model) contains instructions on how to build and load models using SADL or Protege.  It also explains how to [load data](hello-world-sparqlgraph#load-data) and [import and query](hello-world-sparqlgraph#import-the-data).
+
+# Working separately & sharing results
+
+## Read-only graphs
+It requires significant Virtuoso administrator skills and overhead to set up Virtuoso such that each participant has their own graphs to which only they can write.   The most likely default is that all users who have access to your Virtuoso instance will have access to all the graphs.   There are several strategies that could be used to manage this situation:
+* users can install their own local copies of virtuoso
+* users can use an honor system not to erase each other's data
+* each user can be given a GUID and be instructed to create the graphs starting with http://GUID.   Given that the default Virtuoso conductor passwords are changed, it would be very difficult to find or modify other's data using this scheme.
+
+## Submitting nodegroups for review
+Nodegroups can be saved into the Nodegroup Store using the menu pick **Nodegroup->save to store**.  The saved nodegroup will contain all connection and import template information.  However, this approach will make the nodegroup readable and writable by all users, which could potentially lead to problems as discussed above.
+
+Nodegroups can also be saved to JSON via **Nodegroup->download**.  These JSON files can be stored and emailed like any other file.  When a user drags and drops them onto the main SPARQLgraph canvas, the nodegroup is loaded into SPARQLgraph.  The user is prompted whether to also switch to the nodegroup's connection, or to remain connected to currently open graphs.
+
+# Topics and Exercises
+
+1. To begin using the semantic web, users will need to understand the basics of modelling as manifested in SADL or Protege.  SemTk reads only model features needed for SPARQL-generation, which includes class/subclass relationships, data and object properties, and their domains and ranges.  
+
+1. With and owl/RDF model and data such as that shown in [Hello World](hello-world-sparqlgraph), users could explore and understand SPARQL using the SPARQLgraph interface.  SPARQLgraph generates SELECT, COUNT, and DELETE queries.  The chaining of clauses into a graph pattern may be particularly easy to understand in the presence of the graphical representation which SPARQLgraph provides.   Note the dropdown menu under the main canvas allows user to select the query type.  The middle pane shows generated SPARQL, and the bottom any results.
+
+1. Click on a data property and observe the dialog's functionality for building FILTER and VALUES clauses.   Can you explain how the SPARQL generation engine might need to modify a query in order to query for the **Suggest Values** function.
+
+1. Try examples of MINUS and OPTIONAL on data properties.
+
+1. Clicking on connecting arrows between classes allows for the use of MINUS and OPTIONAL on object properties.  Explore the meaning of REVERSE MINUS and REVERSE OPTIONAL.  What happens then these are applied to a subtree with multiple class nodes.
+
+1. Similarly object property arrows allow use of ? + * operators.
+
+1. DELETE queries.  When a class is clicked upon, the resulting dialog lists delete modes.  Observe and explain the difference between **FULL_DELETE** and **TYPE_INFO_ONLY**
+
+1. The [Ingestion wiki page](Ingesting-CSV-Data) describes ingesting data and URI lookups.  
+* what are the advantages and disadvantages of human-readable URI's vs using GUIDs.
+* try adding voltage to battery and ingesting values
+* perform the above using URI lookup.  
