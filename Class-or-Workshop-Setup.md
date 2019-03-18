@@ -28,8 +28,14 @@ Given this architecture, the AWS node is likely to support a group of serveral d
 
 Follow these steps to test your installation of virtuoso with SemTK:
 * use the **New** button to create a new connection
-* **Name: make up a name
+* **Name:** give your connection a name
 * **Domain: "http://"** This will cause SPARQLgraph to treat URI's with this prefix inside the model graph to be treated as T box, essentially every URI.
 * **Server URL: http://YOUR_NEW_INSTALLATION_MACHINE:2420** This tells SPARQLgraph where to find the virtuoso server.
 * **Type: "Virtuoso"**
-* **Dataset: make something up** By clicking on each "1" you should set different graph for model and data.
+* **Dataset: http://your_graph/model** By clicking on each "1" you should set different graph for model and data.
+
+After hitting **Submit**, you should get a message
+```
+Top-level class query returned no rows. Dataset is empty.
+```
+This means your connection succeeded, and have no model loaded yet.
