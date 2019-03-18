@@ -24,4 +24,4 @@ Given this architecture, the AWS node is likely to support a group of serveral d
 ### Testing:
 * open [SPARQLgraph](http://semtk.research.ge.com/sparqlGraph/main-oss/sparqlGraph.html) from semtk.research.ge.com
 * pull the connection->load menu, and the following appears
-![load screen](../raw/master/documentationFiles/documentationFiles/SPARQLgraph-load.jpg)
+![](../raw/master/documentationFiles/SPARQLgraph%20load.jpg)
