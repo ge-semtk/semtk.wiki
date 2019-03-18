@@ -1,6 +1,7 @@
-# Install local copy of Opensource Virtuoso
-
+# Introduction
 This section presumes some basic familiarity with SemTk as might be gained through the [Demo](Demo) and [Hello World](hello-world-sparqlgraph) pages.   It lays out basic considerations and instructions for group exercises using SPARQLgraph to learn semantic web technologies.  It also gives some topic areas for exploration.
+
+# Install local copy of Opensource Virtuoso
 
 ## Background: basic architecture of SemTk:
 * your browser loads javascript from semtk.research.ge.com
