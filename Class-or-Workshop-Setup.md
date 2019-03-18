@@ -19,9 +19,17 @@ Given this architecture, the AWS node is likely to support a group of serveral d
 > If you do not have this, you'll need to install a local copy of the entire SemTK system as described in ["Installing"](../Installing) 
 
 ### Installing:
-* Virtuoso instructions for LINUX or windows are found on the ["virtuoso site"](http://vos.openlinksw.com/owiki/wiki/VOS/VOSBuild)
+* Virtuoso instructions for LINUX or windows are found on the [virtuoso site](http://vos.openlinksw.com/owiki/wiki/VOS/VOSBuild)
 
 ### Testing:
 * open [SPARQLgraph](http://semtk.research.ge.com/sparqlGraph/main-oss/sparqlGraph.html) from semtk.research.ge.com
-* pull the connection->load menu, and the following appears
+* pull the connection->load menu, and the following appears:
 ![](../raw/master/documentationFiles/SPARQLgraph%20load.jpg)
+
+Follow these steps to test your installation of virtuoso with SemTK:
+* use the **New** button to create a new connection
+* **Name: make up a name
+* **Domain: "http://"** This will cause SPARQLgraph to treat URI's with this prefix inside the model graph to be treated as T box, essentially every URI.
+* **Server URL: http://YOUR_NEW_INSTALLATION_MACHINE:2420** This tells SPARQLgraph where to find the virtuoso server.
+* **Type: "Virtuoso"**
+* **Dataset: make something up** By clicking on each "1" you should set different graph for model and data.
