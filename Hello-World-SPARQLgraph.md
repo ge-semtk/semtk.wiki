@@ -17,8 +17,7 @@ Connect SPARQLgraph to the demo virtuoso server by pulling the File->Load menu.
 
 1. Enter these values
     * **Name: "Batteries"** or some related name
-    * **Domain: "http://kdl.ge.com/"** This will cause SPARQLgraph to treat URI's with this prefix to be displayed in the 
-model pane.  Path-finding will be restricted to this domain.
+    * **Enable OWL Imports** can remain checked
     * **Server URL: http://localhost:2420** This tells SPARQLgraph that virtuoso is on the same server as the SPARQLgraph services.
     * **Type: "Virtuoso"**
     * **Dataset: make something up** It should be unique so you don't collide with other users.  This is a demo server, so no guarantees!  e.g. **http://battery_demo/something/unique**  Note that the protocol and ':' are required.
