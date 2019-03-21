@@ -47,6 +47,10 @@ Part of each session, and stored with each nodegroup is a **connection **as show
 
 Note that this connection lists **server ** and **dataset** for a model graph.  The **dataset** is essentially a named graph within the given server.   Each **connection** may have multiple model connections where the ontology is stored, and multiple data connections.
 
+**OWL Imports** checkbox indicates that SemTk should honor import triples in the model graph.   Imports are performed by 
+* finding the graph on the same server with the name specified in the OWL <rdf:RDF xml:base> field.
+* loading the model from that graph, following imports recursively
+
 After a connection is loaded, the main SPARQLgraph screen might look like this.
 ![](https://github.com/ge-semtk/semtk/blob/master/documentationFiles/SPARQLgraph%20battery%20query.jpg)
 
