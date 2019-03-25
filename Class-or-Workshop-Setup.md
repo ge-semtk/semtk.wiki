@@ -77,6 +77,11 @@ Nodegroups can also be saved to JSON via **Nodegroup->download**.  These JSON fi
 1. DELETE queries.  When a class is clicked upon, the resulting dialog lists delete modes.  Observe and explain the difference between **FULL_DELETE** and **TYPE_INFO_ONLY**
 
 1. The [Ingestion wiki page](Ingesting-CSV-Data) describes ingesting data and URI lookups.  
-* what are the advantages and disadvantages of human-readable URI's vs using GUIDs.
-* try adding voltage to battery and ingesting values
-* perform the above using URI lookup.  
+
+1. what are the advantages and disadvantages of human-readable URI's vs using GUIDs.
+
+1. try adding voltage to battery and ingesting values
+
+1. perform the above using URI lookup.  
+
+1. this toolkit makes strong assumptions about A-box and T-box.  Understand where these assumptions might break down.
