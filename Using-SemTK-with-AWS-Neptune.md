@@ -7,6 +7,10 @@ SemTK supports the [AWS Neptune triple store](https://aws.amazon.com/neptune/).
 
 ## Configuring SemTK to use AWS Neptune
 
+Add these exports to semtk-opensource/ENV_OVERRIDE, customizing them for your environment:
+* export NEPTUNE_UPLOAD_S3_CLIENT_REGION=region
+* export NEPTUNE_UPLOAD_S3_BUCKET_NAME=bucket-name
+* export NEPTUNE_UPLOAD_S3_AWS_IAM_ROLE_ARN=arn:aws:iam::555555555555:role/app/role-id  (only needed if IAM authentication is enabled)
 
 ## Connecting to Neptune
 
