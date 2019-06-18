@@ -1,11 +1,23 @@
-AWS Neptune may be used as the triple store (e.g. in place of Virtuoso or others).
+SemTK supports the [AWS Neptune triple store](https://aws.amazon.com/neptune/).
 
-The first step is for your cloud admin to set up Neptune on the cluster.   You will also need to configure an S3 bucket.
+## Requirements
+
+* Neptune cluster 
+* S3 bucket for uploading data to Neptune
+
+## Configuring SemTK to use AWS Neptune
+
 
 ## Connecting to Neptune
 
-To use SPARQLgraph to query data from Neptune, use these values in the Connection->Load dialog:
+To create a Neptune connection in SPARQLgraph, use these values:
 
-**Server URL** should be entered in the form:  http://your-cluster-name.us-east-1.neptune.amazonaws.com:8182
+* **Server URL**: the Neptune cluster name (e.g. http://your-cluster-name.us-east-1.neptune.amazonaws.com:8182)
+* **Server type**: "neptune"
 
-**Server type** should be entered as "neptune"
+(TODO: replace image below with "SPARQLgraph load Neptune.jpg")
+
+![](https://github.com/ge-semtk/semtk/blob/master/documentationFiles/SPARQLgraph%20load.jpg)
+
+
+
