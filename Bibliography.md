@@ -7,11 +7,10 @@ Paul Cuddihy, Justin McHugh, Jenny Williams, Varish Mulwad, Kareem Aggour. 2018.
 
 Justin McHugh, Paul Cuddihy, Jenny Williams, Kareem Aggour, Vijay Kumar, Varish Mulwad. 2017. **Integrated Access to Big Data Polystores through a Knowledge-driven Framework**.  IEEE International Conference on Big Data (Big Data), 1494-1503. DOI: http://ieeexplore.ieee.org/abstract/document/8258083/
 
-### [arXiv 2017: SemTK: An Ontology-first, Open Source Semantic Toolkit for Managing and Querying Knowledge Graphs](https://arxiv.org/abs/1710.11531)
-Paul Cuddihy, Justin McHugh, Jenny Weisenberg Williams, Varish Mulwad, Kareem S. Aggour. 2017. SemTK: An Ontology-first, Open Source Semantic Toolkit for Managing and Querying Knowledge Graphs.  https://arxiv.org/abs/1710.11531.
+Paul Cuddihy, Justin McHugh, Jenny Weisenberg Williams, Varish Mulwad, Kareem S. Aggour. 2017. **SemTK: An Ontology-first, Open Source Semantic Toolkit for Managing and Querying Knowledge Graphs**.  https://arxiv.org/abs/1710.11531.
 
-### [IEEE 2015: Semantics for Big Data access & integration: Improving industrial equipment design through increased data usability](https://doi.org/10.1109/BigData.2015.7363864)
-Jenny Weisenberg Williams, Paul Cuddihy, Justin McHugh, Kareem S. Aggour, Arvind Menon, Steven M. Gusta fson, and Timothy Healy. 2015. Semantics for Big Data access & integration: Improving industrial equipment design through increased data usability. In Proceedings of the IEEE International Conference on Big Data. 1103–1112. https://doi.org/10.1109/BigData.2015.7363864
+Jenny Weisenberg Williams, Paul Cuddihy, Justin McHugh, Kareem S. Aggour, Arvind Menon, Steven M. Gusta fson, and Timothy Healy. 2015. **Semantics for Big Data access & integration: Improving industrial equipment design through increased data usability**. In Proceedings of the IEEE International Conference on Big Data. 1103–1112. DOI: https://doi.org/10.1109/BigData.2015.7363864
+
 
 ## Patents
 
