@@ -1,5 +1,9 @@
 ## Publications
 
+### Vijay S. Kumar, Paul Cuddihy, and Kareem S. Aggour. 2019. NodeGroup: A Knowledge-driven Data Management Abstraction for Industrial Machine Learning. In Proceedings of the 3rd International Workshop on Data Management for End-to-End Machine Learning (DEEM'19). ACM, New York, NY, USA, Article 10, 4 pages. DOI: [https://doi.org/10.1145/3329486.3329497] (https://doi.org/10.1145/3329486.3329497)
+
+Vijay S. Kumar, Paul Cuddihy, Kareem S. Aggour
+
 ### [ISWC 2018 SemTK: A Semantics Toolkit for User-friendly SPARQL Generation and Semantic Data Management](http://ceur-ws.org/Vol-2180/paper-12.pdf)
 Paul Cuddihy, Justin McHugh, Jenny Williams, Varish Mulwad, and Kareem Aggour
 
