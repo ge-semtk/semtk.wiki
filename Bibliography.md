@@ -1,11 +1,9 @@
 ## Publications
 
-Vijay S. Kumar, Paul Cuddihy, and Kareem S. Aggour. 2019. NodeGroup: A Knowledge-driven Data Management Abstraction for Industrial Machine Learning. In Proceedings of the 3rd International Workshop on Data Management for End-to-End Machine Learning (DEEM'19). ACM, New York, NY, USA, Article 10, 4 pages. DOI: [https://doi.org/10.1145/3329486.3329497] (https://doi.org/10.1145/3329486.3329497)
+Vijay S. Kumar, Paul Cuddihy, and Kareem S. Aggour. 2019. **NodeGroup: A Knowledge-driven Data Management Abstraction for Industrial Machine Learning.** In Proceedings of the 3rd International Workshop on Data Management for End-to-End Machine Learning (DEEM'19). ACM, New York, NY, USA, Article 10, 4 pages. DOI: [https://doi.org/10.1145/3329486.3329497] (https://doi.org/10.1145/3329486.3329497)
 
-### [ISWC 2018 SemTK: A Semantics Toolkit for User-friendly SPARQL Generation and Semantic Data Management](http://ceur-ws.org/Vol-2180/paper-12.pdf)
-Paul Cuddihy, Justin McHugh, Jenny Williams, Varish Mulwad, and Kareem Aggour
-
-Publication Oct 2018
+[ISWC 2018 SemTK: A Semantics Toolkit for User-friendly SPARQL Generation and Semantic Data Management](http://ceur-ws.org/Vol-2180/paper-12.pdf)
+Paul Cuddihy, Justin McHugh, Jenny Williams, Varish Mulwad, Kareem Aggour. 2018. **A Semantics Toolkit for User-friendly SPARQL Generation and Semantic Data Management** In Proceedings of International Semantic Web Conference (P&D/Industry/BlueSky). DOI: [http://ceur-ws.org/Vol-2180/paper-12.pdf](http://ceur-ws.org/Vol-2180/paper-12.pdf)
 
 ### [IEEE Big Data 2017 Integrated Access to Big Data Polystores through a Knowledge-driven Framework](http://ieeexplore.ieee.org/abstract/document/8258083/)
 Justin McHugh, Paul Cuddihy, Jenny Williams, Kareem Aggour, Vijay Kumar, and Varish Mulwad
