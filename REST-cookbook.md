@@ -75,6 +75,10 @@ Failures inside SemTK always have a **status** of "failure" and a **rationale**
   "status": "failure"
 }
 ```
+
+## Ingesting CSV data
+**incomplete**
+
 # Completing asynchronous jobs given a jobId
 
 The general flow for asynchronous jobs is:
