@@ -97,7 +97,7 @@ A response will take the form:
 
 If **simpleresults.percentComplete** is less than 100, make repeated calls until it reaches 100.
 
-A sample failure has **status** of "failure" and a **rationale**.
+A sample failure has **status** of "failure" and a **rationale**.  Note that this means the REST call failed.  This does not reflect upon the success of a job.
 ```
 {
   "message": "operations failed.",
@@ -106,5 +106,100 @@ A sample failure has **status** of "failure" and a **rationale**.
 }
 ```
 
+### Get job status
 
+After a job is complete, it's status can be obtained through **/getStatus**
 
+**POST: host:12058/nodeGroupExecution/getStatus**
+```
+{  
+ "jobId":"req_2e5089be-ac98-4cf9-8492-f57b77b3c0c0",  
+}
+```
+
+This call will generate a response of the form:
+```
+{
+  "message":"operations succeeded.",
+  "status":"success",
+  "simpleresults":{
+    "status":"Success"
+  }
+}
+```
+
+When interpreting this response, note that **status** and **message** refer to the REST call, while **simpleresults.status** indicates "Success" or "Failure" of the job.  **simpleresults.status** will not exist unless *status* is "success"
+
+### Get the error message
+
+If a job fails, it's message can be retrieved through **/jobStatusMessage**
+
+**POST: host:12058/nodeGroupExecution/jobStatusMessage**
+```
+{  
+ "jobId":"req_2e5089be-ac98-4cf9-8492-f57b77b3c0c0",  
+}
+```
+
+which will generate a return with **simpleresults.message**.  Again, note that **message** and **status** refer to the REST call, and not the job.  **status** will be "success" regardless of the job status.  
+```
+{
+  "message": "operations succeeded.",
+  "status": "success",
+  "simpleresults": {
+    "message": "Failed due to bad weather"
+  }
+}
+```
+
+### Get the data
+
+Data can be retrieved via **/getResultsTable**
+
+> Note: some versions of SemTK require **jobID** instead of **jobId**
+
+**POST: host:12058/nodeGroupExecution/getResultsTable**
+```
+{  
+ "jobID":"req_2e5089be-ac98-4cf9-8492-f57b77b3c0c0",  
+}
+```
+
+> Note: if your query may return very large results, you may need to switch to the SemTK results service **/getTableResultsJsonForWebClient** endpoint, which returns a URL.
+
+**/getResultsTable** returns a JSON table inside **table.@table**, e.g.:
+
+```
+{
+  "message": "operations succeeded.",
+  "table": {
+    "@table": {
+      "col_names": [
+        "con_expectedstartdate",
+        "grc_proposalfinaltotal",
+        "oppt_status"
+      ],
+      "rows": [
+        [
+          "2019-10-01T00:00:00",
+          "0.0",
+          "Proposal in progress"
+        ],
+        [
+          "2019-10-01T00:00:00",
+          "1.75028e+06",
+          "Outstanding"
+        ]
+      ],
+      "type": "TABLE",
+      "col_type": [
+        "http://www.w3.org/2001/XMLSchema#dateTime",
+        "http://www.w3.org/2001/XMLSchema#double",
+        "http://www.w3.org/2001/XMLSchema#string"
+      ],
+      "col_count": 3,
+      "row_count": 269
+    }
+  },
+  "status": "success"
+}
