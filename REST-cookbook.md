@@ -2,6 +2,15 @@
 
 Nodegroup IDs can be used to execute queries.  The most common example is a SELECT query.  This will be performed using the NodeGroupExecutionService, which is typically on port 12058.
 
+The general flow is:
+* launch a query with **/dispatchSelectById**
+* wait with **/waitForPercentOrMsec**
+* get status with **/getStatus**
+* if failed, **/jobStatusMessage**
+* if succeeded, get table with **/getResultsTable**
+
+Details follow.
+
 ### Initiate the query
 
 Here is the simplest way to launch a query.
@@ -50,7 +59,7 @@ A successful response will return a JobId:
 }
 ```
 
-A failure at the HTTP level may have a **status **number and **error **and **message**:
+Like all REST calls, a failure at the HTTP level may have a **status **number and **error **and **message**:
 
 ```
 {
@@ -62,7 +71,7 @@ A failure at the HTTP level may have a **status **number and **error **and **mes
 }
 ```
 
-Where a failure inside SemTK has a **status** of "failure" and a **rationale**
+Failures inside SemTK always have a **status** of "failure" and a **rationale**
 ```
 {
   "message": "operations failed.",
@@ -132,7 +141,7 @@ When interpreting this response, note that **status** and **message** refer to t
 
 ### Get the error message
 
-If a job fails, it's message can be retrieved through **/jobStatusMessage**
+If **/getStatus** returns a **simpleresults.status** that is NOT "Success", it's message can be retrieved through **/jobStatusMessage**
 
 **POST: host:12058/nodeGroupExecution/jobStatusMessage**
 ```
@@ -154,7 +163,7 @@ which will generate a return with **simpleresults.message**.  Again, note that *
 
 ### Get the data
 
-Data can be retrieved via **/getResultsTable**
+If **/getStatus** returns a **simpleresults.status** of "Success", data can be retrieved via **/getResultsTable**.
 
 > Note: some versions of SemTK require **jobID** instead of **jobId**
 
