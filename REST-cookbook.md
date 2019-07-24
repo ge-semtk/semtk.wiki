@@ -175,8 +175,8 @@ Data can be retrieved via **/getResultsTable**
   "table": {
     "@table": {
       "col_names": [
-        "con_expectedstartdate",
-        "grc_proposalfinaltotal",
+        "startdate",
+        "finaltotal",
         "oppt_status"
       ],
       "rows": [
@@ -198,7 +198,7 @@ Data can be retrieved via **/getResultsTable**
         "http://www.w3.org/2001/XMLSchema#string"
       ],
       "col_count": 3,
-      "row_count": 269
+      "row_count": 2
     }
   },
   "status": "success"
