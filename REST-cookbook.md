@@ -1,13 +1,8 @@
+# Launching jobs
+
 ## Query using nodegroup id
 
 Nodegroup IDs can be used to execute queries.  The most common example is a SELECT query.  This will be performed using the NodeGroupExecutionService, which is typically on port 12058.
-
-The general flow is:
-* launch a query with **/dispatchSelectById**
-* wait with **/waitForPercentOrMsec**
-* get status with **/getStatus**
-* if failed, **/jobStatusMessage**
-* if succeeded, get table with **/getResultsTable**
 
 Details follow.
 
@@ -58,6 +53,7 @@ A successful response will return a JobId:
   }
 }
 ```
+**simpleresults.JobId** should be used for [completing asynchronous jobs](#completing-asynchronous-jobs-given-a-jobid)
 
 Like all REST calls, a failure at the HTTP level may have a **status **number and **error **and **message**:
 
@@ -79,7 +75,14 @@ Failures inside SemTK always have a **status** of "failure" and a **rationale**
   "status": "failure"
 }
 ```
+# Completing asynchronous jobs given a jobId
 
+The general flow for asynchronous jobs is:
+* launch a query, e.g. with **/dispatchSelectById**
+* wait with **/waitForPercentOrMsec**
+* get status with **/getStatus**
+* if failed, **/jobStatusMessage**
+* if succeeded, get table with **/getResultsTable**
 ### Wait for asynchronous job
 
 Once a job is successfully launched, track it's call with **/waitForPercentOrMsec** which will return when either **maxWaitMsec** passes or the job reaches **percentComplete**.   You want **maxWaitMsec** to be short enough to avoid any timeout at the HTTP layer.  **percentComplete** may simply set to 100, or it can be changed incrementally in order to control a status bar in your app.
