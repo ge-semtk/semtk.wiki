@@ -23,7 +23,7 @@ Here is the simplest way to launch a query.
 }  
 ```
 
-For the vast majority of cases, a sparqlConnection should be provided.  It is a JSON string, so all quotes have to be escaped.  This is typically called an _override connection_ and is loaded as part of your app's configuration.
+For the vast majority of cases, a sparqlConnection should be provided.  It is a JSON string, so all quotes have to be escaped and the newlines shown below for clarity may not be allowed.  This parameter is typically called an _override connection_ and is loaded as part of your app's configuration so that dev, test, and stage work off different data connections, and the app is easy to update if data is moved.
 
 **POST: host:12058/nodeGroupExecution/dispatchSelectById**
 ```
