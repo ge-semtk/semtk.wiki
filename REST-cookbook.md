@@ -2,7 +2,7 @@
 
 SemTK services provide asynchronous job execution, as described in [completing asynchronous jobs](#completing-asynchronous-jobs-given-a-jobid).
 
-Services are also designed to accept SPARQL connection strings, to indicate the graphs and triplestore(s) with which the application will interact.  The SPARQL connection string(s) should be easily configured so they can be changed, for example, when an application moves from test to stage, or when a data source changes.  For an example of this functionality, see [initiate the query](#initiate-the-query).
+Services are also designed to accept SPARQL connection strings, to indicate the graphs and triplestore(s) with which the application will interact.  The SPARQL connection string(s) should be easily configured so they can be changed, for example, when an application moves from test to stage, or when a data source changes.  For an example of this functionality, see [select query](#select-query).
 
 All calls should check for [errors](#error-responses).
 
@@ -12,7 +12,7 @@ Nodegroup IDs can be used to execute queries.  The most common example is a SELE
 
 Details follow.
 
-### Initiate the query
+### Select query
 
 Here is the simplest way to launch a query.
 
