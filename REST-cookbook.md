@@ -55,8 +55,39 @@ A successful response will return a JobId:
 ```
 **simpleresults.JobId** should be used for [completing asynchronous jobs](#completing-asynchronous-jobs-given-a-jobid)
 
-Like all REST calls, a failure at the HTTP level may have a **status **number and **error **and **message**:
 
+
+## Ingesting CSV data
+
+Ingesting data is performed using **/ingestFromCsvStringsByIdAsync**.  This endpoint uses **templateId** instead of **nodegroupId**, with a **sparqlConnection** just like the query endpoints.  **csvContent** is a string table of input data, whose column headings must match those specified by the template.
+
+**POST: host:12058/nodeGroupExecution/ingestFromCsvStringsByIdAsync**
+```
+{  
+ "templateId":"ingestTemplateName",  
+ "csvContent":"column1, column2, column3\nvalue 1a, 2, 3.5\nvalue2a,3,42.6\n",
+ "sparqlConnection":"{  \"name\":\"My_conn\",  \"domain\":\"\",  \"enableOwlImports\":true,  \"model\":[{    \"type\":\"neptune\",    \"url\":\"http://blast-cluster.cluster-ceg7ggop9fho.us-east-1.neptune.amazonaws.com:8182/\",    \"graph\":\"http://blast-test/model\"  }],  \"data\":[{    \"type\":\"neptune\",    \"url\":\"http://blast-cluster.cluster-ceg7ggop9fho.us-east-1.neptune.amazonaws.com:8182/\",    \"graph\":\"http://blast-test/data\"  }] }"  
+}
+```
+
+A successful execution will generate a jobId which should be handled as specifiec in the section [completing asynchronous jobs](https://github.com/ge-semtk/semtk/wiki/REST-cookbook/_edit#completing-asynchronous-jobs-given-a-jobid)
+
+```
+{
+  "message":"operations succeeded.",
+  "status":"success",
+  "simpleresults":{
+    "JobId":"job-8c2bd241-6633-4866-b525-2e91cb9a4800"
+  }
+}
+```
+
+However, if **/getStatus** returns "Failure", then instead of simply retrieving an error message via **/getStatusMessage**, a table of detailed error messages can be retrieved using the same technique used by query jobs.  This is described in [get the data](https://github.com/ge-semtk/semtk/wiki/REST-cookbook/_edit#get-the-data).   The resulting table should be treated as an error message.
+
+# Error responses
+All REST calls should be checked for both HTTP errors and SemTK errors.
+
+HTTP level may have a **status **number and **error **and **message**:
 ```
 {
   "timestamp": "2019-07-24T20:02:26.035+0000",
@@ -67,7 +98,7 @@ Like all REST calls, a failure at the HTTP level may have a **status **number an
 }
 ```
 
-Failures inside SemTK always have a **status** of "failure" and a **rationale**
+Failures inside SemTK, on the other hand, always have a **status** of "failure" and a **rationale**
 ```
 {
   "message": "operations failed.",
@@ -76,8 +107,18 @@ Failures inside SemTK always have a **status** of "failure" and a **rationale**
 }
 ```
 
-## Ingesting CSV data
-**incomplete**
+Note that these should not be confused with SemTK successfully indicating that a job failed.  This is not an service layer "error" but successful handling of job failure. The outer **status** indicates the status of the service call, where the inner **simpleresults.status** indicates the status of the job.  For example:
+```
+{
+  "message":"operations succeeded.",
+  "status":"success",
+  "simpleresults":{
+    "status":"Failure"
+  }
+}
+```
+
+Conversely, a failure retrieving results or status may be caused by HTTP layer or service failures.  When this happens, the status of the actual job is unknown until the error is corrected.
 
 # Completing asynchronous jobs given a jobId
 
@@ -87,7 +128,8 @@ The general flow for asynchronous jobs is:
 * get status with **/getStatus**
 * if failed, **/jobStatusMessage**
 * if succeeded, get table with **/getResultsTable**
-### Wait for asynchronous job
+
+### Wait for job to complete
 
 Once a job is successfully launched, track it's call with **/waitForPercentOrMsec** which will return when either **maxWaitMsec** passes or the job reaches **percentComplete**.   You want **maxWaitMsec** to be short enough to avoid any timeout at the HTTP layer.  **percentComplete** may simply set to 100, or it can be changed incrementally in order to control a status bar in your app.
 
@@ -150,6 +192,9 @@ When interpreting this response, note that **status** and **message** refer to t
 
 If **/getStatus** returns a **simpleresults.status** that is NOT "Success", it's message can be retrieved through **/jobStatusMessage**
 
+> Note: failed ingestion jobs should retrieve a JSON table of error messages instead of a status message.
+> This is done using the same method queries use to retrieve results shown in [get the data](https://github.com/ge-semtk/semtk/wiki/REST-cookbook/_edit#get-the-data)
+
 **POST: host:12058/nodeGroupExecution/jobStatusMessage**
 ```
 {  
@@ -172,7 +217,7 @@ which will generate a return with **simpleresults.message**.  Again, note that *
 
 If **/getStatus** returns a **simpleresults.status** of "Success", data can be retrieved via **/getResultsTable**.
 
-> Note: some versions of SemTK require **jobID** instead of **jobId**
+> Note: some versions of SemTK require the capitalization **jobID** instead of **jobId**
 
 **POST: host:12058/nodeGroupExecution/getResultsTable**
 ```
