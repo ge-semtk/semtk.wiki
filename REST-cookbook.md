@@ -1,5 +1,11 @@
 # Launching jobs
 
+SemTK services provide asynchronous job execution, as described in [completing asynchronous jobs](#completing-asynchronous-jobs-given-a-jobid).
+
+Services are also designed to accept SPARQL connection strings, to indicate the graphs and triplestore(s) with which the application will interact.  The SPARQL connection string(s) should be easily configured so they can be changed, for example, when an application moves from test to stage, or when a data source changes.  For an example of this functionality, see [initiate the query](#initiate-the-query).
+
+All calls should check for [errors](#error-responses).
+
 ## Query using nodegroup id
 
 Nodegroup IDs can be used to execute queries.  The most common example is a SELECT query.  This will be performed using the NodeGroupExecutionService, which is typically on port 12058.
