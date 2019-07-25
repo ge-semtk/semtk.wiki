@@ -6,28 +6,13 @@ Services are also designed to accept SPARQL connection strings, to indicate the 
 
 All calls should check for [errors](#error-responses).
 
-## Query using nodegroup id
-
-Nodegroup IDs can be used to execute queries.  The most common example is a SELECT query.  This will be performed using the NodeGroupExecutionService, which is typically on port 12058.
-
-Details follow.
-
-### Select query
-
-Here is the simplest way to launch a query.
-
-**POST: host:12058/nodeGroupExecution/dispatchSelectById**
-```
-{  
- "nodeGroupId": "BLAST_GRC_ExpectedFunding",  
- "sparqlConnection": "NODEGROUP_DEFAULT"  
-}  
-```
+## Common REST parameters
+### sparqlConnection
 
 For the vast majority of cases, a sparqlConnection should be provided.  It is a JSON string, so all quotes have to be escaped and the newlines shown below for clarity may not be allowed.  This parameter is typically called an _override connection_ and is loaded as part of your app's configuration so that dev, test, and stage work off different data connections, and the app is easy to update if data is moved.
 
-**POST: host:12058/nodeGroupExecution/dispatchSelectById**
 ```
+POST: host:12058/nodeGroupExecution/dispatchSelectById
 {  
  "nodeGroupId": "BLAST_GRC_ExpectedFunding",  
  "sparqlConnection":"{
@@ -48,9 +33,49 @@ For the vast majority of cases, a sparqlConnection should be provided.  It is a 
 }  
 ```
 
+### runtimeConstraints
+
+Many endpoints accept runtime constraints of the form
+```
+runtimeConstraints: "[{"SparqlID":"?sso","Operator":"MATCHES","Operands":["200001934"]}]"
+```
+
+Each constraint object consists of the SPARQL ID of the item being constrained, an operator, and operands.
+
+Valid operators:
+* MATCHES - operands are list of matches joined by "OR"
+* REGEX
+* GREATERTHAN
+* GREATERTHANOREQUALS
+* LESSTHAN
+* LESSTHANOREQUALS
+* VALUEBETWEEN - accepts two operands
+* VALUEBETWEENUNINCLUSIVE - accepts two operands
+
+## Query using nodegroup id
+
+Nodegroup IDs can be used to execute queries.  The most common example is a SELECT query.  This will be performed using the NodeGroupExecutionService, which is typically on port 12058.
+
+Details follow.
+
+### Select query
+
+Here is the simplest way to launch a query.
+
+```
+POST: host:12058/nodeGroupExecution/dispatchSelectById
+{  
+ "nodeGroupId": "BLAST_GRC_ExpectedFunding",  
+ "sparqlConnection": "NODEGROUP_DEFAULT"       // override connection is recommended
+}  
+```
+
+
+
 A successful response will return a JobId:
 
 ```
+Response:
 {
   "message": "operations succeeded.",
   "status": "success",
@@ -62,13 +87,39 @@ A successful response will return a JobId:
 **simpleresults.JobId** should be used for [completing asynchronous jobs](#completing-asynchronous-jobs-given-a-jobid)
 
 
+### Delete query
+
+Delete query is similar to select.
+
+```
+POST: host:12058/nodeGroupExecution/dispatchDeleteById
+{  
+ "nodeGroupId": "BLAST_GRC_ExpectedFunding",  
+ "sparqlConnection": "NODEGROUP_DEFAULT"       // override connection is recommended
+  runtimeConstraints: "[{"SparqlID":"?sso","Operator":"MATCHES","Operands":["200001934"]}]"   // very common optional parameter
+}  
+```
+
+Success will generate a response just like a select query:
+```
+Response:
+{
+  "message": "operations succeeded.",
+  "status": "success",
+  "simpleresults": {
+    "JobId": "req_2e5089be-ac98-4cf9-8492-f57b77b3c0c0"
+  }
+}
+```
+
+**simpleresults.JobId** should be used for [completing asynchronous jobs](#completing-asynchronous-jobs-given-a-jobid).  The table returned from a successfully-completed delete query will have a @message column with a single cell containing a message from the triplestore describing the success.
 
 ## Ingesting CSV data
 
 Ingesting data is performed using **/ingestFromCsvStringsByIdAsync**.  This endpoint uses **templateId** instead of **nodegroupId**, with a **sparqlConnection** just like the query endpoints.  **csvContent** is a string table of input data, whose column headings must match those specified by the template.
 
-**POST: host:12058/nodeGroupExecution/ingestFromCsvStringsByIdAsync**
 ```
+POST: host:12058/nodeGroupExecution/ingestFromCsvStringsByIdAsync
 {  
  "templateId":"ingestTemplateName",  
  "csvContent":"column1, column2, column3\nvalue 1a, 2, 3.5\nvalue2a,3,42.6\n",
@@ -79,6 +130,7 @@ Ingesting data is performed using **/ingestFromCsvStringsByIdAsync**.  This endp
 A successful execution will generate a jobId which should be handled as specifiec in the section [completing asynchronous jobs](https://github.com/ge-semtk/semtk/wiki/REST-cookbook/_edit#completing-asynchronous-jobs-given-a-jobid)
 
 ```
+Response:
 {
   "message":"operations succeeded.",
   "status":"success",
@@ -95,6 +147,7 @@ All REST calls should be checked for both HTTP errors and SemTK errors.
 
 HTTP level may have a **status **number and **error **and **message**:
 ```
+Response:
 {
   "timestamp": "2019-07-24T20:02:26.035+0000",
   "status": 400,
@@ -106,6 +159,7 @@ HTTP level may have a **status **number and **error **and **message**:
 
 Failures inside SemTK, on the other hand, always have a **status** of "failure" and a **rationale**
 ```
+Response:
 {
   "message": "operations failed.",
   "rationale": "service: nodeGroupExecutionService method: dispatchAnyJobById() threw java.lang.Exception Could not find nodegroup with id: BLAST_GRC_ExpectedFunding NOPE\ncom.ge.research.semtk.api.nodeGroupExecution.NodeGroupExecutor.dispatchJob(NodeGroupExecutor.java:376)\ncom.ge.research.semtk.services.nodeGroupExecution.NodeGroupExecutionRestController.dispatchAnyJobById(NodeGroupExecutionRestController.java:475)\ncom.ge.research.semtk.services.nodeGroupExecution.NodeGroupExecutionRestController.dispatchSelectJobById(NodeGroupExecutionRestController.java:604)\n...",
@@ -115,6 +169,7 @@ Failures inside SemTK, on the other hand, always have a **status** of "failure" 
 
 Note that these should not be confused with SemTK successfully indicating that a job failed.  This is not an service layer "error" but successful handling of job failure. The outer **status** indicates the status of the service call, where the inner **simpleresults.status** indicates the status of the job.  For example:
 ```
+Response:
 {
   "message":"operations succeeded.",
   "status":"success",
@@ -139,8 +194,8 @@ The general flow for asynchronous jobs is:
 
 Once a job is successfully launched, track it's call with **/waitForPercentOrMsec** which will return when either **maxWaitMsec** passes or the job reaches **percentComplete**.   You want **maxWaitMsec** to be short enough to avoid any timeout at the HTTP layer.  **percentComplete** may simply set to 100, or it can be changed incrementally in order to control a status bar in your app.
 
-**POST: host:12058/nodeGroupExecution/waitForPercentOrMsec**
 ```
+POST: host:12058/nodeGroupExecution/waitForPercentOrMsec
 {  
  "jobId":"req_2e5089be-ac98-4cf9-8492-f57b77b3c0c0",  
  "maxWaitMsec":10000,
@@ -150,6 +205,7 @@ Once a job is successfully launched, track it's call with **/waitForPercentOrMse
 
 A response will take the form:
 ```
+Response:
 {
   "message": "operations succeeded.",
   "status": "success",
@@ -163,6 +219,7 @@ If **simpleresults.percentComplete** is less than 100, make repeated calls until
 
 A sample failure has **status** of "failure" and a **rationale**.  Note that this means the REST call failed.  This does not reflect upon the success of a job.
 ```
+Response:
 {
   "message": "operations failed.",
   "rationale": "nodeGroupExecutionService/waitForPercentOrMsec threw java.lang.Exception Can't find Job Xreq_2e5089be-ac98-4cf9-8492-f57b77b3c0c0\ncom.ge.research.semtk.edc.JobTracker.getJobPercentComplete(JobTracker.java:179)\ncom.ge.research.semtk.edc.JobTracker.waitForPercentOrMsec(JobTracker.java:1195)\ncom.ge.research.semtk.services.nodeGroupExecution.NodeGroupExecutionRestController.waitForPercentOrMsec(NodeGroupExecutionRestController.java:303)\n...",
@@ -174,8 +231,9 @@ A sample failure has **status** of "failure" and a **rationale**.  Note that thi
 
 After a job is complete, it's status can be obtained through **/getStatus**
 
-**POST: host:12058/nodeGroupExecution/getStatus**
 ```
+POST: host:12058/nodeGroupExecution/getStatus
+
 {  
  "jobId":"req_2e5089be-ac98-4cf9-8492-f57b77b3c0c0",  
 }
@@ -183,6 +241,7 @@ After a job is complete, it's status can be obtained through **/getStatus**
 
 This call will generate a response of the form:
 ```
+Response:
 {
   "message":"operations succeeded.",
   "status":"success",
@@ -201,8 +260,8 @@ If **/getStatus** returns a **simpleresults.status** that is NOT "Success", it's
 > Note: failed ingestion jobs should retrieve a JSON table of error messages instead of a status message.
 > This is done using the same method queries use to retrieve results shown in [get the data](https://github.com/ge-semtk/semtk/wiki/REST-cookbook/_edit#get-the-data)
 
-**POST: host:12058/nodeGroupExecution/jobStatusMessage**
 ```
+POST: host:12058/nodeGroupExecution/jobStatusMessage
 {  
  "jobId":"req_2e5089be-ac98-4cf9-8492-f57b77b3c0c0",  
 }
@@ -210,6 +269,7 @@ If **/getStatus** returns a **simpleresults.status** that is NOT "Success", it's
 
 which will generate a return with **simpleresults.message**.  Again, note that **message** and **status** refer to the REST call, and not the job.  **status** will be "success" regardless of the job status.  
 ```
+Response:
 {
   "message": "operations succeeded.",
   "status": "success",
@@ -225,8 +285,8 @@ If **/getStatus** returns a **simpleresults.status** of "Success", data can be r
 
 > Note: some versions of SemTK require the capitalization **jobID** instead of **jobId**
 
-**POST: host:12058/nodeGroupExecution/getResultsTable**
 ```
+POST: host:12058/nodeGroupExecution/getResultsTable*
 {  
  "jobID":"req_2e5089be-ac98-4cf9-8492-f57b77b3c0c0",  
 }
@@ -237,6 +297,7 @@ If **/getStatus** returns a **simpleresults.status** of "Success", data can be r
 **/getResultsTable** returns a JSON table inside **table.@table**, e.g.:
 
 ```
+Response:
 {
   "message": "operations succeeded.",
   "table": {
