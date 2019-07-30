@@ -140,7 +140,7 @@ Response:
 }
 ```
 
-However, if **/getStatus** returns "Failure", then instead of simply retrieving an error message via **/getStatusMessage**, a table of detailed error messages can be retrieved using the same technique used by query jobs.  This is described in [get the data](https://github.com/ge-semtk/semtk/wiki/REST-cookbook/_edit#get-the-data).   The resulting table should be treated as an error message.
+However, if **/jobStatus** returns "Failure", then instead of simply retrieving an error message via **/jobStatusMessage**, a table of detailed error messages can be retrieved using the same technique used by query jobs.  This is described in [get the data](https://github.com/ge-semtk/semtk/wiki/REST-cookbook/_edit#get-the-data).   The resulting table should be treated as an error message.
 
 # Error responses
 All REST calls should be checked for both HTTP errors and SemTK errors.
@@ -186,7 +186,7 @@ Conversely, a failure retrieving results or status may be caused by HTTP layer o
 The general flow for asynchronous jobs is:
 * launch a query, e.g. with **/dispatchSelectById**
 * wait with **/waitForPercentOrMsec**
-* get status with **/getStatus**
+* get status with **/jobStatus**
 * if failed, **/jobStatusMessage**
 * if succeeded, get table with **/getResultsTable**
 
@@ -229,10 +229,10 @@ Response:
 
 ### Get job status
 
-After a job is complete, it's status can be obtained through **/getStatus**
+After a job is complete, it's status can be obtained through **/jobStatus**
 
 ```
-POST: host:12058/nodeGroupExecution/getStatus
+POST: host:12058/nodeGroupExecution/jobStatus
 
 {  
  "jobId":"req_2e5089be-ac98-4cf9-8492-f57b77b3c0c0",  
@@ -255,7 +255,7 @@ When interpreting this response, note that **status** and **message** refer to t
 
 ### Get the error message
 
-If **/getStatus** returns a **simpleresults.status** that is NOT "Success", it's message can be retrieved through **/jobStatusMessage**
+If **/jobStatus** returns a **simpleresults.status** that is NOT "Success", it's message can be retrieved through **/jobStatusMessage**
 
 > Note: failed ingestion jobs should retrieve a JSON table of error messages instead of a status message.
 > This is done using the same method queries use to retrieve results shown in [get the data](https://github.com/ge-semtk/semtk/wiki/REST-cookbook/_edit#get-the-data)
@@ -281,7 +281,7 @@ Response:
 
 ### Get the data
 
-If **/getStatus** returns a **simpleresults.status** of "Success", data can be retrieved via **/getResultsTable**.
+If **/jobStatus** returns a **simpleresults.status** of "Success", data can be retrieved via **/getResultsTable**.
 
 > Note: some versions of SemTK require the capitalization **jobID** instead of **jobId**
 
