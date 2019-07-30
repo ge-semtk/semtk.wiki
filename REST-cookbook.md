@@ -129,7 +129,7 @@ POST: host:12058/nodeGroupExecution/ingestFromCsvStringsByIdAsync
 }
 ```
 
-A successful execution will generate a jobId which should be handled as specifiec in the section [completing asynchronous jobs](https://github.com/ge-semtk/semtk/wiki/REST-cookbook/_edit#completing-asynchronous-jobs-given-a-jobid)
+A successful execution will generate a jobId which should be handled as specifiec in the section [completing asynchronous jobs](https://github.com/ge-semtk/semtk/wiki/REST-cookbook#completing-asynchronous-jobs-given-a-jobid)
 
 ```
 Response:
@@ -142,7 +142,7 @@ Response:
 }
 ```
 
-However, if **/jobStatus** returns "Failure", then instead of simply retrieving an error message via **/jobStatusMessage**, a table of detailed error messages can be retrieved using the same technique used by query jobs.  This is described in [get the data](https://github.com/ge-semtk/semtk/wiki/REST-cookbook/_edit#get-the-data).   The resulting table should be treated as an error message.
+However, if **/jobStatus** returns "Failure", then instead of simply retrieving an error message via **/jobStatusMessage**, a table of detailed error messages can be retrieved using the same technique used by query jobs.  This is described in [get the data](https://github.com/ge-semtk/semtk/wiki/REST-cookbook#get-the-data).   The resulting table should be treated as an error message.
 
 # Error responses
 All REST calls should be checked for both HTTP errors and SemTK errors.
@@ -260,7 +260,7 @@ When interpreting this response, note that **status** and **message** refer to t
 If **/jobStatus** returns a **simpleresults.status** that is NOT "Success", it's message can be retrieved through **/jobStatusMessage**
 
 > Note: failed ingestion jobs should retrieve a JSON table of error messages instead of a status message.
-> This is done using the same method queries use to retrieve results shown in [get the data](https://github.com/ge-semtk/semtk/wiki/REST-cookbook/_edit#get-the-data)
+> This is done using the same method queries use to retrieve results shown in [get the data](https://github.com/ge-semtk/semtk/wiki/REST-cookbook#get-the-data)
 
 ```
 POST: host:12058/nodeGroupExecution/jobStatusMessage
