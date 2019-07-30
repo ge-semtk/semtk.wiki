@@ -142,7 +142,11 @@ Response:
 }
 ```
 
-However, if **/jobStatus** returns "Failure", then instead of simply retrieving an error message via **/jobStatusMessage**, a table of detailed error messages can be retrieved using the same technique used by query jobs.  This is described in [get the data](https://github.com/ge-semtk/semtk/wiki/REST-cookbook#get-the-data).   The resulting table should be treated as an error message.
+However, the **results are opposite**: a message is generated upon success, and a table upon failure.
+* If **/jobStatus** returns "Failure", a table of detailed error messages can be retrieved through **/getResultsTable** 
+* If **/jobStatus** returns "Success" then a message may be retrieved via **/jobStatusMessage**.
+
+Both described in [get the data](https://github.com/ge-semtk/semtk/wiki/REST-cookbook#get-the-data).   The resulting table should be treated as an error message.
 
 # Error responses
 All REST calls should be checked for both HTTP errors and SemTK errors.
