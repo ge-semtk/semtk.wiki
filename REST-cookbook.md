@@ -1,4 +1,4 @@
-Sample javascript code can be found at [sample_async_calls.js](../../sparqlGraphWeb/js/sample_async_calls.js)
+Sample javascript code can be found at [sample_async_calls.js](https://github.com/ge-semtk/semtk/blob/master/sparqlGraphWeb/sparqlGraph/js/sample_async_calls.js)
 
 # Launching jobs
 
