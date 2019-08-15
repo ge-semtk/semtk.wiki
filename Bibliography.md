@@ -18,6 +18,14 @@ Jenny Weisenberg Williams, Paul Cuddihy, Justin McHugh, Kareem S. Aggour, Arvind
 [Method and tool for browsing semantic data and creating queries using a domain/range representation
 PE Cuddihy, JDS McHugh, RKR Palla. Method and tool for browsing semantic data and creating queries using a domain/range representation. US Patent 9,760,614. 2017.](https://www.google.com/patents/US9760614)
 
+### US Patent App. 2019
+[Service layer augmentation of response to semantically-informed query of arbitrary external data sources]
+(https://patents.google.com/patent/US20190034811A1/en)
+
+### US Patent App. 2018
+[Service layer augmentation of response to semantically-informed query of arbitrary external data sources]
+(https://patents.google.com/patent/US20180129941A1/en)
+
 ### US Patent App. Sep 2016
 [System and method for automatically publishing a web form from a semantic query](https://patents.google.com/patent/US20160224569A1/en)
 
