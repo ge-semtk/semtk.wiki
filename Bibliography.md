@@ -21,25 +21,20 @@ PE Cuddihy, JDS McHugh, RKR Palla. Method and tool for browsing semantic data an
 ## Patent Applications
 
 ### US Patent App. 2019
-[Service layer augmentation of response to semantically-informed query of arbitrary external data sources]
-(https://patents.google.com/patent/US20190034811A1/en)
+[Service layer augmentation of response to semantically-informed query of arbitrary external data sources](https://patents.google.com/patent/US20190034811A1/en)
 
 ### US Patent App. 2019
-[Service layer augmentation of response to semantically-informed query of arbitrary external data sources]
-(https://patents.google.com/patent/US20190034811A1/en)
+[Service layer augmentation of response to semantically-informed query of arbitrary external data sources](https://patents.google.com/patent/US20190034811A1/en)
 
 ### US Patent App. 2018
 MATERIA - Knowledge-driven federated Big Data storage and analytics platform
-
-### US Patent App. 2018
-[Service layer augmentation of response to semantically-informed query of arbitrary external data sources]
-(https://patents.google.com/patent/US20180129941A1/en)
 
 ### US Patent App. Sep 2016
 [System and method for automatically publishing a web form from a semantic query](https://patents.google.com/patent/US20160224569A1/en)
 
 ### U.S. Patent application Mar 2016
 Original name: Method and System for Capturing Knowledge in a Behavior Knowledge Graph
+
 [Systems and methods for semantically-informed querying of time series data stores](https://patents.google.com/patent/US20160078128A1/en)
 
 ## References
