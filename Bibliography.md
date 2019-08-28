@@ -14,14 +14,22 @@ Jenny Weisenberg Williams, Paul Cuddihy, Justin McHugh, Kareem S. Aggour, Arvind
 
 ## Patents
 
-### U.S. Patent 2017: 
+### U.S. Patent 9,760,614 (2017): 
 [Method and tool for browsing semantic data and creating queries using a domain/range representation
 PE Cuddihy, JDS McHugh, RKR Palla. Method and tool for browsing semantic data and creating queries using a domain/range representation. US Patent 9,760,614. 2017.](https://www.google.com/patents/US9760614)
 
 ## Patent Applications
+
 ### US Patent App. 2019
 [Service layer augmentation of response to semantically-informed query of arbitrary external data sources]
 (https://patents.google.com/patent/US20190034811A1/en)
+
+### US Patent App. 2019
+[Service layer augmentation of response to semantically-informed query of arbitrary external data sources]
+(https://patents.google.com/patent/US20190034811A1/en)
+
+### US Patent App. 2018
+MATERIA - Knowledge-driven federated Big Data storage and analytics platform
 
 ### US Patent App. 2018
 [Service layer augmentation of response to semantically-informed query of arbitrary external data sources]
@@ -31,6 +39,7 @@ PE Cuddihy, JDS McHugh, RKR Palla. Method and tool for browsing semantic data an
 [System and method for automatically publishing a web form from a semantic query](https://patents.google.com/patent/US20160224569A1/en)
 
 ### U.S. Patent application Mar 2016
+Original name: Method and System for Capturing Knowledge in a Behavior Knowledge Graph
 [Systems and methods for semantically-informed querying of time series data stores](https://patents.google.com/patent/US20160078128A1/en)
 
 ## References
