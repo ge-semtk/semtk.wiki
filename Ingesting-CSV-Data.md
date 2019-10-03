@@ -82,6 +82,13 @@ When a URI is designated to be looked up, the icon on it's row will become activ
 
 Lookup will always fail if more than one match is found.
 
+### Creating URI's
+Ingestion performs a pre-ingestion pass to look for URI's that were not found and need to be created.   So if a URI is looked up from the same mapping in multiple rows of data that have the same values in all of the lookup fields, they will all end up referring to a single new URI.
+
+This will also work if the lookup logic is identical even if it is a different mapping within the nodegroup (i.e. two nodes have the same class and use the same lookup logic).
+
+This will NOT work if different nodes with the same class use different lookup logic.  Even if the logic should result in the same URI, there is no way this can be calculated at ingestion time.  This will result in multiple URI being created.
+
 ## Mapping Properties
 Non-bolded rows are properties. 
 * if the mapping line is blank, the no value will be ingested for the property for any record
