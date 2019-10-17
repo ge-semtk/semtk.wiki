@@ -198,7 +198,7 @@ The general flow for asynchronous jobs is:
 
 ### Wait for job to complete
 
-Once a job is successfully launched, track it's call with **/waitForPercentOrMsec** which will return when either **maxWaitMsec** passes or the job reaches **percentComplete**.   You want **maxWaitMsec** to be short enough to avoid any timeout at the HTTP layer.  **percentComplete** may simply set to 100, or it can be changed incrementally in order to control a status bar in your app.
+Once a job is successfully launched, track its call with **/waitForPercentOrMsec** which will return when either **maxWaitMsec** passes or the job reaches **percentComplete**.   You want **maxWaitMsec** to be short enough to avoid any timeout at the HTTP layer.  **percentComplete** may simply set to 100, or it can be changed incrementally in order to control a status bar in your app.
 
 ```
 POST: host:12058/nodeGroupExecution/waitForPercentOrMsec
@@ -235,7 +235,7 @@ Response:
 
 ### Get job status
 
-After a job is complete, it's status can be obtained through **/jobStatus**
+After a job is complete, its status can be obtained through **/jobStatus**
 
 ```
 POST: host:12058/nodeGroupExecution/jobStatus
@@ -261,7 +261,7 @@ When interpreting this response, note that **status** and **message** refer to t
 
 ### Get the error message
 
-If **/jobStatus** returns a **simpleresults.status** that is NOT "Success", it's message can be retrieved through **/jobStatusMessage**
+If **/jobStatus** returns a **simpleresults.status** that is NOT "Success", its message can be retrieved through **/jobStatusMessage**
 
 > Note: failed ingestion jobs should retrieve a JSON table of error messages instead of a status message.
 > This is done using the same method queries use to retrieve results shown in [get the data](https://github.com/ge-semtk/semtk/wiki/REST-cookbook#get-the-data)
@@ -292,7 +292,7 @@ If **/jobStatus** returns a **simpleresults.status** of "Success", data can be r
 > Note: some versions of SemTK require the capitalization **jobID** instead of **jobId**
 
 ```
-POST: host:12058/nodeGroupExecution/getResultsTable*
+POST: host:12058/nodeGroupExecution/getResultsTable
 {  
  "jobID":"req_2e5089be-ac98-4cf9-8492-f57b77b3c0c0",  
 }
