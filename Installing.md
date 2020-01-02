@@ -211,8 +211,12 @@ The following is a description of typical Docker-related scripts:
 
 # Distributing binaries
 
-After building, binaries may be distributed to additional machines:
-* move the distribution/target/*.tar.gz file to the new machine 
+After building, binaries may be distributed to additional machines.
+
+* move the distribution/target/*.tar.gz file to the new machine
+* mv or rename semtk-opensource and save ENV_OVERRIDE if the installation has overrides
 * **gunzip**
 * **tar xfv file.tar** will create semtk-opensource directory and populate it
-
+* restore ENV_OVERRIDE, if appropriate
+* perform updateWebapps as described above
+* restart services as described above
