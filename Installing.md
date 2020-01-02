@@ -208,3 +208,11 @@ The following is a description of typical Docker-related scripts:
 * status.sh - shows whether a Docker container is present and its status
 * bash.sh - opens a bash shell into the Docker container while it is running
 * entrypoint.sh - script that gets embedded in the Docker image, meant for execution inside the container only for starting the service
+
+# Distributing binaries
+
+After building, binaries may be distributed to additional machines:
+* move the distribution/target/*.tar.gz file to the new machine 
+* **gunzip**
+* **tar xfv file.tar** will create semtk-opensource directory and populate it
+
