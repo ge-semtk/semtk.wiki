@@ -25,20 +25,52 @@ These graphs, users, groups may have special privileges and may be created for u
 
 > &#35; How often to re-cache security into AuthorizationManager<br>
 > auth.refreshFreqSeconds=300
->
+
 > &#35; Name of the graph holding auth info (using jobEndpoint properties for rest of the connection) <br>
 > auth.settingsFilePath=/tmp/settings.json
 
-Security uses the same endpoint as other semtk services, specified by
-> .jobEndpointType
-> .jobEndpointDomain
-> .jobEndpointServerUrl
-> .JobEndpointUsername
-> .JobEndpointPassword
+# Settings File
 
-These are used by 
-* the status and results services to load additional job administrators
-* the query service to authorize queries by graph
+Note reserved words:
+* DEFAULT - any graph not otherwise specified
+* ALL_USERS - all users
+
+```
+{
+	"groups": [
+		{
+			"name": "JobAdmin",
+			"members": ["user27king"]
+		},
+		{
+			"name": "readers1",
+			"members": ["user10", "user11"]
+		},
+		{
+			"name": "writers1",
+			"members": ["user27king", "user10"]
+		}
+	],
+	"graphs" [
+		{
+			"name": "http://test/graph",
+			"readGroups": ["readers1"],
+			"writeGroups": ["writers1"]
+		},
+		{
+			"name": "http://jobs/admin",
+			"readGroups": ["JobAdmin"],
+			"writeGroups": [JobAdmin"]
+		},
+		{
+			"name": "DEFAULT",
+			"readGroups": ["ALL_USERS"],
+			"writeGroups": ["JobAdmin"]
+		}
+	]
+}
+```
+
 
 # Job Security
 
