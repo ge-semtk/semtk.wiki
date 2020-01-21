@@ -32,8 +32,9 @@ These graphs, users, groups may have special privileges and may be created for u
 # Settings File
 
 Note reserved words:
-* DEFAULT - any graph not otherwise specified
-* ALL_USERS - all users
+* OTHER_GRAPHS- any graph not otherwise specified
+* ALL_USERS - group of all users
+* JobAdmin - group which can access SemTK jobs and configurations
 
 ```
 {
@@ -63,10 +64,11 @@ Note reserved words:
 			"writeGroups": [JobAdmin"]
 		},
 		{
-			"name": "DEFAULT",
+			"name": "OTHER_GRAPHS",
 			"readGroups": ["ALL_USERS"],
-			"writeGroups": ["JobAdmin"]
+			"writeGroups": []
 		}
+ 
 	]
 }
 ```
