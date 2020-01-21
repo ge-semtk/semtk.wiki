@@ -27,7 +27,7 @@ These graphs, users, groups may have special privileges and may be created for u
 > auth.refreshFreqSeconds=300
 >
 > &#35; Name of the graph holding auth info (using jobEndpoint properties for rest of the connection) <br>
-> auth.graphName=http://research.ge.com/semtk/services
+> auth.settingsFilePath=/tmp/settings.json
 
 Security uses the same endpoint as other semtk services, specified by
 > .jobEndpointType
