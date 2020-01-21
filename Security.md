@@ -1,3 +1,7 @@
+### changes
+* usernameKey setting
+* no more job admin
+
 # Security Overview
 
 SemTK security is based upon the assumption that you may deploy SemTK services behind a reverse proxy.  For security to work effectively, the following must happen:
