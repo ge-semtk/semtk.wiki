@@ -25,13 +25,15 @@ These graphs, users, groups may have special privileges and may be created for u
 * If there is no security proxy such that the **user_name** header is found, all REST calls will be authenticated to **anonymous**.
 * If the **auth.graphName** property is missing or empty, no attempt at authorization will take place.
 
-# Security properties
-
-> &#35; How often to re-cache security into AuthorizationManager<br>
-> auth.refreshFreqSeconds=300
-
-> &#35; Name of the graph holding auth info (using jobEndpoint properties for rest of the connection) <br>
-> auth.settingsFilePath=/tmp/settings.json
+# Security vars in ENV_OVERRIDE
+> # read security settings from here
+> export AUTH_SETTINGS_FILE_PATH=/path/auth_settings.json
+> # log security events here
+> export AUTH_LOG_PATH=/path/auth.log
+> # re-read the auth settings file this frequently
+> export AUTH_REFRESH_SECONDS=120
+> # this header (added by your security proxy) holds the user name
+> export AUTH_USERNAME_KEY=sso
 
 # Settings File
 
