@@ -26,15 +26,16 @@ These graphs, users, groups may have special privileges and may be created for u
 * If the **auth.graphName** property is missing or empty, no attempt at authorization will take place.
 
 # Security vars in ENV_OVERRIDE
-> # read security settings from here
-> export AUTH_SETTINGS_FILE_PATH=/path/auth_settings.json
-> # log security events here
-> export AUTH_LOG_PATH=/path/auth.log
-> # re-read the auth settings file this frequently
-> export AUTH_REFRESH_SECONDS=120
-> # this header (added by your security proxy) holds the user name
-> export AUTH_USERNAME_KEY=sso
-
+```
+# read security settings from here
+export AUTH_SETTINGS_FILE_PATH=/path/auth_settings.json
+# log security events here
+export AUTH_LOG_PATH=/path/auth.log
+# re-read the auth settings file this frequently
+export AUTH_REFRESH_SECONDS=120
+# this header (added by your security proxy) holds the user name
+export AUTH_USERNAME_KEY=sso
+```
 # Settings File
 
 Note reserved words:
