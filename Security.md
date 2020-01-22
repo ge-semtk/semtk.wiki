@@ -1,6 +1,3 @@
-### changes
-* usernameKey setting
-* no more job admin
 
 # Security Overview
 
@@ -41,13 +38,12 @@ export AUTH_USERNAME_KEY=sso
 Note reserved words:
 * OTHER_GRAPHS- any graph not otherwise specified
 * ALL_USERS - group of all users
-* JobAdmin - group which can access SemTK jobs and configurations
 
 ```
 {
 	"groups": [
 		{
-			"name": "JobAdmin",
+			"name": "kings",
 			"members": ["user27king"]
 		},
 		{
@@ -67,8 +63,8 @@ Note reserved words:
 		},
 		{
 			"name": "http://jobs/admin",
-			"readGroups": ["JobAdmin"],
-			"writeGroups": [JobAdmin"]
+			"readGroups": ["kings"],
+			"writeGroups": [kings"]
 		},
 		{
 			"name": "OTHER_GRAPHS",
@@ -85,15 +81,6 @@ Note reserved words:
 
 The status and results services enforce authorization such that once a job is created, only its owner can perform any action pertaining to it.
 
-Two exceptions exist:
-1. The **AuthorizationManager** manages a list of job administrators, who can perform any action on any job
-2. A safe piece of code behind the reverse proxy can declare itsself with the ThreadAuthenticator to be the _jobAdmin_, in which case it is executed as a job administrator.  This is used primarily for tasks such as the clean up of old jobs.
-
-## Loading Job Administrators
-
-Job administrators can be loaded using **auth_user_groups.json** from SparqlGraphLibrary's src/main/resources/nodegroups folder.  The group name "JobAdmin" will gain administrator access to jobs.
-
-Alternatively, **src/main/resources/Semantics/SADL/authorization.sadl** describes the authorization model that is loaded along with instance data into the property **auth.graphName** described above.
 
 # Security JAVA code
 
