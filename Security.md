@@ -32,6 +32,8 @@ export AUTH_LOG_PATH=/path/auth.log
 export AUTH_REFRESH_SECONDS=120
 # this header (added by your security proxy) holds the user name
 export AUTH_USERNAME_KEY=sso
+# this header (added by your security proxy) holds the user name
+export AUTH_GROUP_KEY=group
 ```
 # Settings File
 
