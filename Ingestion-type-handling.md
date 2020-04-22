@@ -21,7 +21,7 @@ After the entire URI value is built, if it contains no prefix (i.e. if the URI c
 
 2) **BaseURI** - otherwise if the "Base URI" field is specified, it is prepended along with a "#"
 
-3) **Default** - otherwise "belmont/generateSparqlInsert#" will be prepended.
+3) **Default** - otherwise "http://semtk.research.ge.com/generated#" will be prepended.
 
 ## xsd:date
 During ingestion, all xsd:date values are translated into a SPARQL INSERT query using the [ISO_LOCAL_DATE_TIME] (https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_LOCAL_TIME) format: **"10:15:30"**.
