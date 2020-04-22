@@ -95,6 +95,6 @@ gMonthDay:
 
 # Creating Literals
 During ingestion, Semtk creates literals following RDF1.1:
-* **strings **are quoted and untyped: **"example"**
-* **numeric **values are untyped and unquoted: **42**
+* **strings** are quoted and untyped: **"example"**
+* **numeric** values are untyped and unquoted: **42**
 * **dates and times** are quoted and typed **"2012-02-02T02:00:00"^^XMLSchema:dateTime**
