@@ -26,14 +26,22 @@ found in [documentationFiles](../raw/master/documentationFiles/)
 ## Key Features
 SPARQLgraph is a web application that enables drag-and-drop: 
 * SPARQL query generation (SELECT DISTINCT)
-* Execution of the queries (Supports Virtuoso.  Other SPARQL 1.1 endpoints should be easy to add).
+* Execution of the queries (Supports Virtuoso, Fuseki, Neptune, Jena).  Other SPARQL 1.1 endpoints should be easy to add).
 * Drag-and-drop ingestion of .csv files
+* Rest layer supports query by nodegroup id for clean application development
 
 The tool is designed for triple-stores with an ontology-based model.   We use [SADL](http://sadl.sourceforge.net/).
 
 It uses a modified [A* path-finding algorithm](https://en.wikipedia.org/wiki/A*_search_algorithm) to make query-generation simple.
 
 The front end is Javascript, while the ingestion and querying are performed via JAVA services. 
+
+## Latest Additions
+2020
+* visJs display of CONSTRUCT query results in SPARQLgraph
+* moving EDC (external data connections) to opensource
+* moving FDC (federated data connections) and FDCCache to opensource
+* improved ingestion speed using Jena in-memory cache
 
 ## Capabilities Overview
 
