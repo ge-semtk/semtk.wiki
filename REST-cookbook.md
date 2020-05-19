@@ -1,10 +1,14 @@
 Sample javascript code can be found at [sample_async_calls.js](https://github.com/ge-semtk/semtk/blob/master/sparqlGraphWeb/sparqlGraph/js/sample_async_calls.js)
 
-# Launching jobs
+## Launching Jobs
 
-SemTK services provide asynchronous job execution, as described in [completing asynchronous jobs](#completing-asynchronous-jobs-given-a-jobid).
+There are a few main types of endpoints:
+* **asynchronous job execution** - the most common type of job.  Call chain is described below in [completing asynchronous jobs](#completing-asynchronous-jobs-given-a-jobid).
+* **synchronous** - used during testing and for simpler operations which are likely to return quickly.
 
-Services are also designed to accept SPARQL connection strings, to indicate the graphs and triplestore(s) with which the application will interact.  The SPARQL connection string(s) should be easily configured so they can be changed, for example, when an application moves from test to stage, or when a data source changes.  For an example of this functionality, see [select query](#select-query).
+Many jobs return data in the form of a SemTK table.
+
+Many services are also designed to accept SPARQL connection strings, to indicate the graphs and triplestore(s) with which the application will interact.  The SPARQL connection string(s) should be easily configured so they can be changed, for example, when an application moves from test to stage, or when a data source changes.  For an example of this functionality, see [select query](#select-query).  Use of nodegroup default connections is strongly discouraged in production environments.
 
 All calls should check for [errors](#error-responses).
 
