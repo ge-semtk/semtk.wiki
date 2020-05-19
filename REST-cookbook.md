@@ -4,7 +4,8 @@ Endpoints are available via REST, which can be performed in many languages or to
 
 Additional is support is available for:
 * **python** - through [semtk-python3](https://github.com/ge-semtk/semtk-python3)
-Sample javascript code can be found at [sample_async_calls.js](https://github.com/ge-semtk/semtk/blob/master/sparqlGraphWeb/sparqlGraph/js/sample_async_calls.js)
+* **javascript** - sample code can be found at [sample_async_calls.js](https://github.com/ge-semtk/semtk/blob/master/sparqlGraphWeb/sparqlGraph/js/sample_async_calls.js)
+* **java** - the module [sparqlGraphLibrary](https://github.com/ge-semtk/semtk/tree/master/sparqlGraphLibrary) contains java clients for all the services listed below
 
 ## Launching Jobs
 
