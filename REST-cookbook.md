@@ -58,6 +58,22 @@ Valid operators:
 * VALUEBETWEEN - accepts two operands
 * VALUEBETWEENUNINCLUSIVE - accepts two operands
 
+# Recipes for common endpoints
+
+## Default ports
+The default ports for the most commonly used services are:
+* **nodegroup execution** 12058 - this is the most commonly used service
+* **nodegroup store** 12056 - storage of nodegroups by id
+* **nodegroup service** 12059 - interrogating and changing nodegroups
+* **ontology info** 12057 - information about the model
+
+Lesser used services have their common endpoints available in the nodegroup execution service:
+* **status** 12051- job status
+* **results** 12052- retrieve results 
+* **query** 12050- running queries
+
+Each of these ports has a swagger page with a full listing of endpoints (e.g. host:12058/swagger-ui.html). The most commonly used are shown below.
+
 ## Query using nodegroup id
 
 Nodegroup IDs can be used to execute queries.  The most common example is a SELECT query.  This will be performed using the NodeGroupExecutionService, which is typically on port 12058.
@@ -152,6 +168,83 @@ However, the **results are opposite**: a message is generated upon success, and 
 
 Both described in [get the data](https://github.com/ge-semtk/semtk/wiki/REST-cookbook#get-the-data).   The resulting table should be treated as an error message.
 
+## Get nodegroup information
+```
+POST: host:12058/nodeGroupExecution/ingestFromCsvStringsByIdAsync
+```
+This runs synchronously and returns a table of nodegroup id, comments, creation date, and creator.
+```
+Response:
+{
+  "message": "operations succeeded.",
+  "table": {
+    "@table": {
+      "col_names": [
+        "ID",
+        "comments",
+        "creationDate",
+        "creator"
+      ],
+      "rows": [
+        [
+          "My favorite nodegroupID",
+          "query returns information about something",
+          "2020-04-19",
+          "205000999"
+        ],
+        ...
+      ]
+    }
+  }
+}
+```
+
+## Get nodegroup's runtime constraints
+```
+POST: host:12056/nodeGroupStore/getNodeGroupRuntimeConstraints
+{  
+ "nodeGroupId": "My nodegroup ID"
+}  
+```
+
+Synchronously returns a table of the variables id, item type (PROPERTYITEM or NODE), and data type
+
+```
+Response:
+{
+  "message": "operations succeeded.",
+  "table": {
+    "@table": {
+      "col_names": [
+        "valueId",
+        "itemType",
+        "valueType"
+      ],
+      "rows": [
+        [
+          "?productionStage",
+          "PROPERTYITEM",
+          "STRING"
+        ],
+        [
+          "?alloyName",
+          "PROPERTYITEM",
+          "STRING"
+        ]
+      ],
+      "type": "TABLE",
+      "col_type": [
+        "string",
+        "string",
+        "string"
+      ],
+      "col_count": 3,
+      "row_count": 2
+    }
+  },
+  "status": "success"
+}
+```
 # Error responses
 All REST calls should be checked for both HTTP errors and SemTK errors.
 
@@ -196,9 +289,10 @@ Conversely, a failure retrieving results or status may be caused by HTTP layer o
 The general flow for asynchronous jobs is:
 * launch a query, e.g. with **/dispatchSelectById**
 * wait with **/waitForPercentOrMsec**
-* get status with **/jobStatus**
-* if failed, **/jobStatusMessage**
+* _get status with **/jobStatus** - no longer needed as this is returned by final call to /waitForPercentOrMsec_
+* _if failed, **/jobStatusMessage**- no longer needed as this is returned by final call to /waitForPercentOrMsec_
 * if succeeded, get table with **/getResultsTable**
+
 
 ### Wait for job to complete
 
@@ -293,7 +387,9 @@ Response:
 
 If **/jobStatus** returns a **simpleresults.status** of "Success", data can be retrieved via **/getResultsTable**.
 
+> Note: successful ingestion jobs have no table, but simply a success status message
 > Note: some versions of SemTK require the capitalization **jobID** instead of **jobId**
+
 
 ```
 POST: host:12058/nodeGroupExecution/getResultsTable
