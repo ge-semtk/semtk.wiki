@@ -27,11 +27,23 @@ $ sudo sed -i s/\$releasever/6/g /etc/yum.repos.d/epel-apache-maven.repo
 $ sudo yum install -y apache-maven
 ```
 
-## Install Virtuoso triple store
+## Install a triplestore
+
+Install an open source triple store such as virtuoso or fuseki.
+
+### Install Virtuoso triple store
 
 Virtuoso is available through OpenLink Software.   Installation instructions can be found on: 
 [http://virtuoso.openlinksw.com/howto/](http://virtuoso.openlinksw.com/howto/)
- 
+
+### Or, install Fuseki
+
+The latest distribution is at [https://jena.apache.org/download/index.cgi](https://jena.apache.org/download/index.cgi).
+
+Startup instructions are at [https://jena.apache.org/documentation/fuseki2/fuseki-quick-start.html](https://jena.apache.org/documentation/fuseki2/fuseki-quick-start.html)
+
+Create a dataset (e.g. named "SemTK") that persists across Fuseki restarts.
+
 ## Get and build the code
 
 ```
