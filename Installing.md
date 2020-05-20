@@ -64,9 +64,14 @@ This may be overridden in `ENV_OVERRIDE` to point to an arbitrary environment-sp
 export resultsFileLocation=/directory12345/semtk-results
 ```
 
-Note: the `ENV_OVERRIDE` file will not be changed if the SemTK code is updated (e.g. with a `git pull`)
+**If you are using Fuseki**: your ENV_OVERRIDE should contain these settings
 
-_Add list of typical configs that need to be overridden or checked_
+```
+export SERVICES_DATASET_SERVER_URL=http://localhost:3030/SemTK
+export SERVICES_DATASET_ENDPOINT_TYPE=fuseki
+```
+
+Note: the `ENV_OVERRIDE` file will not be changed if the SemTK code is updated (e.g. with a `git pull`)
 
 ## Start the SemTK services:
 ```
