@@ -1,4 +1,3 @@
-# Installing
 
 These are instructions to get the SemTK services and UI (SPARQLgraph, SPARQLform) up and running.  It presumes Linux, but can run on Windows as well.
 
