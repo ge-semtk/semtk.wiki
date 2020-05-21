@@ -90,8 +90,13 @@ $ ./updateWebapps.sh WEBAPPS
 **my.machine.com/sparqlGraph/index.html**
 
 **my.machine.com/sparqlForm/index.html**
- 
-### Using a reverse proxy instead
+
+### Try the demo
+
+See the ["Hello World" demo](hello-world-sparqlgraph) page.
+
+
+## Using a reverse proxy instead
 
 If your web machine can only be reached on ports like 80, 8080, 443 then you’ll need to use a reverse proxy.
 
@@ -115,18 +120,8 @@ url : "http://my.machine.ge.com/ingestion/ingestion/",
 url : "http://my.machine.ge.com/sparqlquery/sparqlQueryService/",
 ``` 
 
-## Load OWL models into triple store
 
-The following OWL models are needed.  They can be found under `sparqlGraphLibrary/src/main/semantics/`.
-* `serviceJob.owl`: stores job status. Typically loaded to dataset `http://research.ge.com/semtk/services`
-* `prefabNodeGroup.owl`: Used by the node group store service to store nodegroups.  Typically loaded to dataset `http://research.ge.com/knowledge/prefab`
-
-## Stop the SemTK services:
-```
-$ ./stopServices.sh
-```
-
-## Installing outside GE firewall (e.g. AWS)
+## Installing from distribution jars to AWS
 
 build GE and opensource projects inside the GE firewall
 
