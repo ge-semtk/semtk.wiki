@@ -21,9 +21,11 @@ This function loads to the nodegroup store from local disk.
 
 ```
 java -cp /MACH/Materia/SemTK-loader/standaloneExecutables-jar-with-dependencies.jar com.ge.research.semtk.standaloneExecutables.StoreNodeGroup http://server:12056 /my_folder/store_data.csv
+java -cp /MACH/Materia/SemTK-loader/standaloneExecutables-jar-with-dependencies.jar com.ge.research.semtk.standaloneExecutables.StoreNodeGroup http://server:12056 /my_folder/store_data.csv /path/to/SPARQLConnection.json
 ```
 
-The paramaters are interpreted as follows:
+The parameters are interpreted as follows:
 * contact the nodegroup store on **http://server:12056**
 * upload nodegroups specified in **/my_folder/store_data.csv** using their **.json** files specified therein
+* optionally override SPARQL connection (if provided as 3rd parameter)
 * overwrite any existing entries in the nodegroup store
