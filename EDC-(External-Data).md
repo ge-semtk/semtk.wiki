@@ -156,12 +156,12 @@ test_num,column name,variable name,description,type,units,
 
 Configuration for EDC is stored in the triple store, in a dedicated "service configuration" dataset (`http://research.ge.com/semtk/services`), using semantic model `sparqlEdcServices.owl`.  This dataset contains EDC configuration information (e.g. when to trigger EDC, what service to use to generate queries, what service to use to execute queries, etc).  
 
-An EDC mnemonic is a configuration for a set of EDC behavior.  EDC mnemonics can be listed, inserted, and deleted using the Utility Service.  To add a new mnemonic to configure your new EDC connection, use the `edc/insertEdcMnemonic` endpoint - sample input can be found here (will insert link).  The rest of this section describes what the mnemonic configuration means.
+An EDC mnemonic is a configuration for a set of EDC behavior.  EDC mnemonics can be listed, inserted, and deleted using the Utility Service.  To add a new mnemonic to configure your new EDC connection, use the `edc/insertEdcMnemonic` endpoint - sample input can be found [here](https://github.com/ge-semtk/semtk/blob/master/sparqlGraphLibrary/src/main/resources/edc/mnemonic_SAMPLE.csv).  The rest of this section describes what the mnemonic configuration means.
 
 If the EDC Dispatcher receives a query that contains the trigger class value, then it will attempt to retrieve external data, provided that a trigger class source (data source) can be found for the given query.
 _In this example, if the EDC Dispatcher receives a query with TimeSeriesValue, then it will trigger retrieval of external data, provided that a Table can also be found._
 ```
-Mnemonic                TimeSeriesRow								
+Mnemonic Name           SampleMnemonic
 Triggerclassvalue       http://research.ge.com/kdl/sparqlgraph/externalDataConnection#TimeSeriesValue
 Triggerclasssource      http://research.ge.com/project/timeseries#Table
 ```
