@@ -177,7 +177,7 @@ Both described in [get the data](https://github.com/ge-semtk/semtk/wiki/REST-coo
 
 ## Get nodegroup information
 ```
-POST: host:12058/nodeGroupExecution/ingestFromCsvStringsByIdAsync
+POST: http://host:12056/nodeGroupStore/getNodeGroupMetadata
 ```
 This runs synchronously and returns a table of nodegroup id, comments, creation date, and creator.
 ```
