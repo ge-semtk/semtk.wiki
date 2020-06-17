@@ -17,7 +17,7 @@ The following data validations are available:
     * date
     * datetime
     * time
-* **lt, gt, lte, gte, ne** - the cell must be < > <= >= or != the given value.   These operations are only available after a type has been specified.
+* **lt, gt, lte, gte, ne** - the cell must be < > <= >= or != the given value.   These operations are only available after a type has been specified.  Note also that an empty cell will pass these arithmetic validations.  (see **notEmpty**)
 
 ### More on types
 
