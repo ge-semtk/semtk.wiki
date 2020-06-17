@@ -1,4 +1,8 @@
-The ingestion process reads strings from a data source such as CSV or ODBC, and translates them into valid text in a SPARQL INSERT statement.   In general, strings are parsed with standard Java parsing functions and then written into the query string.  This is considerably more flexible than accepting only valid SPARQL values.
+The ingestion process reads strings from a data source such as CSV or ODBC, then maps, combines and transforms them into values for a SPARQL INSERT statement.  Two types of checks are done at this stage:
+1. type checking
+1. values needed for URILookup must not be empty
+
+This page explains how the final values are converted to the proper type as specified by the model, and how type-checking is performed.
 
 Data conversion is focused on URIs and [W3C xsd primitive data types](https://www.w3.org/TR/xmlschema11-2/#built-in-primitive-datatypes).  The following describe how each is parsed and ingested.
 
