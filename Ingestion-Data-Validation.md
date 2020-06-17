@@ -21,10 +21,10 @@ The following data validations are available:
 
 ### More on types
 
-The parameter values provided for arithmetic operations must match the given **type**.  For date, time, and datetime formats these must be [ISO form](https://en.wikipedia.org/wiki/ISO_8601) but **without timezones**.   Examples include:
+The **parameter values provided for arithmetic operations** must match the given **type**.  For date, time, and datetime formats these must be [ISO form](https://en.wikipedia.org/wiki/ISO_8601) but **without timezones**.   Examples include:
 * 2020-05-20T16:31:19
 * 2020-01-20
 * 16:31:19
 
-In contrast, the final format of the mapped value that is ingested is subject to a the broader type conversions described on the
+In contrast, the format of the **types that must appear in the input data** (and those which are checked during ingestion)  both use the much broader type checking described on the 
 [ingestion type handling page](Ingestion-type-handling).
