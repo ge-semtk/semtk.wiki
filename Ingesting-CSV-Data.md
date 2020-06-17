@@ -16,11 +16,13 @@ When the import tab is used to apply a nodegroup to the csv file, an import proc
 
 * rows of data are processed independently, each row of data will generate the triples required to form a copy of the nodegroup.  For ingestion, the nodegroup has all optionals and constraints stripped out.
 
-* nodegroup connections are made, and column data is transformed and mapped into the nodegroup.
+    * data properties and URIs are filled with mapped values
 
-* pruning removes any sub-graphs in the nodegroup that has no data in it.
+    * object property connections are built
 
-* the triples are ingested.
+    * pruning removes any sub-graphs in the nodegroup that have no data in them
+
+* the triples are ingested in parallelized batches.
 
 ## The Basics of Mapping
 The left side of the screen shows each item in the nodegroup, along with a box which can contain a list of mapping items.  
