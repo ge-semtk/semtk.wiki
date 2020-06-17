@@ -4,25 +4,6 @@ The Import Map tab provides tools to build a mapping between a tablular dataset 
 
 ![](../raw/master/documentationFiles/SPARQLgraph%20durabattery%20map.jpg)
 
-## The Import Process
-
-When the import tab is used to apply a nodegroup to the csv file, an import proceeds as follows:
-
-* the csv file is validated, as described on the [Ingestion data validation page](Ingestion-Data-Validation)
-
-* mappings are applied to build ingestion values from incoming table values through transforming, combining, and text values
-
-* the types of the ingestion values are checked against the model, as described on the [Ingestion type handling page](Ingestion-type-handling).
-
-* rows of data are processed independently, each row of data will generate the triples required to form a copy of the nodegroup.  For ingestion, the nodegroup has all optionals and constraints stripped out.
-
-    * data properties and URIs are filled with mapped values
-
-    * object property connections are built
-
-    * pruning removes any sub-graphs in the nodegroup that have no data in them
-
-* the triples are ingested in parallelized batches.
 
 ## The Basics of Mapping
 The left side of the screen shows each item in the nodegroup, along with a box which can contain a list of mapping items.  
@@ -42,6 +23,26 @@ The right side of the screen lists mapping items which can be dragged over to th
 * text items - plain text 
 
 To build an import mapping, drag columns into one or more of the mapping rows on the left.   Columns can be interspersed with text items.   Columns can also have transforms applied to them to clean up incoming data.
+
+## The Import Process
+
+When the import tab is used to apply a nodegroup to the csv file, an import proceeds as follows:
+
+* the csv file is validated, as described on the [Ingestion data validation page](Ingestion-Data-Validation)
+
+* mappings are applied to build ingestion values from incoming table values through transforming, combining, and text values
+
+* the types of the ingestion values are checked against the model, as described on the [Ingestion type handling page](Ingestion-type-handling).
+
+* rows of data are processed independently, each row of data will generate the triples required to form a copy of the nodegroup.  For ingestion, the nodegroup has all optionals and constraints stripped out.
+
+    * data properties and URIs are filled with mapped values
+
+    * object property connections are built
+
+    * pruning removes any sub-graphs in the nodegroup that have no data in them
+
+* the triples are ingested in parallelized batches.
 
 ## Data Validation
 
