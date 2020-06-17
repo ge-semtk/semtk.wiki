@@ -1,4 +1,4 @@
-# Building an Import Map
+
 
 The Import Map tab provides tools to build a mapping between a tablular dataset like .CSV and the nodegroup.  This mapping can be used to ingest data.  It is saved with the nodegroup.
 
