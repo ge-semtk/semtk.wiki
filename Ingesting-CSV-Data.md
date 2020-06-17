@@ -4,7 +4,25 @@ The Import Map tab provides tools to build a mapping between a tablular dataset 
 
 ![](../raw/master/documentationFiles/SPARQLgraph%20durabattery%20map.jpg)
 
-## The Basics
+## The Import Process
+
+When the import tab is used to apply a nodegroup to the csv file, an import proceeds as follows:
+
+* the csv file is validated, as described on the [Ingestion data validation page](Ingestion-Data-Validation)
+
+* mappings are used to build ingestion values from incoming table values.
+
+* the types of the ingestion values are checked against the model, as described on the [Ingestion type handling page](Ingestion-type-handling).
+
+* rows of data are processed independently, each row of data will generate the triples required to form a copy of the nodegroup.  For ingestion, the nodegroup has all optionals and constraints stripped out.
+
+* nodegroup connections are made, and column data is transformed and mapped into the nodegroup.
+
+* pruning removes any sub-graphs in the nodegroup that has no data in it.
+
+* the triples are ingested.
+
+## The Basics of Mapping
 The left side of the screen shows each item in the nodegroup, along with a box which can contain a list of mapping items.  
 
 * node names - bolded rows represent the URI that will be assigned to a node's name.
@@ -23,23 +41,11 @@ The right side of the screen lists mapping items which can be dragged over to th
 
 To build an import mapping, drag columns into one or more of the mapping rows on the left.   Columns can be interspersed with text items.   Columns can also have transforms applied to them to clean up incoming data.
 
-## The Import Process
+## Data Validation
 
-Later, when the import tab is used to apply a nodegroup to the csv file, an import proceeds as follows:
+The input table can be validated before the ingestion process begins.  Validation rules are accessed via the small checkbox button to the left of each input column name.
 
-* the csv file is validated, as described on the [Ingestion data validation page](Ingestion-Data-Validation)
-
-* mappings are used to build ingestion values from incoming table values.
-
-* the types of the ingestion values are checked against the model, as described on the [Ingestion type handling page](Ingestion-type-handling).
-
-* rows of data are processed independently, each row of data will generate the triples required to form a copy of the nodegroup.  For ingestion, the nodegroup has all optionals and constraints stripped out.
-
-* nodegroup connections are made, and column data is transformed and mapped into the nodegroup.
-
-* pruning removes any sub-graphs in the nodegroup that has no data in it.
-
-* the triples are ingested.
+The validation process is described on the [ingestion data validation page](Ingestion-Data-Validation)
 
 ## Mapping URI's
 **URI's** are constructed using additional rules
