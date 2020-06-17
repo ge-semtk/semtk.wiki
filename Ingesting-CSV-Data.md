@@ -27,9 +27,11 @@ To build an import mapping, drag columns into one or more of the mapping rows on
 
 Later, when the import tab is used to apply a nodegroup to the csv file, an import proceeds as follows:
 
-* the csv file is checked to make sure all the columns in the import mapping appear in the incoming data.  Column names are case-insensitive.
+* the csv file is validated, as described on the [Ingestion data validation page](Ingestion-Data-Validation)
 
-* the types of incoming data are checked against the model as described [here](Ingestion-type-handling).
+* mappings are used to build ingestion values from incoming table values.
+
+* the types of the ingestion values are checked against the model, as described on the [Ingestion type handling page](Ingestion-type-handling).
 
 * rows of data are processed independently, each row of data will generate the triples required to form a copy of the nodegroup.  For ingestion, the nodegroup has all optionals and constraints stripped out.
 
