@@ -2,7 +2,7 @@
 
 The Import Map tab provides tools to build a mapping between a tablular dataset like .CSV and the nodegroup.  This mapping can be used to ingest data.  It is saved with the nodegroup.
 
-![](../raw/master/documentationFiles/SPARQLgraph%20durabattery%20map.GIF)
+![](../raw/master/documentationFiles/SPARQLgraph%20durabattery%20map.jpg)
 
 ## The Basics
 The left side of the screen shows each item in the nodegroup, along with a box which can contain a list of mapping items.  
