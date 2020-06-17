@@ -10,7 +10,7 @@ When the import tab is used to apply a nodegroup to the csv file, an import proc
 
 * the csv file is validated, as described on the [Ingestion data validation page](Ingestion-Data-Validation)
 
-* mappings are used to build ingestion values from incoming table values.
+* mappings are applied to build ingestion values from incoming table values through transforming, combining, and text values
 
 * the types of the ingestion values are checked against the model, as described on the [Ingestion type handling page](Ingestion-type-handling).
 
