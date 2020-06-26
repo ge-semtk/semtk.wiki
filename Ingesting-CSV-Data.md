@@ -56,17 +56,21 @@ For **regular expressions** note that they apply to the entire cell.  They are a
 
 ### The following data validations are available:
 
-* **mustExist** - column must be present `Note: All other validations will pass on missing column`
-* **notEmpty** - the cell must contain a value.
-* **regexMatches** - the entire cell must match this regular expression after whitespace trimming.
-* **regexNoMatch** - the entire cell must not match this regular expression after whitespace trimming.  
-* **type** - the cell must be one of these types:
+* **mustExist** - column must be present.
+* **notEmpty** - the column must exist AND always contain a value.
+* **regexMatches** - if non-empty, the entire cell must match this regular expression after whitespace trimming.
+* **regexNoMatch** - if non-empty, the entire cell must not match this regular expression after whitespace trimming.  
+* **type** - if non-empty, the cell must be one of these types:
     * int
     * float
     * date
     * datetime
     * time
-* **lt, gt, lte, gte, ne** - the cell must be < > <= >= or != the given value.   These operations are only available after a type has been specified.  Note also that an empty cell will pass these arithmetic validations.  (see **notEmpty**)
+* **lt, gt, lte, gte, ne** - if non-empty, the cell must be < > <= >= or != the given value.   These operations are only available after a type has been specified.  
+
+```
+Note that an empty/missing cell will PASS any validation except **mustExist** or **nonEmpty**.
+```
 
 ### Parsing parameters of arithmetic validations
 
