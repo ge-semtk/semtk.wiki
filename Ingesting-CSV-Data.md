@@ -28,7 +28,7 @@ To build an import mapping, drag columns into one or more of the mapping rows on
 
 When the import tab is used to apply a nodegroup to the csv file, an import proceeds as follows:
 
-* the csv file is validated, as described on the [Ingestion data validation page](Ingestion-Data-Validation)
+* the csv file is validated, as described in [data validation page](Data-Validation)
 
 * mappings are applied to build ingestion values from incoming table values through transforming, combining, and text values
 
@@ -46,9 +46,41 @@ When the import tab is used to apply a nodegroup to the csv file, an import proc
 
 ## Data Validation
 
-The input table can be validated before the ingestion process begins.  Validation rules are accessed via the small checkbox button to the left of each input column name.
+Data validation is performed in its own first pass over the input data.  This occurs before any ingestion begins.  If any errors are found, the entire ingestion process is halted and a table of errors is provided.
 
-The validation process is described on the [ingestion data validation page](Ingestion-Data-Validation)
+```
+Note: Another type-checking occurs later in the ingestion process, 
+      after column values' optional transformation and assembly into input values. 
+      The types of these final input values are checked against the model.
+```
+
+For all validations, column names are type insensitive.   Further, leading and trailing whitespace is stripped from all column names and cell values before validation.
+
+For **regular expressions** note that they apply to the entire cell.  They are applied with the Java match() function, and not the find() function.
+
+### The following data validations are available:
+
+* **mustExist** - column must be present `Note: All other validations will pass on missing column`
+* **notEmpty** - the cell must contain a value.
+* **regexMatches** - the entire cell must match this regular expression after whitespace trimming.
+* **regexNoMatch** - the entire cell must not match this regular expression after whitespace trimming.  
+* **type** - the cell must be one of these types:
+    * int
+    * float
+    * date
+    * datetime
+    * time
+* **lt, gt, lte, gte, ne** - the cell must be < > <= >= or != the given value.   These operations are only available after a type has been specified.  Note also that an empty cell will pass these arithmetic validations.  (see **notEmpty**)
+
+### More on types
+
+The **parameter values provided for arithmetic operations** must match the given **type**.  For date, time, and datetime formats these must be [ISO form](https://en.wikipedia.org/wiki/ISO_8601) but **without timezones**.   Examples include:
+* 2020-05-20T16:31:19
+* 2020-01-20
+* 16:31:19
+
+In contrast, the format of the **types that must appear in the input data** (and those which are checked during ingestion)  both use the much broader type checking described in 
+[ingestion type handling](Ingestion-type-handling).
 
 ## Mapping URI's
 **URI's** are constructed using additional rules
@@ -139,3 +171,6 @@ Applies Java [String.replaceAll](http://docs.oracle.com/javase/7/docs/api/java/l
 ### To Uppercase / To Lowercase
 
 Applies the Java [String.toUpperCase()](http://docs.oracle.com/javase/7/docs/api/java/lang/String.html#toUpperCase()) or [String.toLowerCase()](http://docs.oracle.com/javase/7/docs/api/java/lang/String.html#toLowerCase()) function, respectively
+
+## Final type validation
+The values assembled for ingestion are type-checked against the model.  See [ingestion type handling](Ingestion-type-handling).
