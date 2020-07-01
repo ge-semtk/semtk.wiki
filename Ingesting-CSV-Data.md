@@ -52,7 +52,7 @@ Data validation is configured using the check box buttons to the left of the col
 
 For all validations, column names are type insensitive.   Further, leading and trailing whitespace is stripped from all column names and cell values before validation.
 
-For **regular expressions** note that they apply to the entire cell.  They are applied with the Java match() function, and not the find() function.
+For **regular expressions** note that they apply to the entire cell.  They are applied with the Java match() function, and not the find() function.  Try this [Java regex tester and documentation](https://www.freeformatter.com/java-regex-tester.html) page.
 
 ### The following data validations are available:
 
