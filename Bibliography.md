@@ -40,3 +40,8 @@ Original name: Method and System for Capturing Knowledge in a Behavior Knowledge
 
 ## References
 [Alex Iankulski et al.  Depend on Docker.  DockerCon 2018](https://github.com/bhgedigital/depend-on-docker/blob/master/docs/DCSF18-DependOnDocker-20180620.pdf)
+
+## Recommended Semantic Web Resources
+[Property Graphs: Training Wheels on the way to Knowledge Graphs](https://www.semanticarts.com/property-graphs-training-wheels-on-the-way-to-knowledge-graphs/) by Dave McComb
+
+[SADL home page](http://sadl.home.openge.ge.com/) by Andy Crapo
