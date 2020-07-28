@@ -71,6 +71,8 @@ The top left represents a cached version of the ontology, with only the followin
 * Domain / Range of properties - note that complex ranges are not yet supported
 * Enums (SADL "must be one of")
 
+Mousing over an item will display a tooltip with the items full URI, and any aliases or notes.
+
 ### Nodegroup Pane (Top right)
 
 In this section, classes can be dragged-and-dropped and properties chosen for returning, deleting, constraining, etc.  Queries are then generated off these nodegroups.
