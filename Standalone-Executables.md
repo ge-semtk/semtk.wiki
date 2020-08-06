@@ -1,9 +1,17 @@
 The standalone executables jar can be found in the **standaloneExecutables **project in the **target** directory.
 This can be used to perform utility functions.
 
+## Load OWL or TTL files to the semantic store
+
+The `BulkLoader` utility loads OWL or TTL files to the semantic store.  This is typically used for loading bulk data (e.g. exports).
+
+```
+java -cp /YOUR_LOCATION/standaloneExecutables-jar-with-dependencies.jar com.ge.research.semtk.standaloneExecutables.BulkLoader -c sparqlConnection.json -e m0 owlFile.owl -u user -p password
+```
+
 ## Save nodegroup store to local disk
 
-This function pulls from the nodegroup store and stores to local disk.
+The `RetrieveFromStore` utility pulls nodegroups from the nodegroup store and stores them (as json files) to local disk.
 
 ```
 java -cp /YOUR_LOCATION/standaloneExecutables-jar-with-dependencies.jar com.ge.research.semtk.standaloneExecutables.RetrieveFromStore http://server:12056 "regex" /my_folder
@@ -17,7 +25,7 @@ The paramaters are interpreted as follows:
 
 ## Load nodegroups to store from local disk
 
-This function loads to the nodegroup store from local disk.
+The `StoreNodeGroup` utility loads to the nodegroup store from local disk.
 
 ```
 java -cp /MACH/Materia/SemTK-loader/standaloneExecutables-jar-with-dependencies.jar com.ge.research.semtk.standaloneExecutables.StoreNodeGroup http://server:12056 /my_folder/store_data.csv
