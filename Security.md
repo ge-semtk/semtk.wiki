@@ -65,8 +65,8 @@ Note reserved words:
 		},
 		{
 			"name": "http://jobs/admin",
-			"readGroups": ["kings"],
-			"writeGroups": [kings"]
+			"readIDMGroups":  ["g0000000"],
+			"writeIDMGroups": ["g0000000"],
 		},
 		{
 			"name": "OTHER_GRAPHS",
