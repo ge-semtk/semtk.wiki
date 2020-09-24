@@ -19,9 +19,9 @@ Use these lines in your new project's pom.xml
 
 ### Use a standalone Jar
 
-A pre-build version will contain **standaloneExecutables/target/standaloneExecutables-jar-with-dependencies.jar**
+A pre-build version of SemTk including (prebuilt docker containers) will contain **standaloneExecutables/target/standaloneExecutables-jar-with-dependencies.jar**
 
-This jar can be added to your new project's CLASS_PATH.
+This jar can be extracted and added to your new project's CLASS_PATH.
 
 ## Java API Demo
 
