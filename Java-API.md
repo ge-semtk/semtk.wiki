@@ -35,4 +35,6 @@ This demo can be run with the command:
 java -cp PATH_TO_SEMTK/standaloneExecutables/target/standaloneExecutables-jar-with-dependencies.jar: com.ge.research.semtk.demo.JavaApiDemo fuseki http://localhost:3030/DATASET
 ```
 
+## Java Docs
 
+See the SemTk API [javadocs]((https://github.com/ge-semtk/semtk/blob/master/sparqlGraphLibrary/doc/index.html)
