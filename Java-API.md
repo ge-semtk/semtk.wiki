@@ -1,20 +1,27 @@
 
 ## Getting SemTK
+For the Java API, you'll need **sparqlGraphLibrary**.
 
-SemTk is not yet hosted on artifactory or other jar repositories.  Use one of these options to get a copy.
+### Snapshot versions
 
-### Clone and build with maven
+Find snapshots on [sonatype Nexus Repo Manager](https://oss.sonatype.org/#nexus-search;quick~semtk).  
 
-Clone this repo and perform a build using maven.
+Copy the latest snapshot dependency from the **Maven** tab into your pom.xml.
 
-Use these lines in your new project's pom.xml
-
+Your pom.xml will also need this snapshot repository entry:
 ```
-<dependency>
-	<groupId>com.ge.research.semtk</groupId>
-	<artifactId>sparqlGraphLibrary</artifactId>
-	<version>2.2.1-SNAPSHOT</version> 
-</dependency>
+<repositories>
+    <repository>
+      <id>oss.sonatype.org-snapshot</id>
+      <url>http://oss.sonatype.org/content/repositories/snapshots</url>
+      <releases>
+        <enabled>false</enabled>
+      </releases>
+      <snapshots>
+        <enabled>true</enabled>
+      </snapshots>
+    </repository>
+  </repositories>
 ```
 
 ### Use a standalone Jar
