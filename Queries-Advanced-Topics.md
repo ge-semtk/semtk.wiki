@@ -1,0 +1,196 @@
+# Unions
+
+SPARQLgraph can be used to generate union queries.  In general, a union query is an "OR" where expressions share a set of sparqlId's. 
+Creation of union queries in SPARQLgraph is based on the following:
+* create branch points for the union in a property or class, these will be marked with a colored Union symbol U
+* subgraphs beyond the branch point will be shown in the matching color
+* inside unions, sparqlId restrictions are loosened so that items from each branch can refer to the same return value
+* unions may be nested
+
+The creation of union queries will be demonstrated with a brief tutorial using an ontology with a simple battery containing multiple colored cells.
+Consider these five batteries, each with up to four cells:
+
+description | batt_ID | cell1_date | cell1_ID | cell1_color | cell2_ID | cell2_color | cell3_id | cell3_color | cell4_id | cell4_color
+:-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- 
+normal battery | battAA	| 2017-03-23T10:23:00 | A | red	| B | blue | C | white | D | white 
+normal battery | battAB	| 2017-03-23T10:24:00 | E | red | F | blue | G | white | H |white
+no date	|battAC	| |I |red |J |blue |K | white |L |white|||||
+no colors on cells |battX |2017-03-23T10:26:00|  M | |N | |O | |P
+two cells |battY |2017-03-23T10:27:00  |Q |blue |R |blue ||||||	
+		
+## Union on object properties
+
+Consider the following query:
+
+```
+Find all cells with color "red" OR with no color at all.
+Return the cellId, along with the battery id and name.
+```
+
+Such a query looks like this in SPARQLgraph:
+![](https://github.com/ge-semtk/semtk/blob/master/documentationFiles/union1-nodegroup.PNG)
+
+and is built with the following steps:
+1. create a Battery, and set ?id and ?name to be returned
+2. add a Cell, and set ?cellId to be returned
+3. add a color, and constrain it to "red".  Using the "suggest values" button is helpful here.  Also, remember to uncheck the "return" box so the color is not returned.
+4. **create a union** by selecting the "cell" arc and choosing "new union" off the "opt/minus/union" menu.   At this point your subgraph will be rendered with a unique color, and the arc will be marked with a U
+5. add another Cell to the Battery. 
+6. **add to the union** by selecting the new "cell" arc and choosing the "cell" union off the "opt/minus/union" menu.   Now that this subgraph is added to the union, go back to the new Cell and return ?cellId **making sure to use the same "cellId" sparqlId** as the Cell in step 2. 
+7. add a color to the new cell, and select the new color arc and choose "minus" off the "opt/minus/union" menu.  
+
+You now have a union with two subgraphs.  The top subgraph matches all cells with color red.  The bottom subgraph matches all cells with no color.   The "?cellId" sparqlId is shared between the branches.  To make it easy to inspect results, order by "cellId".
+
+The following SPARQL is generated:
+```
+prefix ...
+select distinct ?id ?name ?cellId
+		FROM <http://your/graph>
+ where {
+	?Battery a ?Battery_type .
+	?Battery_type  rdfs:subClassOf* batterydemo:Battery.
+	?Battery batterydemo:id ?id .
+	?Battery batterydemo:name ?name .
+	{
+		?Battery batterydemo:cell ?Cell_1 .
+			BIND(?Cell_1 as ?Cell) .
+			?Cell_1 batterydemo:cellId ?cellId1 .
+			BIND(?cellId1 as ?cellId) .
+			?Cell_1 batterydemo:color ?Color_1 .
+				FILTER ( ?Color_1 IN (<http://kdl.ge.com/batterydemo#red> ) ) . 
+	}
+	 UNION 
+	{
+		?Battery batterydemo:cell ?Cell .
+			?Cell batterydemo:cellId ?cellId .
+			minus {
+				?Cell batterydemo:color ?Color .
+			}
+	}
+}
+ORDER BY ?cellId
+```
+
+Note that under the hood, each item in the graph has a unique identifier.  BIND statements are used to match ?cellId between the two subgraphs in the UNION.
+
+This query returns all the red, and colorless cells:
+
+id|name|cellId
+:--|:--|:--
+battAA|normal battery|A
+battAB|normal battery|E
+battAC|no date|I
+battX|no colors on cells|M
+battX|no colors on cells|N
+battX|no colors on cells|O
+battX|no colors on cells|P
+
+## Union on two data properties
+
+For the sake of illustration, consider this query:
+
+```
+Find all cells with the letter 'y' in the id or in the name.
+Return the cells' ids and names.
+```
+Such a query looks like this in SPARQLgraph:
+
+![](https://github.com/ge-semtk/semtk/blob/master/documentationFiles/union2-nodegroup.PNG)
+
+and is built with the following steps:
+* Add the Battery node to the nodegroup
+* Select id:
+    * choose 'new union' from the menu
+    * apply the filter ``` FILTER regex(?id, "[Yy]")  ```
+* Select name:
+    * choose 'id'  union from the menu
+    * apply the filter ``` FILTER regex(?name, "[Yy]")  ```
+
+You now have a union query that will return names and ids of all batteries that have the letter 'y' in the name or id.
+
+The query will look like this:
+
+```
+prefix ...
+select distinct ?id ?name
+		FROM <http://your/graph>
+ where {
+	?Battery a ?Battery_type .
+	?Battery_type  rdfs:subClassOf* batterydemo:Battery.
+	{
+		?Battery batterydemo:id ?id .
+			FILTER regex(?id, "[Yy]")   .
+	}
+	 UNION 
+	{
+		?Battery batterydemo:name ?name .
+			FILTER regex(?name, "[Yy]") .
+	}
+}
+```
+
+and, given the data shown in the table above, will return the results:
+
+id|name
+:-|:-
+| | normal battery
+battY|	
+
+## Union on two separate subgraphs
+
+Now consider this query: 
+```
+Find the id that belongs to any battery OR any blue cell
+```
+
+This query is the union of two disconnected subgraphs.  It will look like this:
+
+![](https://github.com/ge-semtk/semtk/blob/master/documentationFiles/union3-nodegroup.PNG)
+
+and is built with the following steps:
+* Add the Battery node to the nodegroup
+    * return the ?id
+    * open the class URI and select "new union", and de-selecting "return"
+* <shift> drag a Cell node, such that it is disconnected
+    * return the cellId as ?id
+    * open the class URI and select the "?Battery" union, and de-select "return"
+* Add a Color to the Cell, and constrain it to "blue", de-selecting "return"
+
+This results in a query that is the union of the two subgraphs, each of which returns something for ?id.
+
+The query looks like this:
+```
+prefix ...
+select distinct ?id
+		FROM <http://your/graph>
+ where {
+	{
+		?Cell a batterydemo:Cell .
+		?Cell batterydemo:cellId ?id_0 .
+		BIND(?id_0 as ?id) .
+		?Cell batterydemo:color ?Color .
+			FILTER ( ?Color IN (<http://kdl.ge.com/batterydemo#blue> ) ) . 
+	}
+	 UNION 
+	{
+		?Battery a ?Battery_type .
+		?Battery_type  rdfs:subClassOf* batterydemo:Battery.
+		?Battery batterydemo:id ?id .
+	}
+}
+```
+
+and it returns the id of every battery and every blue cell:
+
+|id
+|:--
+|F
+|B
+|J
+|R
+|Q
+|battAB
+|battAA
+|battX
+|battAC
+|battY
