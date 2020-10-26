@@ -11,15 +11,16 @@ The snapshots will have the latest improvements, and may be slightly less stable
 
 1. The sonatype repo can be in your pom.xml as shown here (alternatively, it can be in your .m2/settings.xml).
 
-pom.xml:
+pom.xml repositories for SNAPSHOTS and releases:
 ```
-<repositories>
-    <repository>
-      <id>oss.sonatype.org-snapshot</id>
-      <url>http://oss.sonatype.org/content/repositories/snapshots</url>
-      <snapshots><enabled>true</enabled></snapshots>
-    </repository>
-  </repositories>
+<repository>
+    <id>sonatype</id>
+    <url>https://oss.sonatype.org/service/local/staging/deploy/maven2/</url>
+</repository>
+<snapshotRepository>
+    <id>sonatype</id>
+    <url>https://oss.sonatype.org/content/repositories/snapshots</url>
+</snapshotRepository>
 ```
 
 ### Use a standalone Jar
