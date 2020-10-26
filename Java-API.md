@@ -9,9 +9,8 @@ The snapshots will have the latest improvements, and may be slightly less stable
 
 1. Copy the desired dependency from the **Maven** tab into your pom.xml.
 
-1. The sonatype repo can be in your pom.xml as shown here (alternatively, it can be in your .m2/settings.xml).
+1. The sonatype repos can be in your pom.xml as shown here (alternatively, it can be in your .m2/settings.xml)   Releases are also synced to Maven Central.
 
-pom.xml repositories for SNAPSHOTS and releases:
 ```
 <repository>
     <id>sonatype</id>
