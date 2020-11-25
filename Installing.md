@@ -1,39 +1,13 @@
 
 These are instructions to get the SemTK services and UI up and running.  It presumes Linux, but can run on Windows as well.
 
-## Set up directories
+# Prerequisite: Install a triple store
 
-Create a directory (referred to below as _SEMTK_) for SemTK code.
+Install a triple store such as Virtuoso or Fuseki.
 
-Create a directory (referred to below as _WEBAPPS_) within your web server (e.g. Tomcat) for the SemTK web app.  Example: `/no_backup/tomcat/apache-tomcat-8.0.18/webapps/semtk`
- 
-## If you need to install GIT
+### Install Virtuoso
 
-This might work for you
-```
-$ sudo yum install git
-$ git config user.name “Your Name”
-$ git config user.email “You@email.com”`
-```
- 
-## If you need to install Maven
-
-This might work for you
-
-```
-$ sudo wget http://repos.fedorapeople.org/repos/dchen/apache-maven/epel-apache-maven.repo -O /etc/yum.repos.d/epel-apache-maven.repo
-$ sudo sed -i s/\$releasever/6/g /etc/yum.repos.d/epel-apache-maven.repo
-$ sudo yum install -y apache-maven
-```
-
-## Install a triplestore
-
-Install an open source triple store such as virtuoso or fuseki.
-
-### Install Virtuoso triple store
-
-Virtuoso is available through OpenLink Software.   Installation instructions can be found on: 
-[http://virtuoso.openlinksw.com/howto/](http://virtuoso.openlinksw.com/howto/)
+Virtuoso is available through OpenLink Software.   Installation instructions are at [http://virtuoso.openlinksw.com/howto/](http://virtuoso.openlinksw.com/howto/)
 
 ### Or, install Fuseki
 
@@ -43,7 +17,37 @@ Startup instructions are at [https://jena.apache.org/documentation/fuseki2/fusek
 
 Create a dataset (e.g. named "SemTK") that persists across Fuseki restarts.
 
-## Get and build the code
+# Prerequisite: Install a web server
+
+Install a web server such as Apache Tomcat or Apache HTTP Server (httpd)
+
+Create a directory (referred to below as _WEBAPPS_) within your web server (e.g. Tomcat) for the SemTK web app.  
+* Example for Tomcat: `/no_backup/tomcat/apache-tomcat-8.0.18/webapps/semtk`
+* Example for httpd: `/var/www/html`
+
+# Install SemTK from source code
+
+Create a directory (referred to below as _SEMTK_) for SemTK.
+
+## If you need to install GIT
+
+This might work for you
+```
+$ sudo yum install git
+$ git config user.name “Your Name”
+$ git config user.email “You@email.com”`
+```
+
+## If you need to install Maven
+
+This might work for you
+```
+$ sudo wget http://repos.fedorapeople.org/repos/dchen/apache-maven/epel-apache-maven.repo -O /etc/yum.repos.d/epel-apache-maven.repo
+$ sudo sed -i s/\$releasever/6/g /etc/yum.repos.d/epel-apache-maven.repo
+$ sudo yum install -y apache-maven
+```
+
+## Get and build SemTK code
 
 ```
 $ cd SEMTK
