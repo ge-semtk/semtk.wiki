@@ -1,5 +1,5 @@
 
-These are instructions to get the SemTK services and UI (SPARQLgraph, SPARQLform) up and running.  It presumes Linux, but can run on Windows as well.
+These are instructions to get the SemTK services and UI up and running.  It presumes Linux, but can run on Windows as well.
 
 ## Set up directories
 
@@ -119,36 +119,25 @@ url : "http://my.machine.ge.com/ingestion/ingestion/",
 url : "http://my.machine.ge.com/sparqlquery/sparqlQueryService/",
 ``` 
 
+# Installing from binary distribution
 
-## Installing from distribution jars to AWS
+* Download the binary distribution file (e.g. semtk-opensource-*-dist.tar.gz) from [GitHub Releases](https://github.com/ge-semtk/semtk/releases)
+* If there is an existing SemTK installation that is going to be replaced, move/rename its semtk-opensource directory (it is particularly important to save the ENV_OVERRIDE file)
+* Unzip/untar the binary distribution file, which will create a semtk-opensource directory
+* Place the ENV_OVERRIDE file (perhaps saved from a prior installation) into the new semtk-opensource directory, if appropriate
+* Perform updateWebapps as described above
+* Restart services as described above
 
-build GE and opensource projects inside the GE firewall
+# Installing from binary distribution to AWS
 
-in the top-level folder of each project, scp to bastion.
-```
-$ ./buildServiceJars.sh
-$ scp *.gz you@bastion:~/
-```
-
-from your bastion, scp to node
-```
-$ scp *.gz you@node.ip:~/
-```
-
-on the node, move to desired directory and extract each file:
-```
-$ gunzip semtk1.tar.gz
-$ tar -xvf semtk1.tar
-```
-
-setup httpd [aws docs](https://docs.aws.amazon.com/efs/latest/ug/wt2-apache-web-server.html)
+Set up an Apache web server (httpd) [aws docs](https://docs.aws.amazon.com/efs/latest/ug/wt2-apache-web-server.html)
 * start http:  sudo service httpd start
-* find root directory for server:  grep DocumentRoot /etc/httpd/conf/httpd.conf
-* we'll refer to this folder (e.g. /var/www/html) as **WEBAPPS** for the rest of these instructions
+* find root directory for server:  grep DocumentRoot /etc/httpd/conf/httpd.conf.  We'll refer to this directory (e.g. /var/www/html) as **WEBAPPS**
+* Set up /etc/httpd/conf.d/default-site.conf as outlined above in the "proxy" section.
 
-Set up /etc/httpd/conf.d/default-site.conf as outlined above in the "proxy" section.
+Download the binary distribution file, move it to the AWS EC2 instance, and unzip it (all as described above).
 
-setup in the os directory, and ENV_OVERRIDE file that looks something like this:
+The ENV_OVERRIDE file should look something like this:
 ```
 # I needed to copy this whole folder to the node
 export storeTemplateLocation=/run/semtk/semtk-opensource/sparqlGraphLibrary/src/main/resources/nodegroups/store.json
@@ -186,8 +175,6 @@ export DISPATCHER_CLASS_NAME=com.ge.research.semtk.sparqlX.dispatch.EdcDispatche
 
 # set this to FQDN in order to get maximum speed to DGX within GE network
 export resultsBaseURL=http://10.200.100.200/${PORT_SPARQLGRAPH_RESULTS_SERVICE}
-
-
 ```
 
 TODO: I needed to edit semtk-opensource .fun because the **host** function didn't work
@@ -197,20 +184,10 @@ function sethostname
                 export HOST_NAME=$(hostname)
 }
 ```
-In semtk-ge:    sudo ./updateWebapps-GE.sh /var/www/html
 
-export JAVA_HOME=/usr
+Install the SemTK UI, as described above.
 
-In semtk-opensource: ./startServices.sh
-
-# Installing from binary distribution
-
-* Download the binary distribution file (e.g. semtk-opensource-*-dist.tar.gz) from [GitHub Releases](https://github.com/ge-semtk/semtk/releases)
-* If there is an existing SemTK installation that is going to be replaced, move/rename its semtk-opensource directory (it is particularly important to save the ENV_OVERRIDE file)
-* Unzip/untar the binary distribution file, which will create a semtk-opensource directory
-* Place the ENV_OVERRIDE file (perhaps saved from a prior installation) into the new semtk-opensource directory, if appropriate
-* Perform updateWebapps as described above
-* Restart services as described above
+Start the SemTK Services, as described above.
 
 # Building a SemTK Docker image
 
