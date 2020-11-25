@@ -21,7 +21,7 @@ Create a dataset (e.g. named "SemTK") that persists across Fuseki restarts.
 
 Install a web server such as Apache Tomcat or Apache HTTP Server (httpd)
 
-Create a directory (referred to below as _WEBAPPS_) within your web server (e.g. Tomcat) for the SemTK web app.  
+Create a directory (referred to below as _WEBAPPS_) within your web server for the SemTK web app.  
 * Example for Tomcat: `/no_backup/tomcat/apache-tomcat-8.0.18/webapps/semtk`
 * Example for httpd: `/var/www/html`
 
