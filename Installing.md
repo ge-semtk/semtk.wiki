@@ -25,81 +25,78 @@ Create a directory (referred to below as _WEBAPPS_) within your web server for t
 * Example for Tomcat: `/no_backup/tomcat/apache-tomcat-8.0.18/webapps/semtk`
 * Example for httpd: `/var/www/html`
 
-# Install SemTK from source code
+# Install SemTK from source code or binary distribution
 
 Create a directory (referred to below as _SEMTK_) for SemTK.
 
-## If you need to install GIT
+If updating/replacing an existing SemTK installation, be sure to save the existing ENV_OVERRIDE file.
 
-This might work for you
+### To install SemTK from source code
+
+If you need to install GIT, this might work for you:
 ```
 $ sudo yum install git
 $ git config user.name “Your Name”
 $ git config user.email “You@email.com”`
 ```
 
-## If you need to install Maven
-
-This might work for you
+If you need to install Maven, this might work for you:
 ```
 $ sudo wget http://repos.fedorapeople.org/repos/dchen/apache-maven/epel-apache-maven.repo -O /etc/yum.repos.d/epel-apache-maven.repo
 $ sudo sed -i s/\$releasever/6/g /etc/yum.repos.d/epel-apache-maven.repo
 $ sudo yum install -y apache-maven
 ```
 
-## Get and build SemTK code
-
+Clone and build SemTK:
 ```
 $ cd SEMTK
 $ git clone https://github.com/ge-semtk/semtk.git
 $ mvn clean install -DskipTests
 ```
 
-## Create a local config file
-A default configuration file (`.env`) is included with the SemTK code.  Typically, some of the settings in this file will need to be overridden for the local environment.  This should be done by creating a file called `ENV_OVERRIDE`.
+### To install SemTK from binary distribution
+
+1. Download the binary distribution file (e.g. semtk-opensource-*-dist.tar.gz) from [GitHub Releases](https://github.com/ge-semtk/semtk/releases) to the _SEMTK_ directory
+1. Unzip/untar the binary distribution file, which will create _SEMTK_/semtk-opensource
+
+# Create a local config (ENV_OVERRIDE) file
+
+A default configuration file (`.env`) can be found in the top-level semtk-opensource directory.  Typically, some of the settings in this file will need to be overridden for the local environment.  This should be done by creating a file called `ENV_OVERRIDE`.
 
 For example, the `.env` file contains a placeholder location which is likely non-existent in the new environment:
 ```
 export resultsFileLocation=/tmp/DISPATCH_RESULTS
 ```
-This may be overridden in `ENV_OVERRIDE` to point to an arbitrary environment-specific location:
+This may be overridden in `ENV_OVERRIDE` to point to an environment-specific location:
 ```
 export resultsFileLocation=/directory12345/semtk-results
 ```
 
 **If you are using Fuseki**: your ENV_OVERRIDE should contain these settings
-
 ```
 export SERVICES_DATASET_SERVER_URL=http://localhost:3030/SemTK
 export SERVICES_DATASET_ENDPOINT_TYPE=fuseki
 ```
 
-Note: the `ENV_OVERRIDE` file will not be changed if the SemTK code is updated (e.g. with a `git pull`)
+Note: the `ENV_OVERRIDE` file will not be changed if the SemTK code is updated from GIT (e.g. with a `git pull`)
 
-## Start the SemTK services:
+# Start the SemTK services:
 ```
 $ ./startServices.sh
 ```
 
-## Install the SemTK UI:
-Presuming you first set up Tomcat or an equivalent web server, and that it serves content from the folder: WEBAPPS...
+# Install the SemTK UI:
 
+Install the SemTK UI to your web server with the following command, where WEBAPPS is the web server directory described above:
 ```
 $ ./updateWebapps.sh WEBAPPS
 ```
 
-### Hit the new URLs
+Test that the UI is working by hitting **my.machine.com/sparqlGraph/index.html**
 
-**my.machine.com/sparqlGraph/index.html**
+Optionally try the ["Hello World" demo](hello-world-sparqlgraph).
 
-**my.machine.com/sparqlForm/index.html**
-
-### Try the demo
-
-See the ["Hello World" demo](hello-world-sparqlgraph) page.
-
-
-## Using a reverse proxy instead
+### Working with a reverse proxy
 
 If your web machine can only be reached on ports like 80, 8080, 443 then you’ll need to use a reverse proxy.
 
@@ -123,16 +120,7 @@ url : "http://my.machine.ge.com/ingestion/ingestion/",
 url : "http://my.machine.ge.com/sparqlquery/sparqlQueryService/",
 ``` 
 
-# Installing from binary distribution
-
-* Download the binary distribution file (e.g. semtk-opensource-*-dist.tar.gz) from [GitHub Releases](https://github.com/ge-semtk/semtk/releases)
-* If there is an existing SemTK installation that is going to be replaced, move/rename its semtk-opensource directory (it is particularly important to save the ENV_OVERRIDE file)
-* Unzip/untar the binary distribution file, which will create a semtk-opensource directory
-* Place the ENV_OVERRIDE file (perhaps saved from a prior installation) into the new semtk-opensource directory, if appropriate
-* Perform updateWebapps as described above
-* Restart services as described above
-
-# Installing from binary distribution to AWS
+# Installing on AWS
 
 Set up an Apache web server (httpd) [aws docs](https://docs.aws.amazon.com/efs/latest/ug/wt2-apache-web-server.html)
 * start http:  sudo service httpd start
@@ -193,6 +181,6 @@ Install the SemTK UI, as described above.
 
 Start the SemTK Services, as described above.
 
-# Building a SemTK Docker image
+# SemTK Docker image
 
 Here are instructions to build and run a SemTK Docker image: [https://github.com/ge-semtk/semtk/blob/master/deploy/README.md](https://github.com/ge-semtk/semtk/blob/master/deploy/README.md)
