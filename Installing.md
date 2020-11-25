@@ -203,18 +203,15 @@ export JAVA_HOME=/usr
 
 In semtk-opensource: ./startServices.sh
 
-# Docker
+# Installing from binary distribution
+
+* Download the binary distribution file (e.g. semtk-opensource-*-dist.tar.gz) from [GitHub Releases](https://github.com/ge-semtk/semtk/releases)
+* If there is an existing SemTK installation that is going to be replaced, move/rename its semtk-opensource directory (it is particularly important to save the ENV_OVERRIDE file)
+* Unzip/untar the binary distribution file, which will create a semtk-opensource directory
+* Place the ENV_OVERRIDE file (perhaps saved from a prior installation) into the new semtk-opensource directory, if appropriate
+* Perform updateWebapps as described above
+* Restart services as described above
+
+# Building a SemTK Docker image
 
 Here are instructions to build and run a SemTK Docker image: [https://github.com/ge-semtk/semtk/blob/master/deploy/README.md](https://github.com/ge-semtk/semtk/blob/master/deploy/README.md)
-
-# Distributing binaries
-
-After building, binaries may be distributed to additional machines.
-
-* move the distribution/target/*.tar.gz file to the new machine
-* mv or rename semtk-opensource and save ENV_OVERRIDE if the installation has overrides
-* **gunzip**
-* **tar xfv file.tar** will create semtk-opensource directory and populate it
-* restore ENV_OVERRIDE, if appropriate
-* perform updateWebapps as described above
-* restart services as described above
