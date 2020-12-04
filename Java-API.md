@@ -1,9 +1,12 @@
 
-# sparqlGraphLibrary jar
+# SemTK Java API (sparqlGraphLibrary)
 
-The sparqlGraphLibrary jar (e.g. `sparqlGraphLibrary-X.X.X-SNAPSHOT.jar`) contains the SemTK core code, including Java clients to call SemTK REST Services. 
+The sparqlGraphLibrary jar contains the SemTK core code, including Java clients to call SemTK REST Services.  
 
-It may be found 1) in a Maven Central Release 2) as a snapshot jar on Sonatype or 3) in a built SemTK distribution under `sparqlGraphLibrary/target/`.
+The jar will be named like this: `sparqlGraphLibrary-X.X.X-SNAPSHOT.jar`, and may be found:
+1. in a Maven Central Release, or
+1. as a snapshot jar on Sonatype (see below), or
+1. in a built SemTK distribution under `sparqlGraphLibrary/target/`.
 
 ### Accessing from Sonatype
 
@@ -18,25 +21,21 @@ To use a snapshot jar from Sonatype, find **sparqlGraphLibrary** jars on [sonaty
     <url>https://oss.sonatype.org/content/repositories/snapshots</url>
 </snapshotRepository>
 ```
+### Demo
 
-# "Standalone Executables" jar
-
-A pre-built version of SemTk including will contain **standaloneExecutables/target/standaloneExecutables-jar-with-dependencies.jar**
-
-This jar can be extracted and added to your new project's CLASS_PATH.
-
-## Java API Demo
-
-The module [sparqlGraphLibrary](https://github.com/ge-semtk/semtk/tree/master/sparqlGraphLibrary) contains Java clients which perform SemTK operations via REST calls.
-
-The most commonly used features of SemTK are demonstrated in [JavaApiDemo.java](https://github.com/ge-semtk/semtk/blob/master/sparqlGraphLibrary/src/main/java/com/ge/research/semtk/demo/JavaApiDemo.java)
-
-This demo can be run with the command:
-
+The most commonly used features of the SemTK Java API are demonstrated in [JavaApiDemo.java](https://github.com/ge-semtk/semtk/blob/master/sparqlGraphLibrary/src/main/java/com/ge/research/semtk/demo/JavaApiDemo.java).  This demo can be run with the command:
 ```
 java -cp PATH_TO_SEMTK/standaloneExecutables/target/standaloneExecutables-jar-with-dependencies.jar: com.ge.research.semtk.demo.JavaApiDemo fuseki http://localhost:3030/DATASET
 ```
+### Javadocs
 
-## Java Docs
+Javadocs for the SemTK Java API are [here](https://github.com/ge-semtk/semtk/blob/master/sparqlGraphLibrary/doc/index.html)
 
-See the SemTK API [javadocs](https://github.com/ge-semtk/semtk/blob/master/sparqlGraphLibrary/doc/index.html)
+
+# "Standalone Executables" jar
+
+SemTK also offers some utility functions that can be run as standalone applications from the command line.
+
+This jar may be found:
+* as a [GitHub Release](https://github.com/ge-semtk/semtk/releases) artifact (e.g. `semtk-opensource-v2.3.0-20201202-standaloneExecutables.jar`), or
+* in any built distribution of SemTK, as `standaloneExecutables/target/standaloneExecutables-jar-with-dependencies.jar`
