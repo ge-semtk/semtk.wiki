@@ -1,40 +1,27 @@
-# SemTk: Semantics Toolkit
-Built on the [W3C](<http://www.w3.org/2001/sw/>) [ ![](https://www.w3.org/Icons/SW/sw-horz.png)](<http://www.w3.org/2001/sw/>)
+# SemTK: Semantics Toolkit
 
-Contact: [Paul Cuddihy](mailto://cuddihy@ge.com)
-
-**See the live demos at**
-[semtk.research.ge.com](http://semtk.research.ge.com) and out the ["Hello World" demo](hello-world-sparqlgraph)
-
-## Overview
-The Semantics Toolkit (SemTk) is a research project of the Knowledge Discovery Lab at [GE Global Research](http://www.geglobalresearch.com) in [Niskayuna NY](https://en.wikipedia.org/wiki/Niskayuna,_New_York).
+SemTK is an open source project intended to provide easy interactions with semantic triplestores (RDF stores).  It is built on the [W3C Semantic Web](https://www.w3.org/standards/semanticweb/) standard.
 
 It is composed of two main parts:
-* **SPARQLgraph / SPARQLform** - a graphical web tool for ingesting data and auto-generating SPARQL queries. This includes Javascript libraries that function as a work-alike for the Java ones.
-* **SemTk Java library** - the java used to build the back-end services.  It has it's own API for other uses.
+* **SemTK Java API / REST Services** - code and services to facilitate interacting with semantic triplestore data (e.g. querying data, ingesting data)
+* **SPARQLgraph** - a Javascript-based graphical web application providing drag-and-drop access to many SemTK features
 
-## License
+SemTK was developed by the Knowledge Discovery Lab at [GE Research](https://www.ge.com/research/).  Contact: [Paul Cuddihy](mailto://cuddihy@ge.com)
 
-SemTK is licensed under Apache 2.
+Demos are available at [semtk.research.ge.com](http://semtk.research.ge.com) and ["Hello World" demo](hello-world-sparqlgraph)
 
-Please include our logo whenever possible.
-
-<a href="url"><img src="https://github.com/ge-semtk/semtk/raw/master/documentationFiles/SemTk.PNG" height="100" ></a>
-
-found in [documentationFiles](../raw/master/documentationFiles/)
+SemTK is licensed under Apache 2.  Please include our [logo](https://github.com/ge-semtk/semtk/blob/master/documentationFiles/SemTk.PNG) whenever possible.
 
 ## Key Features
-SPARQLgraph is a web application that enables drag-and-drop: 
-* SPARQL query generation (SELECT DISTINCT)
-* Execution of the queries (Supports Virtuoso, Fuseki, Neptune, Jena).  Other SPARQL 1.1 endpoints should be easy to add).
-* Drag-and-drop ingestion of .csv files
-* Rest layer supports query by nodegroup id for clean application development
 
-The tool is designed for triple-stores with an ontology-based model.   We use [SADL](http://sadl.sourceforge.net/).
+Below are some of the features that SemTK provides.  Most are available via SemTK's SPARQLgraph UI, as well as the SemTK Java and REST APIs.
+* SPARQL query generation & execution (supports Virtuoso, Fuseki, Neptune, Jena triplestores, extensible to other SPARQL 1.1 stores)
+* Ingestion of tabular data
+* Storing queries by id 
+* Utility functions (e.g. loading OWL/TTL files, clearing data)
+* Instance data browsing
 
-It uses a modified [A* path-finding algorithm](https://en.wikipedia.org/wiki/A*_search_algorithm) to make query-generation simple.
-
-The front end is Javascript, while the ingestion and querying are performed via JAVA services. 
+The tool is designed for triplestores with an ontology-based model.   We use [SADL](https://github.com/SemanticApplicationDesignLanguage/sadl) for ontology authoring.
 
 ## Latest Additions
 2020
@@ -45,7 +32,7 @@ The front end is Javascript, while the ingestion and querying are performed via 
 
 ## Capabilities Overview
 
-SemTk was designed as a SPARQL-generator, first mainly for SELECT queries.  It then evolved with important features for ingesting data with SPARQL auto-generated IMPORT queries.   A cloud infrastructure was added to support the storage of nodegroups (subgraphs of interest along with their connection information) and stored-procedure like capabilities which support application development.
+SemTK was designed as a SPARQL generator, first mainly for SELECT queries.  It then evolved to include important features for ingesting data with SPARQL auto-generated INSERT queries.   A cloud infrastructure was added to support the storage of nodegroups (subgraphs of interest along with their connection information) and stored-procedure like capabilities which support application development.
 
 ### Loading a connection
 
