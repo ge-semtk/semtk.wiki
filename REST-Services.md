@@ -14,6 +14,8 @@ The following is a basic overview of the SemTK REST Services.  They are all buil
 * [Hive Service](#hive-service)
 * [Athena Service](#athena-service)
 
+* [Service Interaction Diagrams](#service-interaction-diagrams)
+
 # Query Service
 
 The Query Service wraps calls to triple stores (e.g. Virtuoso) and provides functionality to handle parameter naming for inputs, enforcing an output format, and basic error handling.  The Query Service allows for predictable interactions with different triple stores, which often have varying behavior, particularly for default return encapsulation and error handling.  Routing all triple store queries through a single point also allows us to provide some useful utility methods, allowing users to perform certain actions without writing SPARQL queries.
@@ -102,3 +104,9 @@ This service retrieves data from an [Apache Hive](https://hive.apache.org/) data
 # Athena Service
 
 This service retrieves data from an [AWS Athena](https://aws.amazon.com/athena/) data store.
+
+# Service Interaction Diagrams
+
+The following diagrams show the interactions between various SemTK services.
+![](https://github.com/ge-semtk/semtk/blob/master/documentationFiles/SemTK-EDC-Service-Overview-Diagram.png)
+![](https://github.com/ge-semtk/semtk/blob/master/documentationFiles/SemTK-EDC-Service-Interaction-Diagram.png)
