@@ -1,6 +1,6 @@
 # SemTK: Semantics Toolkit
 
-SemTK is an open source project intended to provide easy interactions with semantic triplestores (RDF stores).  It is built on the [W3C Semantic Web](https://www.w3.org/standards/semanticweb/) standard.
+SemTK is an open source project intended to provide easy interactions with semantic triplestores (RDF stores).  It is built on the [W3C Semantic Web](https://www.w3.org/standards/semanticweb/) standard.  
 
 It is composed of two main parts:
 * **SemTK Java API / REST Services** - code and services to facilitate interacting with semantic triplestore data (e.g. querying data, ingesting data)
@@ -14,7 +14,7 @@ SemTK is licensed under Apache 2.  Please include our [logo](https://github.com/
 
 ## Key Features
 
-Below are some of the features that SemTK provides.  Most are available via SemTK's SPARQLgraph UI, as well as the SemTK Java and REST APIs.
+Below are some of the features that SemTK provides:
 * SPARQL query generation & execution (supports Virtuoso, Fuseki, Neptune, Jena triplestores, extensible to other SPARQL 1.1 stores)
 * Ingestion of tabular data
 * Storing queries by id 
