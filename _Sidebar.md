@@ -1,1 +1,1 @@
-<img src="https://github.com/ge-semtk/semtk/blob/master/documentationFiles/SemTk.PNG" alt="SPARQLgraph" width="300" >
+<img src="https://github.com/ge-semtk/semtk/blob/master/documentationFiles/SemTk.PNG" alt="SPARQLgraph" width="200" >
