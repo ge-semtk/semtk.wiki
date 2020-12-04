@@ -1,5 +1,7 @@
 The following is a basic overview of the SemTK REST Services.  They are all built on Spring Boot.
 
+Core SemTK Services:
+
 * [Query Service](#query-service)
 * [Ingestion Service](#ingestion-service)
 * [Ontology Info Service](#ontology-info-service)
@@ -10,11 +12,19 @@ The following is a basic overview of the SemTK REST Services.  They are all buil
 * [Results Service](#results-service)
 * [Status Service](#status-service)
 * [Utility Service](#utility-service)
-* [EDC Query Generation Service](#edc-query-generation-service)
-* [Hive Service](#hive-service)
-* [Athena Service](#athena-service)
 
-* [Service Interaction Diagrams](#service-interaction-diagrams)
+SemTK Services for EDC and FDC:
+* [EDC Query Generation Service](#edc-query-generation-service)
+* FDC Cache Service
+* FDC Sample Service
+
+SemTK Services that wrap external data stores:
+* Athena Service ([AWS Athena](https://aws.amazon.com/athena/))
+* ArangoDB Service
+* Hive Service ([Apache Hive](https://hive.apache.org/))
+* File Staging Service 
+
+See the [diagrams](#service-interaction-diagrams) at the bottom for a view of how these services interact.
 
 # Query Service
 
@@ -96,14 +106,6 @@ Generates queries to be run against KairosDB. Example query:
 
 Generates "queries" with the necessary information to retrieve a file from a file store (e.g. HDFS).  Example:
 *`hdfs://test1-98231834.img###test1.img`  (file location, file name)
-
-# Hive Service
-
-This service retrieves data from an [Apache Hive](https://hive.apache.org/) data store.
-
-# Athena Service
-
-This service retrieves data from an [AWS Athena](https://aws.amazon.com/athena/) data store.
 
 # Service Interaction Diagrams
 
