@@ -85,7 +85,7 @@ Note: the `ENV_OVERRIDE` file will not be changed if the SemTK code is updated f
 $ ./startServices.sh
 ```
 
-# Install the SemTK UI:
+# Install the SemTK UI (SPARQLgraph):
 
 Install the SemTK UI to your web server with the following command, where WEBAPPS is the web server directory described above:
 ```
@@ -184,3 +184,15 @@ Start the SemTK Services, as described above.
 # SemTK Docker image
 
 Here are instructions to build and run a SemTK Docker image: [https://github.com/ge-semtk/semtk/blob/master/deploy/README.md](https://github.com/ge-semtk/semtk/blob/master/deploy/README.md)
+
+# Google Analytics
+
+To attach [Google Analytics](https://analytics.google.com) to your SemTK UI (SPARQLgraph) installation:
+* Create a Google Analytics account
+* Get your **Tracking ID** from Google
+* Download [googleAnalyticsLogger.js](https://github.com/ge-semtk/semtk/blob/master/documentationFiles/googleAnalyticsLogger.js)
+* In googleAnalyticsLogger.js, replace **YOUR_GOOGLE_ANALYTICS_TRACKING_ID** with your tracking id from Google
+* copy the file to your webapps, overwriting **sparqlForm/main-oss/KDLEasyLoggerConfig.js**
+* copy the file to your webapps, overwriting **sparqlGraph/main-oss/KDLEasyLoggerConfigOss.js**
+
+Reload your web page and Google Analytics will begin flowing.
