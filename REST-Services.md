@@ -1,4 +1,4 @@
-SemTK includes a number of web service components to simplify interaction with the semantic web underpinnings. These are built as Java Springboot microservices. The following is a basic overview of each web service. 
+The following is a basic overview of the SemTK REST Services.  They are all built on Spring Boot.
 
 * [Query Service](#query-service)
 * [Ingestion Service](#ingestion-service)
@@ -9,7 +9,10 @@ SemTK includes a number of web service components to simplify interaction with t
 * [Dispatch Service](#dispatch-service)
 * [Results Service](#results-service)
 * [Status Service](#status-service)
+* [Utility Service](#utility-service)
+* [EDC Query Generation Service](#edc-query-generation-service)
 * [Hive Service](#hive-service)
+* [Athena Service](#athena-service)
 
 # Query Service
 
@@ -60,7 +63,38 @@ The Results Service enables query results to be written to a cache, and then sub
 
 The Status Service is a mechanism to keep track of in-progress and completed tasks.  Using a job id, it can provide the status and percent complete for the task, as well as accept status updates for a given job id.  Together with the Results Service, it enables jobs to be completed in an asynchronous manner.
 
+# Utility Service
+
+Provides endpoints for managing SemTK.  Currently the only utility endpoints available are for configuring EDC (external data connections), as shown below.  In the future, other types of utility endpoints may be added.
+
+![](https://github.com/ge-semtk/semtk/blob/master/documentationFiles/utilityServiceEndpoints.JPG)
+
+# EDC Query Generation Service
+
+Generates queries to run against an external data store.  Endpoints are described below.
+
+### Endpoint to generate time series queries for Hive or AWS Athena
+
+Generates queries to be run against a relational database containing time-coherent time series data. This service assumes that the time series data has a timestamp column of type double, containing a Unix timestamp in seconds (e.g. 1497015968.556 for Fri, 09 Jun 2017 13:46:08).  The name of the column is configurable in SemTK.  Example query (for Hive): 
+* `select cast(timestamp_col AS timestamp) as timestamp, pressure2 AS PRESSURE, diameter2 AS DIAMETER, flow2 AS FLOW from my_database.my_table order by timestamp`
+* `select cast(timestamp_col AS timestamp) as timestamp, pressure3 AS PRESSURE, diameter3 AS DIAMETER, flow3 AS FLOW from my_database.my_table where ( (pressure3 > 80) OR (diameter3 > 40000 AND diameter3 < 70000) ) and ( ( unix_timestamp(to_utc_timestamp(timestamp_col,'Ect/GMT+0'), 'yyyy-MM-dd hh:mm:ss') >= unix_timestamp('10/08/2014 10:00:00 AM','MM/dd/yyyy hh:mm:ss a') ) AND ( unix_timestamp(to_utc_timestamp(timestamp_col,'Ect/GMT+0'), 'yyyy-MM-dd hh:mm:ss') <= unix_timestamp('10/08/2014 11:00:00 AM','MM/dd/yyyy hh:mm:ss a') ) ) order by timestamp`
+
+Flags may be used to omit column aliases, or to return the timestamps in their stored format (rather than converting to a human-readable timestamp). 
+
+### Endpoint to generate time series queries for KairosDB
+
+Generates queries to be run against KairosDB. Example query:
+* `{"start_relative":{"value":10,"unit":"YEARS"},"cacheTime":0,"metrics":[{"name":"PRESSURE","tags":{},"group_by":[],"aggregators":[]},{"name":"DIAMETER","tags":{},"group_by":[],"aggregators":[]}]}`
+
+### Endpoint to generate "queries" to retrieve binary files from a file store
+
+Generates "queries" with the necessary information to retrieve a file from a file store (e.g. HDFS).  Example:
+*`hdfs://test1-98231834.img###test1.img`  (file location, file name)
+
 # Hive Service
 
-This service is a wrapper for Apache Hive, which is an option as a data source for ingestion to the semantic store.
+This service retrieves data from an [Apache Hive](https://hive.apache.org/) data store.
 
+# Athena Service
+
+This service retrieves data from an [AWS Athena](https://aws.amazon.com/athena/) data store.
