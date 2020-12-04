@@ -187,7 +187,7 @@ Here are instructions to build and run a SemTK Docker image: [https://github.com
 
 # Google Analytics
 
-To attach [Google Analytics](https://analytics.google.com) to your SemTK UI (SPARQLgraph) installation:
+To optionally attach [Google Analytics](https://analytics.google.com) to your SemTK UI (SPARQLgraph) installation:
 * Create a Google Analytics account
 * Get your **Tracking ID** from Google
 * Download [googleAnalyticsLogger.js](https://github.com/ge-semtk/semtk/blob/master/documentationFiles/googleAnalyticsLogger.js)
