@@ -1,3 +1,10 @@
+
+## Should I use EDC or FDC?
+
+SemTK EDC and SemTK FDC both enable retrieval of data from sources outside of the knowledge graph.  The following diagram shows the differences between them.
+
+![](https://github.com/ge-semtk/semtk/blob/master/documentationFiles/SemTK-EDC-FDC-Comparison.png)
+
 ## EDC Overview
 
 SemTK provides functionality for Ontology-based Data Access (OBDA), enabling semantics-based access to data external to the triple store.  In SemTK, this functionality is referred to as EDC ("external data connection").  
