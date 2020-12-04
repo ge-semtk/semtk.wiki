@@ -1,16 +1,13 @@
 
-## Getting SemTK
-For the Java API, you'll need **sparqlGraphLibrary**.
+# sparqlGraphLibrary jar
 
-### Compiled jars
-The snapshots will have the latest improvements, and may be slightly less stable than the releases.
+The sparqlGraphLibrary jar (e.g. `sparqlGraphLibrary-X.X.X-SNAPSHOT.jar`) contains the SemTK core code, including Java clients to call SemTK REST Services. 
 
-1. Find **sparqlGraphLibrary** jars on [sonatype Nexus Repo Manager](https://oss.sonatype.org/#nexus-search;quick~sparqlGraphLibrary), or perform a more general search of [semtk jars on sonatype](https://oss.sonatype.org/#nexus-search;quick~semtk)
+It may be found 1) in a Maven Central Release 2) as a snapshot jar on Sonatype or 3) in a built SemTK distribution under `sparqlGraphLibrary/target/`.
 
-1. Copy the desired dependency from the **Maven** tab into your pom.xml.
+### Accessing from Sonatype
 
-1. The sonatype repos can be in your pom.xml as shown here (alternatively, it can be in your .m2/settings.xml)   Releases are also synced to Maven Central.
-
+To use a snapshot jar from Sonatype, find **sparqlGraphLibrary** jars on [sonatype Nexus Repo Manager](https://oss.sonatype.org/#nexus-search;quick~sparqlGraphLibrary), or perform a more general search of [semtk jars on sonatype](https://oss.sonatype.org/#nexus-search;quick~semtk).  Copy the desired dependency from the **Maven** tab into your pom.xml. The Sonatype repos can be placed into your pom.xml as shown here (alternatively, in your .m2/settings.xml).
 ```
 <repository>
     <id>sonatype</id>
@@ -22,17 +19,17 @@ The snapshots will have the latest improvements, and may be slightly less stable
 </snapshotRepository>
 ```
 
-### Use a standalone Jar
+# "Standalone Executables" jar
 
-A pre-build version of SemTk including (prebuilt docker containers) will contain **standaloneExecutables/target/standaloneExecutables-jar-with-dependencies.jar**
+A pre-built version of SemTk including will contain **standaloneExecutables/target/standaloneExecutables-jar-with-dependencies.jar**
 
 This jar can be extracted and added to your new project's CLASS_PATH.
 
 ## Java API Demo
 
-The module [sparqlGraphLibrary](https://github.com/ge-semtk/semtk/tree/master/sparqlGraphLibrary) contains java clients which perform SemTk operations via REST calls.
+The module [sparqlGraphLibrary](https://github.com/ge-semtk/semtk/tree/master/sparqlGraphLibrary) contains Java clients which perform SemTK operations via REST calls.
 
-The most commonly used features of SemTk are demonstrated in [JavaApiDemo.java](https://github.com/ge-semtk/semtk/blob/master/sparqlGraphLibrary/src/main/java/com/ge/research/semtk/demo/JavaApiDemo.java)
+The most commonly used features of SemTK are demonstrated in [JavaApiDemo.java](https://github.com/ge-semtk/semtk/blob/master/sparqlGraphLibrary/src/main/java/com/ge/research/semtk/demo/JavaApiDemo.java)
 
 This demo can be run with the command:
 
@@ -42,4 +39,4 @@ java -cp PATH_TO_SEMTK/standaloneExecutables/target/standaloneExecutables-jar-wi
 
 ## Java Docs
 
-See the SemTk API [javadocs](https://github.com/ge-semtk/semtk/blob/master/sparqlGraphLibrary/doc/index.html)
+See the SemTK API [javadocs](https://github.com/ge-semtk/semtk/blob/master/sparqlGraphLibrary/doc/index.html)
