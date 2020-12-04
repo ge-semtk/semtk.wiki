@@ -1,11 +1,11 @@
-## Using SemTK REST
+## Using the SemTK REST API
 
-Endpoints are available via REST, which can be performed in many languages or tools such as swagger and postman.
+SemTK REST endpoints can be accessed via many languages or tools such as Swagger and Postman.
 
-Additional is support is available for:
-* **python** - through [semtk-python3](https://github.com/ge-semtk/semtk-python3)
-* **javascript** - sample code can be found at [sample_async_calls.js](https://github.com/ge-semtk/semtk/blob/master/sparqlGraphWeb/sparqlGraph/js/sample_async_calls.js)
-* **java** - see the [Java API page](Java-API)
+Additionally, REST client code is available via:
+* **Java** - see the [Java API page](Java-API)
+* **Python** - [semtk-python3](https://github.com/ge-semtk/semtk-python3)
+* **Javascript** - sample code can be found at [sample_async_calls.js](https://github.com/ge-semtk/semtk/blob/master/sparqlGraphWeb/sparqlGraph/js/sample_async_calls.js)
 
 ## Launching Jobs
 
