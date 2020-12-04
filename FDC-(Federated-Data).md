@@ -1,3 +1,11 @@
+## Should I use EDC or FDC?
+
+SemTK EDC and SemTK FDC both enable retrieval of data from sources outside of the knowledge graph.  The following diagram shows the differences between them.
+
+![](https://github.com/ge-semtk/semtk/blob/master/documentationFiles/SemTK-EDC-FDC-Comparison.png)
+
+# FDC 
+
 SemTK's FDC capability allows for ingesting external data into the semantic store for federated query.  
 
 SemTK has two FDC capabilities:
