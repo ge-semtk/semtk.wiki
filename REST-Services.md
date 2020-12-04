@@ -55,6 +55,10 @@ More information is [here](https://github.com/ge-semtk/semtk/wiki/Storing-and-Ex
 
 The Dispatch Service fulfills incoming queries by initiating SPARQL queries to retrieve data and sending the results to the Results Service.  It updates the job's status and percent completion using the Status Service.
 
+This service by default uses dispatcher class `com.ge.research.semtk.sparqlX.asynchronousQuery.AsynchronousNodeGroupDispatcher` (see the .env file), which can fulfill queries containing plain SPARQL by sending to the triple store for execution.
+
+The default dispatcher class may be replaced by a custom dispatcher when needed.  For example, to use the EDC feature, the dispatch service must be configured to use `com.ge.research.semtk.sparqlX.dispatch.EdcDispatcher`, which accepts and processes a SPARQL query that may include data external to the triple store.
+
 # Results Service
 
 The Results Service enables query results to be written to a cache, and then subsequently retrieved using a job ID.  
