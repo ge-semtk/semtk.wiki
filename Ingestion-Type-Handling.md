@@ -41,12 +41,12 @@ The following formatters are tried in order, using Java [LocalDate.parse(date, f
 
 During ingestion, all xsd:dateTime values are translated into a SPARQL INSERT query using the [ISO_OFFSET_DATE_TIME] (https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_OFFSET_DATE_TIME) format: **"2011-12-03T10:15:30+01:00"**.
 
-###To ingest dateTimes with timezone
+### To ingest dateTimes with timezone
 [ISO_OFFSET_DATE_TIME] (https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#ISO_OFFSET_DATE_TIME) is the only format recognized.  
 
 * **"yyyy-MM-ddTHH:mm:ss+01:00"**
 
-###To ingest dateTimes without timezone
+### To ingest dateTimes without timezone
 The following formatters are then tried in order, using Java [LocalDateTime.parse(date, formatter)](https://docs.oracle.com/javase/8/docs/api/java/time/LocalDateTime.html#parse-java.lang.CharSequence-java.time.format.DateTimeFormatter-):
 
 * **"MM/dd/yyyy HH:mm:ss"**
@@ -55,7 +55,7 @@ The following formatters are then tried in order, using Java [LocalDateTime.pars
 * **"yyyy-MM-dd HH:mm:ss"**
 * **"dd-MMM-yyyy HH:mm:ss"**, case insensitive (e.g. 12-Jun-2008 05:00:00 or 12-JUN-2008 05:00:00)
 
-###To ingest plain date as a dateTime
+### To ingest plain date as a dateTime
 All [xsd:date](#xsddate) formats are tried next.  If parsed successfully, the date is inserted as a dateTime with no timezone and hours, minutes, seconds set to 0.
 
 ## Non-date primitive types
