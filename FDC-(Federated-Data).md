@@ -43,7 +43,7 @@ Loading an FDC cache is by repeating these steps:
 
 ## Configuring an FDC Cache
 
-The following example demonstrates the information that must be loaded into the semtk service graph to specify an FDC Cache:
+The following example demonstrates the information that must be loaded into the SemTK service graph to specify an FDC Cache.  It is written in SADL and is called an "FDC Cache Spec".
 ```
 import "http://research.ge.com/semtk/fdcCacheSpec".
 
@@ -82,6 +82,13 @@ Each *Retrieval* contains
 * the name of the input nodegroup which is run to generate input (except for the first step).  This nodegroup may be in the nodegroup store, or returned by the FDC Data Generator.
 * the URL for the FDC Data Generator
 * the name of the ingestion nodegroup, which also may be in the nodegroup store or returned by the FDC Data Generator.  Note that unlike FDC Queries, this ingestion step may ingest arbitrarily complex sets of triples
+
+**To load an FDC Cache Spec**, generate OWL from the SADL file, and load directly into the SemTK service graph.
+
+**To get a list of loaded FDC Cache Specs**, use the UtilityService endpoint `/utility/fdc/getFdcCacheSpecList`
+
+**To delete an FDC Cache Spec**, use the UtilityService endpoint `/utility/fdc/deleteFdcCacheSpec`
+
 
 ## Running an FDC Cache
 
