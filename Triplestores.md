@@ -1,7 +1,25 @@
 
 This page provides details about working with specific triplestores.
+## Apache Fuseki
 
-# Using SemTK with AWS Neptune
+* download: [apache jena downloads](https://jena.apache.org/download/index.cgi)
+* run as a server: as explained at [apache jena documentation](https://jena.apache.org/documentation/fuseki2/fuseki-webapp.html)
+* add a dataset "DATASET" using the UI, which defaults to [http://localhost:3030/](http://localhost:3030/)
+* sample SemTK connection string is `http://localhost:3030/DATASET`
+
+## BlazeGraph
+
+* download and start instructions: [Blazegraph wiki quick start](https://github.com/blazegraph/database/wiki/Quick_Start)
+* use the default namespace "kb" or create a new one using the UI, which defaults to [http://localhost:9999/blazegraph](http://localhost:9999/blazegraph) and "namespaces" tab
+* sample SemTK connection string is `http://localhost:9999/blazegraph/namespace/kb`
+
+## Openlink Virtuoso
+* download and start instructions: [Virtuoso](http://vos.openlinksw.com/owiki/wiki/VOS/VOSBuild)
+* sample SemTK connection string is `http://localhost:8890`
+
+**Note:** This is SPARQL1.0 compliant, but not SPARQL1.1.   Some literals in VALUES and FILTER statements, etc. may match differently.  SemTK attempts to reconcile these differences with **fairly good but not perfect** success.
+
+## Using SemTK with AWS Neptune
 
 SemTK supports the [AWS Neptune triple store](https://aws.amazon.com/neptune/).
 
@@ -24,12 +42,7 @@ To create a Neptune connection in SPARQLgraph, use these values:
 * **Server URL**: the Neptune cluster name (e.g. http://your-cluster-name.us-east-1.neptune.amazonaws.com:8182)
 * **Server type**: "neptune"
 
-(TODO: replace image below with "SPARQLgraph load Neptune.jpg")
-
-![](https://github.com/ge-semtk/semtk/blob/master/documentationFiles/SPARQLgraph%20load.jpg)
 
 
-# Using SemTK with Apache Fuseki
 
-# Using SemTK with Openlink Virtuoso
 
