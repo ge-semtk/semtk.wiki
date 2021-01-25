@@ -1,5 +1,8 @@
 
 This page provides details about working with specific triplestores.
+
+Performance test data for Fuseki, BlazeGraph, and virtuoso is found in [performance-to-2M-fuseki-blaze-virt.xlsx] (https://github.com/ge-semtk/semtk/blob/master/documentationFiles/performance-to-2M-fuseki-blaze-virt.xlsx)  Since these tests were performed on a single 9th gen i7 machine, Amazon Neptune cloud performance can not be fairly compared.
+
 ## Apache Fuseki
 
 * download: [apache jena downloads](https://jena.apache.org/download/index.cgi)
