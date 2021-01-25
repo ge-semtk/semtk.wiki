@@ -194,3 +194,47 @@ and it returns the id of every battery and every blue cell:
 |battX
 |battAC
 |battY
+
+## Combining UNION with MINUS
+
+Consider the query "Cat named fluffy  OR  Cat does not have a kitty".
+
+It is may be tempting to create a Cat and do a UNION on FILTER (?name, "fluffy") and  MINUS hasKitty.   That is, a union of a data property and MINUS an object property.   
+![](https://github.com/ge-semtk/semtk/blob/master/documentationFiles/Union_minus_incorrect.JPG)
+
+SemTK would create SPARQL like this:
+
+```
+?Cat a namespace:Cat
+{
+   ?Cat namespace:name ?name.
+   FILTER regex (?name, "fluffy").
+} UNION {
+   MINUS { ?Cat namespace:hasKitty ?Kitty  }
+}
+```
+And given the [W3C recommenadation](https://www.w3.org/TR/sparql11-query/), since the MINUS clause has no left-hand side, it will always succeed.  This query will return all cats.
+
+Instead, build the Union on two separate subgraphs.   Once both Cat nodes are added to the union, they can both be named **?Cat** and their name can both be named **?name**.   The ?Cat which is a single node holds the ?name with the FILTER regex (?name, "fluffy").
+
+![](https://github.com/ge-semtk/semtk/blob/master/documentationFiles/Union_minus_correct.JPG)
+
+This will generate SPARQL like this:
+
+```
+{
+    ?Cat a AnimalSubProps:Cat .
+    ?Cat AnimalSubProps:name ?name .
+    minus {
+        ?Cat AnimalSubProps:hasKitties ?Kitty .
+    }
+} UNION {
+    ?Cat a AnimalSubProps:Cat .
+    ?Cat_1 AnimalSubProps:name ?name .
+    FILTER regex(?name, "fluffy") .
+}
+```
+
+And this will return all cats named "fluffy" plus all cats which do not have kitties.
+
+
