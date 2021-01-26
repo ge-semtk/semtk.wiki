@@ -1,13 +1,5 @@
 The Import Map tab provides tools to build a mapping between a tablular dataset like .CSV and the nodegroup.  This mapping can be used to ingest data.  It is saved with the nodegroup.
 
-##### Table of Contents  
-[The Basics of Mapping](#_The_Basics_of_Mapping)  
-[The Import Process](#_The_Import_Process)  
-
-
-![](../raw/master/documentationFiles/SPARQLgraph%20durabattery%20map.jpg)
-
-
 # The Basics of Mapping
 The left side of the screen shows each item in the nodegroup, along with a box which can contain a list of mapping items.  
 
@@ -26,6 +18,8 @@ The right side of the screen lists mapping items which can be dragged over to th
 * text items - plain text 
 
 To build an import mapping, drag columns into one or more of the mapping rows on the left.   Columns can be interspersed with text items.   Columns can also have transforms applied to them to clean up incoming data.
+
+![](https://github.com/ge-semtk/semtk/raw/master/documentationFiles/SPARQLgraph%20durabattery%20map.jpg)
 
 # The Import Process
 
