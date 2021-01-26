@@ -31,3 +31,16 @@ Wizard fields:
 Resulting lookup mapping:
 
 ![](https://github.com/ge-semtk/semtk/blob/master/documentationFiles/import_wizard_after.jpg)
+
+Note that three properties match the lookup regex: ?chainDesc is used to lookup ?Chain with mode CREATE_IF_MISSING, and this pattern is repeated for ?linkName0 and ?Link0, and with ?linkName1 and ?Link1.
+
+## Sample CSV
+
+The sample CSV button will create a template CSV file and download it:
+
+```
+chainDesc, chainName, linkName0, linkName1
+
+```
+
+
