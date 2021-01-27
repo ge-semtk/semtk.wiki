@@ -248,7 +248,7 @@ And this will return all cats named "fluffy" plus all cats which do not have kit
 
 CONSTRUCT queries return results in graph form instead of table, thus taking full advantage of the semantic web stack.  This type of query is accessed via setting the **query** dropdown (highlighted below in yellow) to **construct"
 
-![](https://github.com/ge-semtk/semtk/blob/master/documentationFiles/construct_cat_nodegroup.JPG)
+![](https://github.com/ge-semtk/semtk/blob/master/documentationFiles/construct_cat_nodegroup.jpg)
 
 Rules for building CONSTRUCT queries:
 * any node and edge shown on the canvas are constructed
@@ -256,7 +256,7 @@ Rules for building CONSTRUCT queries:
 * any constraints are applied in the query WHERE clause
 
 ## graphical results
-![](https://github.com/ge-semtk/semtk/blob/master/documentationFiles/construct_cat_nodegroup.JPG)
+![](https://github.com/ge-semtk/semtk/blob/master/documentationFiles/construct_cat_results.jpg)
 
 Hovering the mouse over a node will show:
 * the URI of any class node
