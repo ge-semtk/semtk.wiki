@@ -246,7 +246,7 @@ And this will return all cats named "fluffy" plus all cats which do not have kit
 
 # Construct Queries
 
-CONSTRUCT queries return results in graph form instead of table, thus taking full advantage of the semantic web stack.  This type of query is accessed via setting the **query** dropdown (highlighted below in yellow) to **construct"
+CONSTRUCT queries return results in graph form instead of table, thus taking full advantage of the semantic web stack.  This type of query is accessed by setting the **query** dropdown (highlighted below in yellow) to **construct**.
 
 ![](https://github.com/ge-semtk/semtk/blob/master/documentationFiles/construct_cat_nodegroup.jpg)
 
