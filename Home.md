@@ -44,7 +44,12 @@ The generated SPARQL query (e.g. INSERT, COUNT, DELETE) will be shown in the **Q
 After the query is executed, results are shown in the **Results Pane (bottom)**.
 
 ## Latest Additions
+
+2021
+* Import mapping wizard
+
 2020
+* support for UNION queries
 * visJs display of CONSTRUCT query results in SPARQLgraph
 * moving EDC (external data connections) to opensource
 * moving FDC (federated data connections) and FDCCache to opensource
