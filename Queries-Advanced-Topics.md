@@ -1,3 +1,10 @@
+***
+#### On this page
+* [Unions](#Unions)
+* [Construct Queries](#Construct-Queries)
+***
+
+
 # Unions
 
 SPARQLgraph can be used to generate union queries.  In general, a union query is an "OR" where expressions share a set of sparqlId's. 
@@ -237,4 +244,30 @@ This will generate SPARQL like this:
 
 And this will return all cats named "fluffy" plus all cats which do not have kitties.
 
+# Construct Queries
 
+CONSTRUCT queries return results in graph form instead of table, thus taking full advantage of the semantic web stack.  This type of query is accessed via setting the **query** dropdown (highlighted below in yellow) to **construct"
+
+![](https://github.com/ge-semtk/semtk/blob/master/documentationFiles/construct_cat_nodegroup.JPG)
+
+Rules for building CONSTRUCT queries:
+* any node and edge shown on the canvas are constructed
+* any data properties selected for return are constructed
+* any constraints are applied in the query WHERE clause
+
+## graphical results
+![](https://github.com/ge-semtk/semtk/blob/master/documentationFiles/construct_cat_nodegroup.JPG)
+
+Hovering the mouse over a node will show:
+* the URI of any class node
+* the type of any data
+
+## JSON-LD results
+A download link "results.json," which will download a file in JSON-LD format.
+
+Note that different triplestores have been observed to interpret the JSON-LD format differently:
+* a link to another object may be of the form { "@id": "ID123" } or just the string "ID123"
+* data properties may be typed { @value: "35", @type: integer } or may be strings "35"
+* types and URIs may be prefixed in full "uri://my/prefix#uri123" or abbreviated based on query prefixes "prefix:uri123"
+
+The SPARQLgraph interface attempts to resolve these differences and show a standard network format.
