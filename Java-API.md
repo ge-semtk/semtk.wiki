@@ -8,6 +8,8 @@ The jar will be named like this: `sparqlGraphLibrary-X.X.X-SNAPSHOT.jar`, and ma
 1. as a snapshot jar on Sonatype (see below), or
 1. in a built SemTK distribution under `sparqlGraphLibrary/target/`.
 
+The most commonly used features of the SemTK Java API can be seen in the demo described below.
+
 ### Accessing from Sonatype
 
 To use a snapshot jar from Sonatype, find **sparqlGraphLibrary** jars on [sonatype Nexus Repo Manager](https://oss.sonatype.org/#nexus-search;quick~sparqlGraphLibrary), or perform a more general search of [semtk jars on sonatype](https://oss.sonatype.org/#nexus-search;quick~semtk).  Copy the desired dependency from the **Maven** tab into your pom.xml. The Sonatype repos can be placed into your pom.xml as shown here (alternatively, in your .m2/settings.xml).
@@ -21,33 +23,35 @@ To use a snapshot jar from Sonatype, find **sparqlGraphLibrary** jars on [sonaty
     <url>https://oss.sonatype.org/content/repositories/snapshots</url>
 </snapshotRepository>
 ```
-### Demo
 
-The most commonly used features of the SemTK Java API are demonstrated in [JavaApiDemo.java](https://github.com/ge-semtk/semtk/blob/master/sparqlGraphLibrary/src/main/java/com/ge/research/semtk/demo/JavaApiDemo.java).  This demo can be run with the command:
-
-`java -cp PATH_TO_SEMTK/standaloneExecutables/target/standaloneExecutables-jar-with-dependencies.jar: com.ge.research.semtk.demo.JavaApiDemo fuseki http://localhost:3030/DATASET`
 ### Javadocs
 
 Javadocs for the SemTK Java API are [here](https://github.com/ge-semtk/semtk/blob/master/sparqlGraphLibrary/doc/index.html)
-
-
 
 # SemTK "Standalone Executables"
 
 SemTK also includes some utility functions that can be run as standalone applications from the command line.
 
-The standalone executables jar may be found:
+The standalone executables jar (referred to as `STANDALONE_EXECUTABLES_JAR` below) may be found:
 * as a [GitHub Release](https://github.com/ge-semtk/semtk/releases) artifact (e.g. `semtk-opensource-v2.3.0-20201202-standaloneExecutables.jar`), or
 * in any built distribution of SemTK, as `standaloneExecutables/target/standaloneExecutables-jar-with-dependencies.jar`
 
 Below are some of the available standalone executable features:
+
+### Demo of SemTK Java API
+
+The most commonly used features of the SemTK Java API are demonstrated in [JavaApiDemo.java](https://github.com/ge-semtk/semtk/blob/master/sparqlGraphLibrary/src/main/java/com/ge/research/semtk/demo/JavaApiDemo.java), and may be run using this command:
+
+```
+java -cp STANDALONE_EXECUTABLES_JAR com.ge.research.semtk.demo.JavaApiDemo fuseki http://localhost:3030/DATASET
+```
 
 ### Load OWL or TTL files to the semantic store
 
 The `BulkLoader` utility loads OWL or TTL files to the semantic store.  This is typically used for loading bulk data (e.g. exports).  It connects to the semantic store directly, without the use of SemTK services.
 
 ```
-java -cp standaloneExecutables-jar-with-dependencies.jar com.ge.research.semtk.standaloneExecutables.BulkLoader -c sparqlConnection.json -e m0 owlFile.owl -u user -p password
+java -cp STANDALONE_EXECUTABLES_JAR com.ge.research.semtk.standaloneExecutables.BulkLoader -c sparqlConnection.json -e m0 owlFile.owl -u user -p password
 ```
 
 ### Save nodegroup store to local disk
@@ -55,7 +59,7 @@ java -cp standaloneExecutables-jar-with-dependencies.jar com.ge.research.semtk.s
 The `RetrieveFromStore` utility pulls nodegroups from the nodegroup store and stores them (as json files) to local disk.
 
 ```
-java -cp standaloneExecutables-jar-with-dependencies.jar com.ge.research.semtk.standaloneExecutables.RetrieveFromStore http://server:12056 "regex" nodegroupDir
+java -cp STANDALONE_EXECUTABLES_JAR com.ge.research.semtk.standaloneExecutables.RetrieveFromStore http://server:12056 "regex" nodegroupDir
 ```
 It is safest to clear nodegroupDir first, but this is not enforced nor strictly necessary.
 
@@ -69,8 +73,8 @@ The parameters are as follows:
 The `StoreNodeGroup` utility loads to the nodegroup store from local disk.
 
 ```
-java -cp /MACH/Materia/SemTK-loader/standaloneExecutables-jar-with-dependencies.jar com.ge.research.semtk.standaloneExecutables.StoreNodeGroup http://server:12056 nodegroupDir/store_data.csv
-java -cp /MACH/Materia/SemTK-loader/standaloneExecutables-jar-with-dependencies.jar com.ge.research.semtk.standaloneExecutables.StoreNodeGroup http://server:12056 nodegroupDir/store_data.csv /path/to/SPARQLConnection.json
+java -cp STANDALONE_EXECUTABLES_JAR com.ge.research.semtk.standaloneExecutables.StoreNodeGroup http://server:12056 nodegroupDir/store_data.csv
+java -cp STANDALONE_EXECUTABLES_JAR com.ge.research.semtk.standaloneExecutables.StoreNodeGroup http://server:12056 nodegroupDir/store_data.csv /path/to/SPARQLConnection.json
 ```
 
 The parameters are as follows:
