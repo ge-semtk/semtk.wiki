@@ -1,9 +1,18 @@
 ***
 #### On this page
+* [SubClasses and SubProperties](#SubClasses-and-SubProperties)
 * [Unions](#Unions)
 * [Construct Queries](#Construct-Queries)
+* [Delete Queries](#Delete-Queries)
 ***
 
+# SubClasses and SubProperties
+
+When a **class** is added to the query canvas, any queries generated will search for **that class** or any of its **sub-classes**.
+
+Likewise, when a property is used (an edge Object Property or a Data Property), any queries generated will search for **that property** or any **sub-properties**.  For a **sub-property** to be considered, it must also have a Domain of a super-class* or sub-class* of the subject class.
+
+To query specific sets of sub-properties or sub-classes, use the [union query](#Unions).
 
 # Unions
 
@@ -271,3 +280,24 @@ Note that different triplestores have been observed to interpret the JSON-LD for
 * types and URIs may be prefixed in full "uri://my/prefix#uri123" or abbreviated based on query prefixes "prefix:uri123"
 
 The SPARQLgraph interface attempts to resolve these differences and show a standard network format.
+
+# Delete Queries
+
+DELETE queries work differently from CONSTRUCT queries, in that
+* any node and edge shown on the canvas are added to the WHERE clause
+* any data properties selected for return are added to the WHERE clause
+* items to be deleted must be explicitly specified
+
+## Specifying items to delete
+Data properties and object property edge dialogs have **select for delete** check boxes
+
+Node dialogs (accessed by clicking on the class name) contain a menu with a choice of delete modes:
+* NO_DELETE
+* TYPE_INFO_ONLY - only delete type triples with this node's matching URIs as the subject
+* FULL_DELETE - delete all triples with this node's matching URIs in the subject or object
+* LIMITED_TO_MODEL - like FULL_DELETE, but limited to relationships specified in the model
+* LIMITED_TO_NODEGROUP - like FULL_DELETE but limited only to relationships in the nodegroup
+
+```
+FULL_DELETE on nodes is by far the most common type of delete query
+```
