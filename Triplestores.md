@@ -32,7 +32,7 @@ kills the process.  Now restart BlazeGraph.
 * download and start instructions: [Virtuoso](http://vos.openlinksw.com/owiki/wiki/VOS/VOSBuild)
 * sample SemTK connection string is `http://localhost:8890`
 
-**Note:** This is SPARQL1.0 compliant, but not SPARQL1.1.   Some literals in VALUES and FILTER statements, etc. may match differently.  SemTK attempts to reconcile these differences with **fairly good but not perfect** success.
+**Note:** This is SPARQL1.0 compliant, but not SPARQL1.1.   Some literals in VALUES and FILTER statements, etc. may match differently.  SemTK attempts to reconcile these differences with **fairly good but not perfect** success.  Further, our team has experienced failures in virtuoso that result in incomplete query results, with no other obvious symptoms.
 
 ## Using SemTK with AWS Neptune
 
