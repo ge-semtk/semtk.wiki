@@ -16,6 +16,18 @@ Performance test data for Fuseki, BlazeGraph, and virtuoso is found in [performa
 * use the default namespace "kb" or create a new one using the UI, which defaults to [http://localhost:9999/blazegraph](http://localhost:9999/blazegraph) and "namespaces" tab
 * sample SemTK connection string is `http://localhost:9999/blazegraph/namespace/kb`
 
+### "Port in use" error on Windows
+If BlazeGraph won't start on windows because the port is in use, open a windows powershell as admin
+```
+netstat -ano | grep :9999
+```
+gets the process number 1234
+```
+taskkill /pid 1234
+```
+kills the process.  Now restart BlazeGraph.
+
+
 ## Openlink Virtuoso
 * download and start instructions: [Virtuoso](http://vos.openlinksw.com/owiki/wiki/VOS/VOSBuild)
 * sample SemTK connection string is `http://localhost:8890`
