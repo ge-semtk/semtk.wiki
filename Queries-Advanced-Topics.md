@@ -4,6 +4,7 @@
 * [Unions](#Unions)
 * [Construct Queries](#Construct-Queries)
 * [Delete Queries](#Delete-Queries)
+* [Optimizations Internal](#Optimizations-Internal)
 ***
 
 # SubClasses and SubProperties
@@ -301,3 +302,22 @@ Node dialogs (accessed by clicking on the class name) contain a menu with a choi
 ```
 FULL_DELETE on nodes is by far the most common type of delete query
 ```
+# Optimizations Internal
+
+SemTK attempts to optimize queries based on performance testing of different triplestores.   
+
+## VALUES clauses vs FILTER IN
+
+This is used in ingestion URILookups, which can be several queries per row of ingestion data.  Hence this can have a very large performance impact.
+* _FILTER IN_ is preferred for **AWS Neptune**
+* other triples stores are more performant with _VALUES_ clause
+
+## rdfs:subclassOf*
+
+This is a very common query clause since a node in a nodegroup typically matches all subclasses.
+* **Blazegraph** peforms best with _rdfs:subclassOf*_
+* other triple stores are more performant with a list of classes in a _VALUES_ clause
+
+## Virtuoso RDF1.1 compatibility
+
+For compatibility purposes, virtuoso VALUES clauses will contain one typed and one untyped version of each value in the _VALUES_ clause for string and numeric constants.
