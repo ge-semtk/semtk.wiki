@@ -251,10 +251,7 @@ Conversely, a failure retrieving results or status may be caused by HTTP layer o
 The general flow for asynchronous jobs is:
 * launch a query, e.g. with **/dispatchSelectById**
 * wait with **/waitForPercentOrMsec**
-* _get status with **/jobStatus** - no longer needed as this is returned by final call to /waitForPercentOrMsec_
-* _if failed, **/jobStatusMessage**- no longer needed as this is returned by final call to /waitForPercentOrMsec_
 * if succeeded, get table with **/getResultsTable**
-
 
 ### Wait for job to complete
 
@@ -285,7 +282,7 @@ Response:
 
 If **simpleresults.percentComplete** is less than 100, make repeated calls until it reaches 100.
 
-A sample failure has **status** of "failure" and a **rationale**.  Note that this means the REST call failed.  This does not reflect upon the success of a job.
+When interpreting this response, note that **status** and **message** refer to the REST call, while **simpleresults.status** indicates "Success" or "Failure" of the job.  A sample REST failure has **status** of "failure" and a **rationale**, as below.
 ```
 Response:
 {
@@ -295,65 +292,12 @@ Response:
 }
 ```
 
-### Get job status
-
-After a job is complete, its status can be obtained through **/jobStatus**
-
-```
-POST: host:12058/nodeGroupExecution/jobStatus
-
-{  
- "jobId":"req_2e5089be-ac98-4cf9-8492-f57b77b3c0c0",  
-}
-```
-
-This call will generate a response of the form:
-```
-Response:
-{
-  "message":"operations succeeded.",
-  "status":"success",
-  "simpleresults":{
-    "status":"Success"
-  }
-}
-```
-
-When interpreting this response, note that **status** and **message** refer to the REST call, while **simpleresults.status** indicates "Success" or "Failure" of the job.  **simpleresults.status** will not exist unless *status* is "success"
-
-### Get the error message
-
-If **/jobStatus** returns a **simpleresults.status** that is NOT "Success", its message can be retrieved through **/jobStatusMessage**
-
-> Note: failed ingestion jobs should retrieve a JSON table of error messages instead of a status message.
-> This is done using the same method queries use to retrieve results shown in [get the data](https://github.com/ge-semtk/semtk/wiki/REST-cookbook#get-the-data)
-
-```
-POST: host:12058/nodeGroupExecution/jobStatusMessage
-{  
- "jobId":"req_2e5089be-ac98-4cf9-8492-f57b77b3c0c0",  
-}
-```
-
-which will generate a return with **simpleresults.message**.  Again, note that **message** and **status** refer to the REST call, and not the job.  **status** will be "success" regardless of the job status.  
-```
-Response:
-{
-  "message": "operations succeeded.",
-  "status": "success",
-  "simpleresults": {
-    "message": "Failed due to bad weather"
-  }
-}
-```
-
 ### Get the data
 
-If **/jobStatus** returns a **simpleresults.status** of "Success", data can be retrieved via **/getResultsTable**.
+If **/waitForPercentOrMsec** returns a **simpleresults.status** of "Success", data can be retrieved via **/getResultsTable**.
 
 > Note: successful ingestion jobs have no table, but simply a success status message
 > Note: some versions of SemTK require the capitalization **jobID** instead of **jobId**
-
 
 ```
 POST: host:12058/nodeGroupExecution/getResultsTable
