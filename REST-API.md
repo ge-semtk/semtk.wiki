@@ -1,6 +1,4 @@
-SemTK REST endpoints can be accessed via many languages or tools such as curl, Swagger and Postman.
-
-Additionally, REST client code is available via:
+SemTK REST endpoints can be accessed via many languages or tools such as curl, Swagger and Postman.  Additionally, REST client code is available via:
 * **Java** - [Java API page](Java-API)
 * **Python** - [semtk-python3](https://github.com/ge-semtk/semtk-python3)
 * **Javascript** - sample code can be found at [sample_async_calls.js](https://github.com/ge-semtk/semtk/blob/master/sparqlGraphWeb/sparqlGraph/js/sample_async_calls.js)
