@@ -207,44 +207,6 @@ Response:
   "status": "success"
 }
 ```
-# Error responses
-All REST calls should be checked for both HTTP errors and SemTK errors.
-
-HTTP level may have a **status **number and **error **and **message**:
-```
-Response:
-{
-  "timestamp": "2019-07-24T20:02:26.035+0000",
-  "status": 400,
-  "error": "Bad Request",
-  "message": "JSON parse error: Unexpected character ('{' (code 123))",
-  "path": "/nodeGroupExecution/dispatchSelectById"
-}
-```
-
-Failures inside SemTK, on the other hand, always have a **status** of "failure" and a **rationale**
-```
-Response:
-{
-  "message": "operations failed.",
-  "rationale": "service: nodeGroupExecutionService method: dispatchAnyJobById() threw java.lang.Exception Could not find nodegroup with id: BLAST_GRC_ExpectedFunding NOPE\ncom.ge.research.semtk.api.nodeGroupExecution.NodeGroupExecutor.dispatchJob(NodeGroupExecutor.java:376)\ncom.ge.research.semtk.services.nodeGroupExecution.NodeGroupExecutionRestController.dispatchAnyJobById(NodeGroupExecutionRestController.java:475)\ncom.ge.research.semtk.services.nodeGroupExecution.NodeGroupExecutionRestController.dispatchSelectJobById(NodeGroupExecutionRestController.java:604)\n...",
-  "status": "failure"
-}
-```
-
-Note that these should not be confused with SemTK successfully indicating that a job failed.  This is not an service layer "error" but successful handling of job failure. The outer **status** indicates the status of the service call, where the inner **simpleresults.status** indicates the status of the job.  For example:
-```
-Response:
-{
-  "message":"operations succeeded.",
-  "status":"success",
-  "simpleresults":{
-    "status":"Failure"
-  }
-}
-```
-
-Conversely, a failure retrieving results or status may be caused by HTTP layer or service failures.  When this happens, the status of the actual job is unknown until the error is corrected.
 
 # Completing asynchronous jobs given a jobId
 
@@ -392,3 +354,41 @@ Valid operators:
 * LESSTHANOREQUALS
 * VALUEBETWEEN - accepts two operands
 * VALUEBETWEENUNINCLUSIVE - accepts two operands
+
+# Error responses
+All REST calls should be checked for both HTTP errors and SemTK errors.
+
+HTTP level may have a **status **number and **error **and **message**:
+```
+Response:
+{
+  "timestamp": "2019-07-24T20:02:26.035+0000",
+  "status": 400,
+  "error": "Bad Request",
+  "message": "JSON parse error: Unexpected character ('{' (code 123))",
+  "path": "/nodeGroupExecution/dispatchSelectById"
+}
+```
+
+Failures inside SemTK, on the other hand, always have a **status** of "failure" and a **rationale**
+```
+Response:
+{
+  "message": "operations failed.",
+  "rationale": "service: nodeGroupExecutionService method: dispatchAnyJobById() threw java.lang.Exception Could not find nodegroup with id: BLAST_GRC_ExpectedFunding NOPE\ncom.ge.research.semtk.api.nodeGroupExecution.NodeGroupExecutor.dispatchJob(NodeGroupExecutor.java:376)\ncom.ge.research.semtk.services.nodeGroupExecution.NodeGroupExecutionRestController.dispatchAnyJobById(NodeGroupExecutionRestController.java:475)\ncom.ge.research.semtk.services.nodeGroupExecution.NodeGroupExecutionRestController.dispatchSelectJobById(NodeGroupExecutionRestController.java:604)\n...",
+  "status": "failure"
+}
+```
+
+Note that these should not be confused with SemTK successfully indicating that a job failed.  This is not an service layer "error" but successful handling of job failure. The outer **status** indicates the status of the service call, where the inner **simpleresults.status** indicates the status of the job.  For example:
+```
+Response:
+{
+  "message":"operations succeeded.",
+  "status":"success",
+  "simpleresults":{
+    "status":"Failure"
+  }
+}
+```
+Conversely, a failure retrieving results or status may be caused by HTTP layer or service failures.  When this happens, the status of the actual job is unknown until the error is corrected.
