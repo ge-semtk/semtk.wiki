@@ -45,7 +45,6 @@ The above assumes that Nodegroup ID "MyNodegroup" is already stored in SemTK, an
 A successful response will return a JobId, which should be used [as follows](#completing-asynchronous-jobs-given-a-jobid) to wait for and retrieve results.
 
 ```
-Response:
 {
   "message": "operations succeeded.",
   "status": "success",
@@ -70,7 +69,6 @@ POST: host:12058/nodeGroupExecution/dispatchDeleteById
 
 Success will generate a response just like a select query:
 ```
-Response:
 {
   "message": "operations succeeded.",
   "status": "success",
@@ -98,7 +96,6 @@ POST: host:12058/nodeGroupExecution/ingestFromCsvStringsByIdAsync
 A successful execution will generate a jobId which should be handled as specifiec in the section [completing asynchronous jobs](https://github.com/ge-semtk/semtk/wiki/REST-cookbook#completing-asynchronous-jobs-given-a-jobid)
 
 ```
-Response:
 {
   "message":"operations succeeded.",
   "status":"success",
@@ -120,7 +117,6 @@ POST: http://host:12056/nodeGroupStore/getNodeGroupMetadata
 ```
 This runs synchronously and returns a table of nodegroup id, comments, creation date, and creator.
 ```
-Response:
 {
   "message": "operations succeeded.",
   "table": {
@@ -156,7 +152,6 @@ POST: host:12056/nodeGroupStore/getNodeGroupRuntimeConstraints
 Synchronously returns a table of the variables id, item type (PROPERTYITEM or NODE), and data type
 
 ```
-Response:
 {
   "message": "operations succeeded.",
   "table": {
@@ -214,7 +209,6 @@ POST: host:12058/nodeGroupExecution/waitForPercentOrMsec
 
 A response will take the form:
 ```
-Response:
 {
   "message": "operations succeeded.",
   "status": "success",
@@ -230,7 +224,6 @@ If **simpleresults.percentComplete** is less than 100, make repeated calls until
 
 When interpreting this response, note that **status** and **message** refer to the REST call, while **simpleresults.status** indicates "Success" or "Failure" of the job.  A sample REST failure has **status** of "failure" and a **rationale**, as below.
 ```
-Response:
 {
   "message": "operations failed.",
   "rationale": "nodeGroupExecutionService/waitForPercentOrMsec threw java.lang.Exception Can't find Job Xreq_2e5089be-ac98-4cf9-8492-f57b77b3c0c0\ncom.ge.research.semtk.edc.JobTracker.getJobPercentComplete(JobTracker.java:179)\ncom.ge.research.semtk.edc.JobTracker.waitForPercentOrMsec(JobTracker.java:1195)\ncom.ge.research.semtk.services.nodeGroupExecution.NodeGroupExecutionRestController.waitForPercentOrMsec(NodeGroupExecutionRestController.java:303)\n...",
@@ -246,18 +239,15 @@ If **/waitForPercentOrMsec** returns a **simpleresults.status** of "Success", da
 > Note: some versions of SemTK require the capitalization **jobID** instead of **jobId**
 
 ```
-POST: host:12058/nodeGroupExecution/getResultsTable
-{  
- "jobID":"req_2e5089be-ac98-4cf9-8492-f57b77b3c0c0",  
-}
+curl -X POST protocol://host:12058/nodeGroupExecution/getResultsTable \
+-H "Content-Type: application/json" \
+-d '{"jobID": "req_2e5089be-ac98-4cf9-8492-f57b77b3c0c0" }'
 ```
 
 > Note: if your query may return very large results, you may need to switch to the SemTK results service **/getTableResultsJsonForWebClient** endpoint, which returns a URL.
 
-**/getResultsTable** returns a JSON table inside **table.@table**, e.g.:
-
+Sample response:
 ```
-Response:
 {
   "message": "operations succeeded.",
   "table": {
