@@ -199,15 +199,12 @@ The general flow for asynchronous jobs is:
 Once a job is successfully launched, track its call with **/waitForPercentOrMsec** which will return when either **maxWaitMsec** passes or the job reaches **percentComplete**.   You want **maxWaitMsec** to be short enough to avoid any timeout at the HTTP layer.  **percentComplete** may simply set to 100, or it can be changed incrementally in order to control a status bar in your app.
 
 ```
-POST: host:12058/nodeGroupExecution/waitForPercentOrMsec
-{  
- "jobId":"req_2e5089be-ac98-4cf9-8492-f57b77b3c0c0",  
- "maxWaitMsec":10000,
- "percentComplete":5
-}
+curl -X POST protocol://host:12058/nodeGroupExecution/waitForPercentOrMsec \
+-H "Content-Type: application/json" \
+-d '{"jobID": "req_2e5089be-ac98-4cf9-8492-f57b77b3c0c0", "maxWaitMsec":10000, "percentComplete":5 }'
 ```
 
-A response will take the form:
+Sample response:
 ```
 {
   "message": "operations succeeded.",
