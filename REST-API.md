@@ -5,9 +5,7 @@ Additionally, REST client code is available via:
 * **Python** - [semtk-python3](https://github.com/ge-semtk/semtk-python3)
 * **Javascript** - sample code can be found at [sample_async_calls.js](https://github.com/ge-semtk/semtk/blob/master/sparqlGraphWeb/sparqlGraph/js/sample_async_calls.js)
 
-## Launching Jobs
-
-There are a few main types of endpoints:
+There are a two main types of endpoints:
 * **asynchronous job execution** - a sequence of calls to launch a job, wait until complete, and retrieve results.  Details are [below](#completing-asynchronous-jobs-given-a-jobid).
 * **synchronous call** - returns results in a single call.  This is used during testing and for simpler operations which are likely to return quickly.
 
@@ -19,10 +17,7 @@ Many jobs return data in the form of a SemTK table.
 
 All calls should check for [errors](#error-responses).
 
-
-# Recipes for common endpoints
-
-## Default ports
+# Default ports
 The default ports for the most commonly used services are:
 * **nodegroup execution** 12058 - this is the most commonly used service
 * **nodegroup store** 12056 - storage of nodegroups by id
@@ -36,16 +31,18 @@ Lesser used services have their common endpoints available in the nodegroup exec
 
 Each of these ports has a swagger page with a full listing of endpoints (e.g. host:12058/swagger-ui.html). The most commonly used are shown below.
 
-### Select query
+# Common endpoints
 
-Here is the simplest way to launch a query, given a Nodegroup ID that is already stored in SemTK.  
+## Execute a select query
+
+Here is the simplest way to launch a query to select data.    
 
 ```
 curl -X POST protocol://host:12058/nodeGroupExecution/dispatchSelectById \
 -H "Content-Type: application/json" \
 -d '{"nodegroupId":"MyNodegroup", "sparqlConnection": "NODEGROUP_DEFAULT"}' 
 ```
-The above uses the default sparqlConnection stored with the nodegroup.  See [here](#common-rest-parameters) to override the sparqlConnection (recommended), limit the number of results, or provide runtime constraints to the query.
+The above assumes that Nodegroup ID "MyNodegroup" is already stored in SemTK, and uses the default sparqlConnection stored with that nodegroup.  See [here](#common-rest-parameters) to override the sparqlConnection (recommended), limit the number of results, or provide runtime constraints to the query.
 
 A successful response will return a JobId, which should be used [as follows](#completing-asynchronous-jobs-given-a-jobid) to wait for and retrieve results.
 
@@ -60,9 +57,7 @@ Response:
 }
 ```
 
-
-
-### Delete query
+## Execute a delete query
 
 Delete query is similar to select.
 
@@ -89,7 +84,7 @@ Response:
 
 **simpleresults.JobId** should be used for [completing asynchronous jobs](#completing-asynchronous-jobs-given-a-jobid).  The table returned from a successfully-completed delete query will have a @message column with a single cell containing a message from the triplestore describing the success.
 
-## Ingesting CSV data
+## Ingest CSV data
 
 Ingesting data is performed using **/ingestFromCsvStringsByIdAsync**.  This endpoint uses **templateId** instead of **nodegroupId**, with a **sparqlConnection** just like the query endpoints.  **csvContent** is a string table of input data, whose column headings must match those specified by the template.
 
@@ -206,7 +201,7 @@ The general flow for asynchronous jobs is:
 * wait with **/waitForPercentOrMsec**
 * if succeeded, get table with **/getResultsTable**
 
-### Wait for job to complete
+## Wait for job to complete
 
 Once a job is successfully launched, track its call with **/waitForPercentOrMsec** which will return when either **maxWaitMsec** passes or the job reaches **percentComplete**.   You want **maxWaitMsec** to be short enough to avoid any timeout at the HTTP layer.  **percentComplete** may simply set to 100, or it can be changed incrementally in order to control a status bar in your app.
 
@@ -245,7 +240,7 @@ Response:
 }
 ```
 
-### Get the data
+## Retrieve results
 
 If **/waitForPercentOrMsec** returns a **simpleresults.status** of "Success", data can be retrieved via **/getResultsTable**.
 
