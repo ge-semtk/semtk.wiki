@@ -235,17 +235,11 @@ When interpreting this response, note that **status** and **message** refer to t
 
 If **/waitForPercentOrMsec** returns a **simpleresults.status** of "Success", data can be retrieved via **/getResultsTable**.
 
-> Note: successful ingestion jobs have no table, but simply a success status message
-> Note: some versions of SemTK require the capitalization **jobID** instead of **jobId**
-
 ```
 curl -X POST protocol://host:12058/nodeGroupExecution/getResultsTable \
 -H "Content-Type: application/json" \
 -d '{"jobID": "req_2e5089be-ac98-4cf9-8492-f57b77b3c0c0" }'
 ```
-
-> Note: if your query may return very large results, you may need to switch to the SemTK results service **/getTableResultsJsonForWebClient** endpoint, which returns a URL.
-
 Sample response:
 ```
 {
@@ -282,6 +276,12 @@ Sample response:
   "status": "success"
 }
 ```
+
+> Note: if your query may return very large results, you may need to switch to the SemTK results service **/getTableResultsJsonForWebClient** endpoint, which returns a URL.
+
+> Note: successful ingestion jobs have no table, but simply a success status message
+
+> Note: some versions of SemTK require the capitalization **jobID** instead of **jobId**
 
 # Common REST parameters
 
