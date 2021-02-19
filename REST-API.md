@@ -11,7 +11,7 @@ There are a two main types of endpoints:
 
 Queries are often run by using Nodegroup IDs, which refer to nodegroups that already been saved in SemTK.  
 
-Many services are designed to accept SPARQL connection strings, to indicate the graphs and triplestore(s) with which the application will interact.  The SPARQL connection string(s) should be easily configured so they can be changed, for example, when an application moves from test to stage, or when a data source changes.  For an example of this functionality, see [select query](#select-query).  Use of nodegroup default connections is strongly discouraged in production environments.
+Many services are designed to accept SPARQL connection strings, to indicate the graphs and triplestore(s) with which the application will interact.  The SPARQL connection string(s) should be easily configured so they can be changed, for example, when an application moves from development to production, or when a data source changes.  Use of nodegroup default connections is strongly discouraged in production environments.
 
 Many jobs return data in the form of a SemTK table.
 
