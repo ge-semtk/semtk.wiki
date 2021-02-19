@@ -3,7 +3,7 @@
 SemTK REST endpoints can be accessed via many languages or tools such as Swagger and Postman.
 
 Additionally, REST client code is available via:
-* **Java** - see the [Java API page](Java-API)
+* **Java** - [Java API page](Java-API)
 * **Python** - [semtk-python3](https://github.com/ge-semtk/semtk-python3)
 * **Javascript** - sample code can be found at [sample_async_calls.js](https://github.com/ge-semtk/semtk/blob/master/sparqlGraphWeb/sparqlGraph/js/sample_async_calls.js)
 
@@ -19,51 +19,6 @@ Many services are also designed to accept SPARQL connection strings, to indicate
 
 All calls should check for [errors](#error-responses).
 
-## Common REST parameters
-### sparqlConnection
-
-For the vast majority of cases, a sparqlConnection should be provided.  It is a JSON string, so all quotes have to be escaped and the newlines shown below for clarity may not be allowed.  This parameter is typically called an _override connection_ and is loaded as part of your app's configuration so that dev, test, and stage work off different data connections, and the app is easy to update if data is moved.
-
-```
-POST: host:12058/nodeGroupExecution/dispatchSelectById
-{  
- "nodeGroupId": "BLAST_GRC_ExpectedFunding",  
- "sparqlConnection":"{
-  \"name\":\"My_conn\",
-  \"domain\":\"\",
-  \"enableOwlImports\":true,
-  \"model\":[{
-    \"type\":\"neptune\",
-    \"url\":\"http://blast-cluster.cluster-ceg7ggop9fho.us-east-1.neptune.amazonaws.com:8182/\",
-    \"graph\":\"http://blast-test/model\"
-  }],
-  \"data\":[{
-    \"type\":\"neptune\",
-    \"url\":\"http://blast-cluster.cluster-ceg7ggop9fho.us-east-1.neptune.amazonaws.com:8182/\",
-    \"graph\":\"http://blast-test/data\"
-  }]
- }"  
-}  
-```
-
-### runtimeConstraints
-
-Many endpoints accept runtime constraints of the form
-```
-runtimeConstraints: "[{"SparqlID":"?sso","Operator":"MATCHES","Operands":["200001934"]}]"
-```
-
-Each constraint object consists of the SPARQL ID of the item being constrained, an operator, and operands.
-
-Valid operators:
-* MATCHES - operands are list of matches joined by "OR"
-* REGEX
-* GREATERTHAN
-* GREATERTHANOREQUALS
-* LESSTHAN
-* LESSTHANOREQUALS
-* VALUEBETWEEN - accepts two operands
-* VALUEBETWEENUNINCLUSIVE - accepts two operands
 
 # Recipes for common endpoints
 
@@ -446,3 +401,50 @@ Response:
   },
   "status": "success"
 }
+```
+
+# Common REST parameters
+### sparqlConnection
+
+For the vast majority of cases, a sparqlConnection should be provided.  It is a JSON string, so all quotes have to be escaped and the newlines shown below for clarity may not be allowed.  This parameter is typically called an _override connection_ and is loaded as part of your app's configuration so that dev, test, and stage work off different data connections, and the app is easy to update if data is moved.
+
+```
+POST: host:12058/nodeGroupExecution/dispatchSelectById
+{  
+ "nodeGroupId": "BLAST_GRC_ExpectedFunding",  
+ "sparqlConnection":"{
+  \"name\":\"My_conn\",
+  \"domain\":\"\",
+  \"enableOwlImports\":true,
+  \"model\":[{
+    \"type\":\"neptune\",
+    \"url\":\"http://blast-cluster.cluster-ceg7ggop9fho.us-east-1.neptune.amazonaws.com:8182/\",
+    \"graph\":\"http://blast-test/model\"
+  }],
+  \"data\":[{
+    \"type\":\"neptune\",
+    \"url\":\"http://blast-cluster.cluster-ceg7ggop9fho.us-east-1.neptune.amazonaws.com:8182/\",
+    \"graph\":\"http://blast-test/data\"
+  }]
+ }"  
+}  
+```
+
+### runtimeConstraints
+
+Many endpoints accept runtime constraints of the form
+```
+runtimeConstraints: "[{"SparqlID":"?sso","Operator":"MATCHES","Operands":["200001934"]}]"
+```
+
+Each constraint object consists of the SPARQL ID of the item being constrained, an operator, and operands.
+
+Valid operators:
+* MATCHES - operands are list of matches joined by "OR"
+* REGEX
+* GREATERTHAN
+* GREATERTHANOREQUALS
+* LESSTHAN
+* LESSTHANOREQUALS
+* VALUEBETWEEN - accepts two operands
+* VALUEBETWEENUNINCLUSIVE - accepts two operands
