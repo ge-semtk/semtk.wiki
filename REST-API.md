@@ -276,7 +276,9 @@ Response:
   "message": "operations succeeded.",
   "status": "success",
   "simpleresults": {
-    "percentComplete": "100"
+    "percentComplete": "100",
+    "statusMessage": "",
+    "status": "Success"
   }
 }
 ```
