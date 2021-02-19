@@ -11,9 +11,11 @@ There are a few main types of endpoints:
 * **asynchronous job execution** - a sequence of calls to launch a job, wait until complete, and retrieve results.  Details are [below](#completing-asynchronous-jobs-given-a-jobid).
 * **synchronous call** - returns results in a single call.  This is used during testing and for simpler operations which are likely to return quickly.
 
-Many jobs return data in the form of a SemTK table.
+Queries are often run by using Nodegroup IDs, which refer to nodegroups that already been saved in SemTK.  
 
 Many services are designed to accept SPARQL connection strings, to indicate the graphs and triplestore(s) with which the application will interact.  The SPARQL connection string(s) should be easily configured so they can be changed, for example, when an application moves from test to stage, or when a data source changes.  For an example of this functionality, see [select query](#select-query).  Use of nodegroup default connections is strongly discouraged in production environments.
+
+Many jobs return data in the form of a SemTK table.
 
 All calls should check for [errors](#error-responses).
 
@@ -34,29 +36,18 @@ Lesser used services have their common endpoints available in the nodegroup exec
 
 Each of these ports has a swagger page with a full listing of endpoints (e.g. host:12058/swagger-ui.html). The most commonly used are shown below.
 
-## Query using nodegroup id
-
-Nodegroup IDs can be used to execute queries.  The most common example is a SELECT query.  This will be performed using the NodeGroupExecutionService, which is typically on port 12058.
-
-Details follow.
-
 ### Select query
 
-Here is the simplest way to launch a query.
+Here is the simplest way to launch a query, given a Nodegroup ID that is already stored in SemTK.  
 
 ```
-POST: host:12058/nodeGroupExecution/dispatchSelectById
-{  
- "nodeGroupId": "MyNodegroup",  
-
- "sparqlConnection": "NODEGROUP_DEFAULT",       // optional override connection is recommended
- "limitOverride": -1,                           // optional query LIMIT
- "offsetOverride": -1,                          // optional query OFFSET
- "runtimeConstraints": "[{\"SparqlID\":\"?id\",\"Operator\":\"MATCHES\",\"Operands\":[\"98243-T\"]}]",  // optional 
-}  
+curl -X POST protocol://host:12058/nodeGroupExecution/dispatchSelectById \
+-H "Content-Type: application/json" \
+-d '{"nodegroupId":"MyNodegroup", "sparqlConnection": "NODEGROUP_DEFAULT"}' 
 ```
+The above uses the default sparqlConnection stored with the nodegroup.  See [here](#common-rest-parameters) to override the sparqlConnection (recommended), limit the number of results, or provide runtime constraints to the query.
 
-A successful response will return a JobId:
+A successful response will return a JobId, which should be used [as follows](#completing-asynchronous-jobs-given-a-jobid) to wait for and retrieve results.
 
 ```
 Response:
@@ -68,7 +59,7 @@ Response:
   }
 }
 ```
-**simpleresults.JobId** should be used for [completing asynchronous jobs](#completing-asynchronous-jobs-given-a-jobid)
+
 
 
 ### Delete query
@@ -310,6 +301,14 @@ Response:
 ```
 
 # Common REST parameters
+
+### Limit number of results, or retrieve offset results
+
+```
+ "limitOverride": -1,                           // optional query LIMIT
+ "offsetOverride": -1,                          // optional query OFFSET
+```
+
 ### sparqlConnection
 
 For the vast majority of cases, a sparqlConnection should be provided.  It is a JSON string, so all quotes have to be escaped and the newlines shown below for clarity may not be allowed.  This parameter is typically called an _override connection_ and is loaded as part of your app's configuration so that dev, test, and stage work off different data connections, and the app is easy to update if data is moved.
