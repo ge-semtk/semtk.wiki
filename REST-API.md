@@ -94,12 +94,14 @@ Here is the simplest way to launch a query.
 ```
 POST: host:12058/nodeGroupExecution/dispatchSelectById
 {  
- "nodeGroupId": "BLAST_GRC_ExpectedFunding",  
- "sparqlConnection": "NODEGROUP_DEFAULT"       // override connection is recommended
+ "nodeGroupId": "MyNodegroup",  
+
+ "sparqlConnection": "NODEGROUP_DEFAULT",       // optional override connection is recommended
+ "limitOverride": -1,                           // optional query LIMIT
+ "offsetOverride": -1,                          // optional query OFFSET
+ "runtimeConstraints": "[{\"SparqlID\":\"?id\",\"Operator\":\"MATCHES\",\"Operands\":[\"98243-T\"]}]",  // optional 
 }  
 ```
-
-
 
 A successful response will return a JobId:
 
