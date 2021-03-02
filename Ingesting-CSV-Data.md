@@ -25,13 +25,13 @@ To build an import mapping, drag columns into one or more of the mapping rows on
 
 When the import tab is used to apply a nodegroup to the csv file, an import proceeds as follows:
 
-* [Text and Transforms](#_Text_and_Transforms) are applied to the input data
+* [Text and Transforms](#Text-and-Transforms) are applied to the input data
 
-* [Data Validation](#_Data_Validation) - data is validated against the model
+* [Data Validation](#Data-Validation) - data is validated against the model
 
 * the **types of the ingestion values are checked** against the model, as described on the [Ingestion type handling page](Ingestion-type-handling).
 
-* [Mapping URI's](#_Mapping_URI's) - URIs are created or looked up
+* [Mapping URI's](#Mapping-URI's) - URIs are created or looked up
 
 
 The process proceeds:
