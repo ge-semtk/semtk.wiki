@@ -1,5 +1,5 @@
 ## Publications
-Paul Cuddihy, Jenny Williams, Vijay Kumar, Kareem Aggour, Andrew Crapo, and Sharad Dixit, FDC Cache: Semantics-driven Federated Caching and Querying for Big Data,  IEEE International Conference on Big Data (Big Data) 2020
+Paul Cuddihy, Jenny Williams, Vijay Kumar, Kareem Aggour, Andrew Crapo, and Sharad Dixit, **FDC Cache: Semantics-driven Federated Caching and Querying for Big Data**,  IEEE International Conference on Big Data (Big Data) 2020
 
 Vijay Kumar, Kareem Aggour, Paul Cuddihy, Jenny Williams. 2020. **A Federated, Multimodal Digital Thread Platform for Enabling Digital Twins**.  Naval Engineers Journal, Volume 132, Number 1, 1 March 2020, pp. 47-56(10). https://www.ingentaconnect.com/contentone/asne/nej/2020/00000132/00000001/art00015
 
