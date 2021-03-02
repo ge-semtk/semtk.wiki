@@ -22,6 +22,11 @@ Jenny Weisenberg Williams, Paul Cuddihy, Justin McHugh, Kareem S. Aggour, Arvind
 PE Cuddihy, JDS McHugh, RKR Palla. Method and tool for browsing semantic data and creating queries using a domain/range representation. US Patent 9,760,614. 2017.](https://www.google.com/patents/US9760614)
 
 ## Patent Applications
+### US Patent App. 2019
+
+Cuddihy P E, Mulwad V, Sellmann M, Wang T. Decision-Support System for Aircraft Requiring Emergency Landings. US Patent Application 17/134,139. 2020. 
+
+Aggour KS, Cuddihy PE, Kumar VS, Mulwad V, Williams, JMW. System and method for performing semantically-informed federated queries across a polystore. US Patent Application 16/748,044. 2020.
 
 ### US Patent App. 2019
 [Service layer augmentation of response to semantically-informed query of arbitrary external data sources](https://patents.google.com/patent/US20190034811A1/en)
