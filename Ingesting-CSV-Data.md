@@ -31,7 +31,7 @@ When the import tab is used to apply a nodegroup to the csv file, an import proc
 
 * the **types of the ingestion values are checked** against the model, as described on the [Ingestion type handling page](Ingestion-type-handling).
 
-* [Mapping URI's](#Mapping-URI's) - URIs are created or looked up
+* [Mapping URI's](#Mapping-URIs) - URIs are created or looked up
 
 
 The process proceeds:
