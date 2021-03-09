@@ -61,23 +61,19 @@ $ mvn clean install -DskipTests
 
 # Create a local config (ENV_OVERRIDE) file
 
-A default configuration file (`.env`) can be found in the top-level semtk-opensource directory.  Typically, some of the settings in this file will need to be overridden for the local environment.  This should be done by creating a file called `ENV_OVERRIDE`.
+A default configuration file (`.env`) can be found in the top-level semtk-opensource directory.  Typically, some of the settings in this file will need to be overridden for the local environment.  This should be done by creating a file called `ENV_OVERRIDE` (do not change the `.env` file).  Some common ENV_OVERRIDE entries are as follows:
 
-For example, the `.env` file contains a placeholder location which is likely non-existent in the new environment:
-```
-export resultsFileLocation=/tmp/DISPATCH_RESULTS
-```
-This may be overridden in `ENV_OVERRIDE` to point to an environment-specific location:
-```
-export resultsFileLocation=/directory12345/semtk-results
-```
-
-To start only a subset of the SemTK services, add an entry like this (this example represents the 10 core SemTK services):
+To start only a subset of the SemTK services (this example represents the 10 core SemTK services):
 ```
 export ENABLED_SERVICES="nodeGroupExecutionService nodeGroupService nodeGroupStoreService ontologyInfoService sparqlExtDispatchService sparqlGraphIngestionService sparqlGraphResultsService sparqlGraphStatusService sparqlQueryService utilityService"
 ```
 
-**If you are using Fuseki**: your ENV_OVERRIDE should contain these settings
+To change the temporary results file directory:
+```
+export resultsFileLocation=/directory12345/semtk-results
+```
+
+**If you are using Fuseki**: your ENV_OVERRIDE should contain these settings:
 ```
 export SERVICES_DATASET_SERVER_URL=http://localhost:3030/SemTK
 export SERVICES_DATASET_ENDPOINT_TYPE=fuseki
