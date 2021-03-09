@@ -72,6 +72,11 @@ This may be overridden in `ENV_OVERRIDE` to point to an environment-specific loc
 export resultsFileLocation=/directory12345/semtk-results
 ```
 
+To start only a subset of the SemTK services, add an entry like this (this example represents the 10 core SemTK services):
+```
+export ENABLED_SERVICES="nodeGroupExecutionService nodeGroupService nodeGroupStoreService ontologyInfoService sparqlExtDispatchService sparqlGraphIngestionService sparqlGraphResultsService sparqlGraphStatusService sparqlQueryService utilityService"
+```
+
 **If you are using Fuseki**: your ENV_OVERRIDE should contain these settings
 ```
 export SERVICES_DATASET_SERVER_URL=http://localhost:3030/SemTK
