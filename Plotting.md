@@ -10,7 +10,7 @@ To add a plot to a nodegroup,
 
 ![](https://github.com/ge-semtk/semtk/blob/master/documentationFiles/plotting-AddPlotDialog.PNG)
 
-* Click "OK".  The "Edit Plot" dialog will appear, showing the generated plot specification in a text editor.  Using the text editor, you may customize the plot as specified in the [Plotly Javascript library documentation](https://plotly.com/javascript/]).  For example, you may modify the choices for x/y axes, specify a graph type, customize the legend, or specify colors.
+* Click "OK".  The "Edit Plot" dialog will appear, showing the generated plot specification in a text editor.  Using the text editor, you may customize the plot as specified in the [Plotly Javascript library documentation](https://plotly.com/javascript).  For example, you may modify the choices for x/y axes, specify a graph type, customize the legend, or specify colors.
 
 ![](https://github.com/ge-semtk/semtk/blob/master/documentationFiles/plotting-EditPlotDialog.PNG)
 
