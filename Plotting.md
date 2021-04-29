@@ -63,11 +63,11 @@ A **SEMTK_FOREACH** object can be used in this manner
 ### Example data and plot
 This example shows how to tranform a table like this:
 
-![]("https://github.com/ge-semtk/semtk/blob/master/documentationFiles/status_temp_data.JPG")
+![](https://github.com/ge-semtk/semtk/blob/master/documentationFiles/status_temp_data.PNG)
 
 into a plot like this:
 
-![]("https://github.com/ge-semtk/semtk/blob/master/documentationFiles/status_temp_plot.JPG")
+![](https://github.com/ge-semtk/semtk/blob/master/documentationFiles/status_temp_plot.PNG)
 
 
 ### The Json
