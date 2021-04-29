@@ -60,14 +60,14 @@ A **SEMTK_FOREACH** object can be used in this manner
 * optionally contains a "plotlyKey" field which will receive the unique value of the target column
 
 
-### Example data
+### Example data and plot
 This example shows how to tranform a table like this:
 
-<img src="https://github.com/ge-semtk/semtk/blob/master/documentationFiles/status_temp_data.JPG" alt="status_temp_data" align="center" width="50%" />
+![]("https://github.com/ge-semtk/semtk/blob/master/documentationFiles/status_temp_data.JPG")
 
 into a plot like this:
 
-<img src="https://github.com/ge-semtk/semtk/blob/master/documentationFiles/status_temp_plot.JPG" alt="status_temp_plot" align="center" width="50%"/>
+![]("https://github.com/ge-semtk/semtk/blob/master/documentationFiles/status_temp_plot.JPG")
 
 
 ### The Json
