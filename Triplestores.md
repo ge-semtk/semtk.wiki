@@ -10,6 +10,11 @@ Performance test data for Fuseki, BlazeGraph, and virtuoso is found in [performa
 * add a dataset "DATASET" using the UI, which defaults to [http://localhost:3030/](http://localhost:3030/)
 * sample SemTK connection string is `http://localhost:3030/DATASET`
 
+**Security** is controlled by **run/shiro.ini**.  File contains instructions on how to:
+* allow admin access beyond localhost
+* set up an admin password
+
+
 ## BlazeGraph
 
 * download and start instructions: [Blazegraph wiki quick start](https://github.com/blazegraph/database/wiki/Quick_Start)
