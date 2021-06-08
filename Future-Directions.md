@@ -2,6 +2,9 @@ This page is a collection of ideas for next improvements and new directions for 
 
 ## In memory graph
 In addition to Fuseki, Virtuoso, and Nuptune, support a server-side in-memory graph.
+```
+As of 2021 in-memory graph is used internally to improve ingestion performance.
+```
 
 ## Generate queries using Jena library 
 Instead of the current custom Java code, use the Jena library to generate SPARQL query from a nodegroup.  This could be divided up by query type, e.g. starting by generating a SELECT query from a nodegroup.
@@ -24,3 +27,6 @@ In an advanced version, such "dashboards" could be saved and accessed by URL.   
 
 ## More efficient data ingestion
 Current ingestion is powerful but quite slow due to performance of SPARQL INSERT on most platforms.  Explore a redesign where ingestion instead produces owl/rdf or turtle and uploads those files.
+```
+As of 2021, ingestion with 2 URI lookups against a local Fuseki db has been improved to about a factor of 2 over a custom python script that looks up all URI's first and writes then ingests turtle.
+```
