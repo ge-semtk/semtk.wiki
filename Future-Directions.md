@@ -25,8 +25,13 @@ Given a nodegroup with runtime constraints, a web page could automatically displ
 
 In an advanced version, such "dashboards" could be saved and accessed by URL.   This is essentially a simple dashboard app-builder.
 
+```
+As of 2021 the support for visual display of CONSTRUCT query results gets us part of the way to this goal. 
+Further, there is some integration with Plot.ly which makes it easy to build DASH applications.
+```
+
 ## More efficient data ingestion
 Current ingestion is powerful but quite slow due to performance of SPARQL INSERT on most platforms.  Explore a redesign where ingestion instead produces owl/rdf or turtle and uploads those files.
 ```
-As of 2021, ingestion with 2 URI lookups against a local Fuseki db has been improved to about a factor of 2 over a custom python script that looks up all URI's first and writes then ingests turtle.
+As of 2021, ingestion with 2 URI lookups against a local Fuseki db has been improved to about a factor of 2 over a custom python script that looks up all URI's first and writes then ingests turtle.    With different triplestores, performance will still vary and SPARQL INSERT optimizations on a triplestore-by-triplestore basis can now be made.
 ```
