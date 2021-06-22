@@ -112,7 +112,32 @@ Empty columns do not cause special error handling.  They simple resolve to no te
 
 ## Looking up URI's
 
-URI's can looked up instead of being simply generated.  This is done by clicking the icon next to any item(s) and then selecting the URI item that you would like to look up.  The following apply:
+The default ingestion behavior is to create a new instance of each object being ingested.  If the object's URI line in the ingestion template is empty, it defaults to **--Generate UUID--**
+
+Alternatively URI's can be looked up using one or more keys in the input data.
+
+To look up a URI, start by finding one or more data property items that you want to use to lookup up the object, and click the URI lookup button:
+
+![](https://github.com/ge-semtk/semtk/raw/master/documentationFiles/URI_lookup_button.jpg)
+
+The resulting dialog will allow you to choose the item to be looked up.  In this example ?**battery_id** is used to lookup **?DuraBattery**
+
+![](https://github.com/ge-semtk/semtk/raw/master/documentationFiles/URI_lookup_settings_data.jpg)
+
+Now the URI lookup buttons for both ?**battery_id** and **?DuraBattery** will be highlighted.   Next click **?DuraBattery**'s URI lookup button.
+The resulting dialog shows:
+* **?DuraBattery** is not being used to lookup any other URI's
+* **?DuraBattery** is being looked up by ?**battery_id**
+* a lookup mode can be chosen
+
+![](https://github.com/ge-semtk/semtk/raw/master/documentationFiles/URI_lookup_settings_class.jpg)
+
+Lookup modes:
+* **Error if Missing** - if lookup succeeds, use the resulting object.  Otherwise the entire ingestion fails.
+* **Create if Missing** - if lookup succeeds, use the resulting object.  Otherwise create a new object.
+* **Error if Exists** - if the lookup succeeds, the entire ingestion fails.  Otherwise create a new object.
+
+The following apply:
 * multiple items from anywhere in the nodegroup may be used to look up a URI
 * a URI will be found if all the links to all of the lookup items match the values mapped from the input data
 * a lookup will fail if any of the lookup items evaluate to empty for any row of ingestion data, unless the URI being looked up is subsequently removed during "Pruning of the nodegroup" before the row is ingested
@@ -127,19 +152,12 @@ Under the hood, a lookup is performed with the following process:
 
 After a successful lookup, the URI which was found is used when the row of data is ingested.
 
-### Lookup mode
-When a URI is designated to be looked up, the icon on it's row will become active, and can be used to set the lookup mode to one of:
-* "Error if missing" - ingestion will fail if no URI can be found to match all the lookup items
-* "Create if missing" - the URI will be created if it is not found.  Normal mapping rules apply to creating the URI
-
-Lookup will always fail if more than one match is found.
-
-## Creating URI's
+## Creating unique URI's when identifier appears multiple times
 Ingestion performs a pre-ingestion pass to look for URI's that were not found and need to be created.   So if a URI is looked up from the same mapping in multiple rows of data that have the same values in all of the lookup fields, they will all end up referring to a single new URI.
 
 This will also work if the lookup logic is identical even if it is a different mapping within the nodegroup (i.e. two nodes have the same class and use the same lookup logic).
 
-This will NOT work if different nodes with the same class use different lookup logic.  Even if the logic should result in the same URI, there is no way this can be calculated at ingestion time.  This will result in multiple URI being created.
+However **unexpected behavior may occur** if different nodes with the same class are looked up in different columns using different lookup logic.  Even if the logic should result in the same URI, there is no way this can be calculated at ingestion time.  **This will result in multiple URI being created** even if "Create if Missing" is used in both ingestion columns.  In these situations, two-step ingestion is recommended.  First ingest all the objects using "Create if missing."  Then ingest the relationships using "Error if missing."
 
 ## Mapping Properties
 Non-bolded rows are properties. 
