@@ -331,9 +331,10 @@ Consider the case data has been incorrectly ingested such that a dog's puppy and
 
 Instead build a three-node query, and set **?Dog_Child** equal to **?Dog_Parent** behind the scenes.   Starting with this nodegroup:
 
-![](https://github.com/ge-semtk/semtk/blob/master/documentationFiles/CircularDogQueryNodegroup.jpg)
+![](https://github.com/ge-semtk/semtk/blob/master/documentationFiles/CircularDogQueryNodegroup.JPG)
 
 click on the **?Dog_Child** to get a dialog, and set **?Dog_Child** equal to **?Dog_Parent** like this:
 
-![](https://github.com/ge-semtk/semtk/blob/master/documentationFiles/CircularDogQueryDialog.jpg)
+![](https://github.com/ge-semtk/semtk/blob/master/documentationFiles/CircularDogQueryDialog.JPG)
 
+The resulting query will now find instances where a dog (incorrectly) has the same child and parent.
