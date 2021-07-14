@@ -29,6 +29,8 @@ This section is intended to give a quick idea of the most basic functionality of
 
 A user will first specify what triplestore to connect to using the dialog below.  The **Server URL** contains the location of the triplestore.  Each connection may have one or more **datasets** (a named graph within the given triplestore) containing the ontology, and one or more datasets containing instance data.  The **OWL Imports** checkbox indicates that SemTK should recursively load datasets that are referenced as imports in the ontology.
 
+The **clear cache** checkbox forces the ontology to be re-read from the triplestore, bypassing the cache mechanism in the service layer.
+
 ![](https://github.com/ge-semtk/semtk/blob/master/documentationFiles/SPARQLgraph%20load.jpg)
 
 After a connection is loaded, the main SPARQLgraph screen might look like this.
