@@ -27,6 +27,10 @@ The tool is designed for triplestores with an ontology-based model.   We use [SA
 
 This section is intended to give a quick idea of the most basic functionality of SemTK and SPARQLgraph.
 
+### Load a Connection
+
+To establish a connection to one or more data graphs, choose **connection->load** off the main menu.
+
 A user will first specify what triplestore to connect to using the dialog below.  The **Server URL** contains the location of the triplestore.  Each connection may have one or more **datasets** (a named graph within the given triplestore) containing the ontology, and one or more datasets containing instance data.  The **OWL Imports** checkbox indicates that SemTK should recursively load datasets that are referenced as imports in the ontology.
 
 The **clear cache** checkbox forces the ontology to be re-read from the triplestore, bypassing the cache mechanism in the service layer.
