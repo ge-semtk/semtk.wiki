@@ -2,9 +2,15 @@ The SPARQLgraph canvas provides a powerful capability to drag-and-drop new class
 
 ### Path-finding modes
 
-**model** - uses only the ontology to determine paths.   This method can suggest many paths very quickly in a simple ontology.   However, ontologies where many classes have common superclasses (e.g. Thing!) and/or many sub-property relationships, the number of possible connections may be very large and confusing.
+**model** - uses only the ontology to determine paths.   This method can suggest many paths very quickly in a simple ontology.   However, ontologies where many classes have common superclasses and/or many sub-property relationships, the number of possible connections may be very large and confusing.
 
 **predicate data** - suggests only predicates for which instance data exists in the connection matching the predicate and the class of its subject and object.  This method can be slower, as a cache of statistics about predicates occasionally needs to be built.   However, it can generate much better targeted suggestions.
+
+**nodegroup data** - (EXPERIMENTAL) finds only paths such that the new nodegroup will match some instance data from the connection which is loaded.  This is powerful, but also the slowest method of path-finding.  In order to avoid locking your session or the triplestore with long-running queries, this approach can skip paths when its queries don't return quickly.  When combined with the overall path-finding timeout, this method is likely to return a small subset of possible paths, and hence is considered **experimental**.
+
+All path-finding modes have **time outs** and may return before finding any paths at all, or return a different number of paths for the same operation on different occasions (due to changes in system and triplestore performance).  They should be expected to provide quality suggestions, but not necessarily always find all possible paths.
+
+**Predicate and nodegroup data** modes use a cache of information about the ontology that may be refreshed occasionally, and this may take a noticeable amount of extra time.  Normally this will occur at most once per session, and other path-finding attempts will run without this delay.
 
 ## Bypass automatic path-finding
 
