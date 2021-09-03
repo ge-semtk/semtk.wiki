@@ -26,9 +26,12 @@ The tool is designed for triplestores with an ontology-based model.   We use [SA
 ## Latest Additions
 
 2021
+* Support of aggregate functions (MAX, MIN, etc.) and GROUP BY
+* Overhauled Explore Tab with graphical display of predicate counts between classes.
+* Instance-based path-finding.   See the [Path-finding](Path-finding) wiki page.
 * Plotting integration via [Plotly](https://www.plotly.com).   See the [Plotting](Plotting) wiki page.
 * SemTK now supports Blazegraph.  See the [Triplestores](Triplestores#Blazegraph) wiki page.
-* Import mapping wizard. See the [Ingestion mapping wizard](Ingestion-Mapping-Wizard) wiki page.
+* Import mapping wizard helps quickly build ingestion templates. See the [Ingestion mapping wizard](Ingestion-Mapping-Wizard) wiki page.
 
 2020
 * support for UNION queries [wiki page](Queries-Advanced-Topics#unions)
