@@ -23,6 +23,20 @@ Below are some of the features that SemTK provides:
 
 The tool is designed for triplestores with an ontology-based model.   We use [SADL](https://github.com/SemanticApplicationDesignLanguage/sadl) for ontology authoring.
 
+## Latest Additions
+
+2021
+* Plotting integration via [Plotly](https://www.plotly.com).   See the [Plotting](Plotting) wiki page.
+* SemTK now supports Blazegraph.  See the [Triplestores](Triplestores#Blazegraph) wiki page.
+* Import mapping wizard. See the [Ingestion mapping wizard](Ingestion-Mapping-Wizard) wiki page.
+
+2020
+* support for UNION queries [wiki page](Queries-Advanced-Topics#unions)
+* visJs display of CONSTRUCT query results in SPARQLgraph
+* moving EDC (external data connections) to opensource
+* moving FDC (federated data connections) and FDCCache to opensource
+* improved ingestion speed using Jena in-memory cache
+
 ## A Quick Look
 
 This section is intended to give a quick idea of the most basic functionality of SemTK and SPARQLgraph.
@@ -49,15 +63,4 @@ The generated SPARQL query (e.g. INSERT, COUNT, DELETE) will be shown in the **Q
 
 After the query is executed, results are shown in the **Results Pane (bottom)**.
 
-## Latest Additions
 
-2021
-* SemTK now supports Blazegraph.  See this [wiki page](Triplestores#Blazegraph)
-* Import mapping wizard. [wiki page](Ingestion-Mapping-Wizard)
-
-2020
-* support for UNION queries [wiki page](Queries-Advanced-Topics#unions)
-* visJs display of CONSTRUCT query results in SPARQLgraph
-* moving EDC (external data connections) to opensource
-* moving FDC (federated data connections) and FDCCache to opensource
-* improved ingestion speed using Jena in-memory cache
