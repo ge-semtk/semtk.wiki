@@ -43,7 +43,7 @@ Loading an FDC cache is by repeating these steps:
 
 ## Configuring an FDC Cache
 
-The following example demonstrates the information that must be loaded into the SemTK service graph to specify an FDC Cache.  It is written in SADL and is called an "FDC Cache Spec".
+The following example demonstrates the information that must be loaded into the SemTK service graph to specify an FDC Cache.  It is written in SADL and is called an "FDC Cache Spec".  The SADL and owl for the parent class can be found at [https://github.com/ge-semtk/semtk/blob/master/sparqlGraphLibrary/src/main/resources/semantics/](src/main/resources/semantics)
 ```
 import "http://research.ge.com/semtk/fdcCacheSpec".
 
