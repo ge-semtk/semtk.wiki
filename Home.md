@@ -8,9 +8,13 @@ It is composed of two main parts:
 
 SemTK was developed by the Knowledge Discovery Lab at [GE Research](https://www.ge.com/research/).  Contact: [Paul Cuddihy](mailto://cuddihy@ge.com)
 
-Demos are available at [semtk.research.ge.com](http://semtk.research.ge.com) and ["Hello World" demo](hello-world-sparqlgraph)
-
 SemTK is licensed under Apache 2.  Please include our [logo](https://github.com/ge-semtk/semtk/blob/master/documentationFiles/SemTk.PNG) whenever possible.
+
+## Demos
+See these [Docker Demo instructions](https://github.com/ge-high-assurance/RACK/wiki/Install-a-Docker-RACK-Box) for a **Docker** demo courtesy of [the RACK project](https://github.com/ge-high-assurance/RACK).  There are a variety of additional installation and demo options listed in the [RACK wiki](https://github.com/ge-high-assurance/RACK/wiki)
+
+Once you have the project running your favorite way, check out the ["Hello World" wiki page](hello-world-sparqlgraph)
+
 
 ## Key Features
 
@@ -26,12 +30,14 @@ The tool is designed for triplestores with an ontology-based model.   We use [SA
 ## Latest Additions
 
 2021
-* Support of aggregate functions (MAX, MIN, etc.) and GROUP BY
-* Overhauled Explore Tab with graphical display of predicate counts between classes.
-* Instance-based path-finding.   See the [Path-finding](Path-finding) wiki page.
-* Plotting integration via [Plotly](https://www.plotly.com).   See the [Plotting](Plotting) wiki page.
-* SemTK now supports Blazegraph.  See the [Triplestores](Triplestores#Blazegraph) wiki page.
-* Import mapping wizard helps quickly build ingestion templates. See the [Ingestion mapping wizard](Ingestion-Mapping-Wizard) wiki page.
+* **Graph exploration** by running a CONSTRUCT query, then clicking any node to show all connected data
+* Support of aggregate functions (**MAX**, **MIN**, etc.) and **GROUP BY**
+* Overhauled **Explore Tab** with graphical display of predicate counts between classes.
+* **Instance-based path-finding**.   See the [Path-finding](Path-finding) wiki page.
+* Added support for **EXISTS** on data properties.
+* **Plotting** integration via [Plotly](https://www.plotly.com).   See the [Plotting](Plotting) wiki page.
+* SemTK now supports **Blazegraph**.  See the [Triplestores](Triplestores#Blazegraph) wiki page.
+* **Import mapping wizard** helps quickly build ingestion templates. See the [Ingestion mapping wizard](Ingestion-Mapping-Wizard) wiki page.
 
 2020
 * support for UNION queries [wiki page](Queries-Advanced-Topics#unions)
