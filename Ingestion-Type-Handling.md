@@ -10,11 +10,11 @@ Data conversion is focused on URIs and [W3C xsd primitive data types](https://ww
 
 Strings are handled in conformance with [CSV spec](https://en.wikipedia.org/wiki/Comma-separated_values) with an attempt to handle newlines in strings in a way compatible with Excel.  (Excel has been observed to handle embedded newlines in a hard-to-specify way when CRLF characters are not as it expects.)
 
-Here is a sample CSV which demonstrates many basic principles of escaping strings in CSV:
+Below is a sample CSV which demonstrates many basic principles of escaping strings in CSV:
 * line 1 is the column headers
 * line 2 column 1: shows quoted string with escaped quotes and comma
-* line 2 column 2: shows embedded line return, escape sequence\n and \\n
-* line 3: shows embeded tab and escape sequence \t
+* line 2 column 2: shows one embedded line return, plus the escape sequences \n and \\\\n
+* line 3: shows embedded tab and escape sequence \t, and the use of unquoted strings which contain no commas nor quotes
 ```
 str1,str2
 "notepad what is ""this,"" here","notepad line one
