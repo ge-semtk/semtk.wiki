@@ -6,6 +6,23 @@ This page explains how the final values are converted to the proper type as spec
 
 Data conversion is focused on URIs and [W3C xsd primitive data types](https://www.w3.org/TR/xmlschema11-2/#built-in-primitive-datatypes).  The following describe how each is parsed and ingested.
 
+## Strings
+
+Strings are handled in conformance with [CSV spec](https://en.wikipedia.org/wiki/Comma-separated_values) with an attempt to handle newlines in strings in a way compatible with Excel.  (Excel has been observed to handle embedded newlines in a hard-to-specify way when CRLF characters are not as it expects.)
+
+Here is a sample CSV which demonstrates many basic principles of escaping strings in CSV:
+* line 1 is the column headers
+* line 2 column 1: shows quoted string with escaped quotes and comma
+* line 2 column 2: shows embedded line return, escape sequence\n and \\n
+* line 3: shows embeded tab and escape sequence \t
+```
+str1,str2
+"notepad what is ""this,"" here","notepad line one
+backslash-n-follows\nrest2 double-backslash-n-follows\\nrest3"
+tab	tab,back-t\tback-t
+```
+Inside the triplestore, additional backslashes are added to differentiate between special characters and their escape sequences.   Querying them back through SemTK will produce a CSV that is equivalent to the one ingested.
+
 ## URIs
 
 ### Valid URIs
