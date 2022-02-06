@@ -12,7 +12,7 @@ Strings are handled in conformance with [CSV spec](https://en.wikipedia.org/wiki
 
 Below is a sample CSV which demonstrates many basic principles of escaping strings in CSV:
 * line 1 is the column headers
-* line 2 column 1: shows quoted string with escaped quotes and comma
+* line 2 column 1: shows quoted string with escaped quotes "" and comma inside the quotes
 * line 2 column 2: shows one embedded line return, plus the escape sequences \n and \\\\n
 * line 3: shows embedded tab and escape sequence \t, and the use of unquoted strings which contain no commas nor quotes
 ```
