@@ -273,6 +273,10 @@ Hovering the mouse over a node will show:
 * the URI of any class node
 * the type of any data
 
+Results are interactive:
+* Double-click or selecting a node and hitting the Expand button will add all one-hop connections to the display
+* Selecting a node and hitting the Remove button will remove a node from the display only (this is NOT a delete query!)
+
 ## JSON-LD results
 A download link "results.json," which will download a file in JSON-LD format.
 
