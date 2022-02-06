@@ -28,6 +28,12 @@ Below are some of the features that SemTK provides:
 The tool is designed for triplestores with an ontology-based model.   We use [SADL](https://github.com/SemanticApplicationDesignLanguage/sadl) for ontology authoring.
 
 ## Latest Additions
+2022
+* SADL datatypes and their restrictions are now handled, with restrictions enforced during ingestion
+* CSV handling has been upgraded to full CSV standards.  Especially: escape quotes with "", embedded newlines, preserve escape sequences like \n
+* Select query column order can be saved by dragging the columns and hitting the Save Column Order button
+* **Report generation** using the "Report Tab" on SPARQLgraph allows a set of nodegroups to be run with success and failure criteria, saved as a report specification and re-run as needed.  Report results can be download as HTML.
+* Report generation includes **cardinality checker**
 
 2021
 * **Graph exploration** by running a CONSTRUCT query, then clicking any node to show all connected data
