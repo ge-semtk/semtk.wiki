@@ -23,6 +23,8 @@ tab	tab,back-t\tback-t
 ```
 Inside the triplestore, additional backslashes are added to differentiate between special characters and their escape sequences.   Querying them back through SemTK will produce a CSV that is equivalent to the one ingested.
 
+Example strings used for Junit testing can be found in [testStrings.csv](https://github.com/ge-semtk/semtk/blob/master/sparqlGraphLibrary/src/test/resources/testStrings.csv)
+
 ## URIs
 
 ### Valid URIs
