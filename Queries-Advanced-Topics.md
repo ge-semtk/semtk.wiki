@@ -3,6 +3,7 @@
 * [SubClasses and SubProperties](#SubClasses-and-SubProperties)
 * [Unions](#Unions)
 * [Construct Queries](#Construct-Queries)
+* [Recursive Subtree Query](#Recursive-Subtree-Query)
 * [Delete Queries](#Delete-Queries)
 * [Optimizations Internal](#Optimizations-Internal)
 * [Circular Graphs](#Circular-Graphs)
@@ -291,7 +292,7 @@ The SPARQLgraph interface attempts to resolve these differences and show a stand
 
 A recursive construct query can be used to query a particular sub-tree of instance data.  This query demonstrates how to construct the tree of the cat "grannymom" (shown above) and all of her descendants.
 
-Start with a construct query that has three **Cat** nodes:
+Start with a construct query that has three **Cat** nodes connected by the **hasKitties** predicate:
 * the target: grannymom
 * a generic parent  ?Cat_Parent
 * a generic child   ?Cat_child
