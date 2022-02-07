@@ -313,7 +313,7 @@ The target node now matches the correct parent, and it will not be constructed. 
 * set ?Cat_Parent's outgoing **hasKitties** to optional.  This ensures that a descendent of "grannymom" will be constructed even if it has no **hasKitties**
 * set ?Cat_child name field to be returned/constructed
 
-The resulting query will not construct a tree of "grannymom," all her descendants, and their names.
+The resulting query will construct a tree of "grannymom," all her descendants, and their names.
 
 # Delete Queries
 
