@@ -287,6 +287,33 @@ Note that different triplestores have been observed to interpret the JSON-LD for
 
 The SPARQLgraph interface attempts to resolve these differences and show a standard network format.
 
+# Recursive Subtree Query
+
+A recursive construct query can be used to query a particular sub-tree of instance data.  This query demonstrates how to construct the tree of the cat "grannymom" (shown above) and all of her descendants.
+
+Start with a construct query that has three **Cat** nodes:
+* the target: grannymom
+* a generic parent  ?Cat_Parent
+* a generic child   ?Cat_child
+
+![](https://github.com/ge-semtk/semtk/blob/master/documentationFiles/QueryCatTree1.JPG)
+
+The target Cat node should be set up such that it is not constructed, and that the **name** matches "grannymom".   This is accomplished by selecting the ?Cat field and unclicking the "construct" field in the dialog:
+
+![](https://github.com/ge-semtk/semtk/blob/master/documentationFiles/QueryCatTreeDialog1.JPG)
+
+Then click on ?name, select it for return, and set the filter to "grannymom":
+
+![](https://github.com/ge-semtk/semtk/blob/master/documentationFiles/QueryCatTreeDialog2.JPG)
+
+The target node now matches the correct parent, and it will not be constructed.  Now complete the following steps:
+* set the Cat's outgoing **hasKitties** to have the qualifier *.  This ensures that any ?Cat_Parent that has 0 or more **hasKitties** relationships back to "grannymom" will be constructed
+* select ?Cat_Parent's name field to be returned/constructed by choosing the "select" checkbox
+* set ?Cat_Parent's outgoing **hasKitties** to optional.  This ensures that a descendent of "grannymom" will be constructed even if it has no **hasKitties**
+* set ?Cat_child name field to be returned/constructed
+
+The resulting query will not construct a tree of "grannymom," all her descendants, and their names.
+
 # Delete Queries
 
 DELETE queries work differently from CONSTRUCT queries, in that
