@@ -52,7 +52,7 @@ Your local SPARQLgraph will now mirror the rest of this documentation.
 
 Opening the <b>Editor</b> section with a report spec loaded shows the JSONEditor:
 
-![](https://github.com/ge-semtk/semtk/blob/master/documentationFiles/reports-editor1.JPG)
+![](https://github.com/ge-semtk/semtk/blob/master/documentationFiles/reports-editor-main.JPG)
 
 A report contains a text <b>title</b> and an array of <b>sections</b>.  Each section contains an optional <b>description</b> which holds html which will be displayed at the top of each section.   Sections each may recursively contain sub-sections.
 
@@ -88,7 +88,7 @@ Running the class count report section on the <b>demoConn</b> demo provides this
 
 A section including a <b>Table</b> property can have it's <b>nodegroup</b> set to the name of any nodegroup currently in the nodegroup store.  These may be selected off a drop-down list.  The editor section will look like this:
 
-![](https://github.com/ge-semtk/semtk/blob/master/documentationFiles/reports-spec-table.JPG)
+![](https://github.com/ge-semtk/semtk/blob/master/documentationFiles/reports-editor-table.JPG)
 
 This section will run the nodegroup in SELECT DISTINCT mode and display the resulting table.
 
@@ -106,7 +106,7 @@ Running this section on <b>demoNodegroup</b> on the <b>demoConn</b> demo provide
 
 ## Section Plot
 
-A section including a <b>Plot</b> adds a <b>plotname</b> property which should specify the name of a plot associated with a nodegroup.  (See the [Plotting page](https://github.com/ge-semtk/semtk/wiki/Plotting)
+A section including a <b>Plot</b> adds a <b>plotname</b> property which should specify the name of a plot associated with a nodegroup.  See the [Plotting page](https://github.com/ge-semtk/semtk/wiki/Plotting) 
 
 Running this section on <b>demoNodegroup</b> with plotname of <b>Demo Plot - Bar</b> on the <b>demoConn</b> demo provides this section in the report:
 
@@ -148,4 +148,4 @@ Its parameters are simply:
 
 running this section on <b>demoNodegroup</b> with <b>success_rows=0</b> on the <b>demoConn</b> demo provides this section in the report:
 
-![](https://github.com/ge-semtk/semtk/blob/master/documentationFiles/reports-output-table_test_row_count.JPG)
+![](https://github.com/ge-semtk/semtk/blob/master/documentationFiles/reports-output-table-test-row-count.JPG)
