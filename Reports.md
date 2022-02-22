@@ -6,6 +6,14 @@ Reports allow a set of nodegroups and other functions to be run against a datase
 * [Buttons](#Button-Bar-Functions)
 * [Drag and Run](#Drag-and-Run)
 * [Edit Report Spec](#Edit-Report-Spec)
+    * [Section: Cardinality](##Section-Cardinality)
+    * [Section: Class Count](##Section-Class-Count)
+    * [Section Table](##Section-Table)
+    * [Section Graph](##Section-Graph)
+    * [Section Plot](##Section-Plot)
+    * [Section Count](##Section-Count)
+    * [Section table_test_row_count](##Section-table_test_row_count)
+* [](#Run-and-Save)
 ***
 
 # Overview
@@ -60,7 +68,7 @@ Attributes of each section can be turned on and off using the <b>properties</b> 
 
 Section types and their parameters are described below.
 
-## Section: Cardinality
+## Section Cardinality
 
 A section including a <b>Special</b> property can have it's <b>id</b> set to <b>cardinality</b>.  The editor section will look like this:
 
@@ -74,7 +82,7 @@ Running the cardinality report section on the <b>demoConn</b> demo provides this
 
 These reports show that class <b>Layer</b> has a property <b>creator</b> which is modelled as <b>a single value</b>.  However the data has many examples of Layer objects which have an actual cardinality of 0.
 
-## Section: Class Count
+## Section Class Count
 
 A section including a <b>Special</b> property can have it's <b>id</b> set to <b>class count</b>.  
 
@@ -149,3 +157,15 @@ Its parameters are simply:
 running this section on <b>demoNodegroup</b> with <b>success_rows=0</b> on the <b>demoConn</b> demo provides this section in the report:
 
 ![](https://github.com/ge-semtk/semtk/blob/master/documentationFiles/reports-output-table-test-row-count.JPG)
+
+# Run-and-Save
+
+In summary, to run the report and get all the output sections shown above, use the <b>Run</b> button in the top section of the report tab.  The results will show up in the bottom section of the page.  Results are interactive:
+* tables can be filtered and the view changed
+* construct graphs can be manipulated
+* plots often have mouse-overs
+* etc.
+
+Using the <b>Download</b> button at the top of the report output will save HTML resulting a less-interactive version of the report.
+
+The report specification JSON can be downloaded or saved to the store using the button bar at the top of the page.
