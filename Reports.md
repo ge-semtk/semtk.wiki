@@ -148,7 +148,7 @@ Since there are three violations in our demo data, running this section on <b>de
 
 ## Section table_test_row_count
 
-Since the count section with ranges is very flexible, it can be verbose.  So a simple <b>table_test_row_count> section type performs the very common task of running a count query and printing the table if the count doesn't match the expected value.
+Since the count section with ranges is very flexible, it can be verbose.  So a simple <b>table_test_row_count</b> section type performs the very common task of running a count query and printing the table if the count doesn't match the expected value.
 
 Its parameters are simply:
 * nodegroup - the nodegroup to run
