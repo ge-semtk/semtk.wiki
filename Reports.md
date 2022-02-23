@@ -133,9 +133,9 @@ Running this section on <b>demoNodegroup</b> on the <b>demoConn</b> demo provide
 Count sections are highly configurable through the use of ranges and sub-sections.
 
 Each range contains
+* a list of conditions <b>gte</b> or <b>lte</b> (greater than or equal, and less than or equal) - the first range in a count section whose gte and/or lte conditions all match will be printed in the report.  Previous non-matching and subsequent ranges will not be printed.
 * a <b>format</b> property with a sentence to be printed if this range matches.  {0} will be replaced by the count.
 * a <b>status</b> property of "success" or "failure" indicating which icon should be displayed
-* a list of ranges <b>gte</b> or </b>lte</b> (greater than or equal and less than or equal) - the first range in a count section whos gte and/or lte conditions all match will be printed in the report.  Previous non-matching and subsequent ranges will not be printed.
 * optional sub-sections which will be printed if this range matches. 
 
 This example runs a new version of the demoNodegroup that only prints temperatures over 200.  The image below shows the "Found none" range collaped, but the details of the failure case shown.  This failure range prints the format message with a failure icon if the result is gte 1.  It then prints a subsection where a table of the violating rows is printed.
