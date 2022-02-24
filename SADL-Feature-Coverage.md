@@ -10,10 +10,13 @@ In typical use, ontology files are uploaded as owl to the model graph(s) and dat
 
 ## Restrictions
 
+### Cardinality
 SemTK supports **cardinality restrictions** via the [reports](https://github.com/ge-semtk/semtk/wiki/Reports) mechanism.   Cardinality restrictions can be checked at any time by running a report containing a cardinality checker, documented [here](https://github.com/ge-semtk/semtk/wiki/Reports#section-cardinality).   Cardinality is not relevant to queries, and is not enforced during ingestion.  [Cardinality.sadl](https://github.com/ge-semtk/semtk/blob/master/sparqlGraphLibrary/src/test/resources/Cardinality.sadl) demonstrates the SADL statements supported and tested by SemTK.
 
+### Range
 **Range restrictions** and complex ranges are enforced at all stages of SemTK querying and ingestion.  [RangeTest.sadl](https://github.com/ge-semtk/semtk/blob/master/sparqlGraphLibrary/src/test/resources/RangeTest.sadl) demonstrates the SADL statements supported and tested by SemTK.  
 
+### Datatype
 **Datatype restrictions**  are enforced at all stages of SemTK querying and ingestion.  [datatypetest.sadl](https://github.com/ge-semtk/semtk/blob/master/sparqlGraphLibrary/src/test/resources/datatypetest.sadl) demonstrates the SADL statements supported and tested by SemTK.
 
 ## Known Limitations
