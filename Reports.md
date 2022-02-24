@@ -6,7 +6,7 @@ Reports allow a set of nodegroups and other functions to be run against a datase
 * [Buttons](#Button-Bar-Functions)
 * [Drag and Run](#Drag-and-Run)
 * [Edit Report Spec](#Edit-Report-Spec)
-    * [Section: Cardinality](##Section-Cardinality)
+    * [Section: Cardinality](##section-sardinality)
     * [Section: Class Count](##Section-Class-Count)
     * [Section Table](##Section-Table)
     * [Section Graph](##Section-Graph)
