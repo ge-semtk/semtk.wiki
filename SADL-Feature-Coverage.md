@@ -9,6 +9,13 @@ In typical use, ontology files are uploaded as owl to the model graph(s) and dat
 * OWL files created by SADL which contain a mix of ontology and instance data may be uploaded to any graph (Note SemTK will not find ontology triples which are not in a model graph)
 
 ## Restrictions
+Overview of how restrictions are handled by SemTK:
+
+|                    | query | ingestion | report |
+|--------------------|-------|-----------|--------|
+| <b>cardinality</b> |       |           | x      |
+| <b>range</b>       | x     | x         |        |
+| <b>datatype</b>    | x     | x         |        |
 
 ### Cardinality
 SemTK supports **cardinality restrictions** via the [reports](https://github.com/ge-semtk/semtk/wiki/Reports) mechanism.   Cardinality restrictions can be checked at any time by running a report containing a cardinality checker, documented [here](https://github.com/ge-semtk/semtk/wiki/Reports#section-cardinality).   Cardinality is not relevant to queries, and is not enforced during ingestion.  [Cardinality.sadl](https://github.com/ge-semtk/semtk/blob/master/sparqlGraphLibrary/src/test/resources/Cardinality.sadl) demonstrates the SADL statements supported and tested by SemTK.
