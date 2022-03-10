@@ -153,6 +153,7 @@ Since the count section with ranges is very flexible, it can be verbose.  So a s
 Its parameters are simply:
 * nodegroup - the nodegroup to run
 * success_rows - the expected number of rows for "success"
+* success_rows_op - optional operator (defaults to "==") used to compare actual rows found to the success_rows field to achieve success
 
 running this section on <b>demoNodegroup</b> with <b>success_rows=0</b> on the <b>demoConn</b> demo provides this section in the report:
 
