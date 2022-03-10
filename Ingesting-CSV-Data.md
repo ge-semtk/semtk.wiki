@@ -155,12 +155,21 @@ Under the hood, a lookup is performed with the following process:
 
 After a successful lookup, the URI which was found is used when the row of data is ingested.
 
-## Creating unique URI's when identifier appears multiple times
-Ingestion performs a pre-ingestion pass to look for URI's that were not found and need to be created.   So if a URI is looked up from the same mapping in multiple rows of data that have the same values in all of the lookup fields, they will all end up referring to a single new URI.
+## Important notes on URI lookup
+
+All URI lookup is performed during the first pre-ingestion validation pass through the data.  If a URI is looked up from the same mapping in multiple rows of data that have the same values in all of the lookup fields, they will all end up referring to a single new URI.
 
 This will also work if the lookup logic is identical even if it is a different mapping within the nodegroup (i.e. two nodes have the same class and use the same lookup logic).
 
-However **unexpected behavior may occur** if different nodes with the same class are looked up in different columns using different lookup logic.  Even if the logic should result in the same URI, there is no way this can be calculated at ingestion time.  **This will result in multiple URI being created** even if "Create if Missing" is used in both ingestion columns.  In these situations, two-step ingestion is recommended.  First ingest all the objects using "Create if missing."  Then ingest the relationships using "Error if missing."
+### Avoiding unexpected duplicates
+```
+Unexpected behavior may occur if different nodes with the same class are looked up in different columns using different lookup logic.  
+Even if the logic should result in the same URI, there is no way this can be calculated at ingestion time.  
+This will result in multiple URI being created even if "Create if Missing" is used in both ingestion columns.  
+In these situations, two-step ingestion is recommended.  
+First ingest all the objects using "Create if missing."  
+Then ingest the relationships using "Error if missing."
+```
 
 ## Mapping Properties
 Non-bolded rows are properties. 
