@@ -125,4 +125,7 @@ During ingestion, Semtk creates literals following RDF1.1.
 * **boolean** values are unquoted: **true** or **false** 
 * **dates and times** are quoted and typed: **"2012-02-02T02:00:00"^^XMLSchema:dateTime**
 
-These forms should be used in FILTER statements.
+These forms above should be also used in FILTER statements, but fully qualified strings will also match:
+* **string**, e.g. **"example"^^<http://www.w3.org/2001/XMLSchema#string>**
+* **numbers**, e.g. **"42"^^<http://www.w3.org/2001/XMLSchema#integer>**
+* **booleans**, e.g. **"false"^^<http://www.w3.org/2001/XMLSchema#boolean>**
