@@ -157,18 +157,17 @@ After a successful lookup, the URI which was found is used when the row of data 
 
 ## Important notes on URI lookup
 
-All URI lookup is performed during the first pre-ingestion validation pass through the data.  If a URI is looked up from the same mapping in multiple rows of data that have the same values in all of the lookup fields, they will all end up referring to a single new URI.
+All URI lookup is performed during the first pre-ingestion validation pass through the data.  This pass handles:
+* checking the existence of URIs
+* throwing error-if-missing, or error-if-exists
+* creating new URIs on create-if-missing
 
-This will also work if the lookup logic is identical even if it is a different mapping within the nodegroup (i.e. two nodes have the same class and use the same lookup logic).
+If a URI is looked up from the **same mapping in multiple rows** of data that have the same values in all of the lookup fields, they will all end up referring to a single new URI.
 
-### Avoiding unexpected duplicates
+Likewise, if the ingestion template contains two nodes with the same class, and each looks up the URI using the same logic, then lookups from the **same mapping in different columns** the URI will still be matched or created as a single URI.
+
 ```
-Unexpected behavior may occur if different nodes with the same class are looked up in different columns using different lookup logic.  
-Even if the logic should result in the same URI, there is no way this can be calculated at ingestion time.  
-This will result in multiple URI being created even if "Create if Missing" is used in both ingestion columns.  
-In these situations, two-step ingestion is recommended.  
-First ingest all the objects using "Create if missing."  
-Then ingest the relationships using "Error if missing."
+If the nodegroup contains multiple lookups of the same class using different criteria, and if more than one are "createIfMissing" then an error will be thrown to prevent incorrect duplicates from being created.   If you see this error, split your ingestion into multiple templates an multiple steps.
 ```
 
 ## Mapping Properties
