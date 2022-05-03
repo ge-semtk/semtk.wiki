@@ -21,7 +21,7 @@ str1,str2
 backslash-n-follows\nrest2 double-backslash-n-follows\\nrest3"
 tab	tab,back-t\tback-t
 ```
-After using the excel-CSV rules to read a string, SemTK performs these additional escaping rules:
+After using the excel-CSV rules to read a string, SemTK performs these additional escaping rules in order to satisfy the [W3C String Literal Spec](https://www.w3.org/TR/n-triples/#grammar-production-STRING_LITERAL_QUOTE)
 * single and double-quotes, line feeds and carriage returns are escaped
 * any backslash is escaped UNLESS it is a \u0000 or \U00000000 unicode escape sequence
 
