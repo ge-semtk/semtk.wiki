@@ -23,11 +23,19 @@ tab	tab,back-t\tback-t
 ```
 After using the excel-CSV rules to read a string, SemTK performs these additional escaping rules in order to satisfy the [W3C String Literal Spec](https://www.w3.org/TR/n-triples/#grammar-production-STRING_LITERAL_QUOTE)
 * single and double-quotes, line feeds and carriage returns are escaped
-* any backslash is escaped UNLESS it is a \u0000 or \U00000000 unicode escape sequence
+* any backslash is escaped UNLESS it is a **\u0000** or **\U00000000** style unicode escape sequence
 
 Querying strings back through SemTK will then produce a string CSV that is equivalent to the one ingested.
 
 Unicode sequences, however, are typically converted by the triplestore into the actual character.   So ingesting **"\u0048\u0065\u006c\u006c\u006f World"** and querying it back out would produce **"Hello World"**.
+
+```
+Note that non-ASCII characters and invalid unicode escape sequences in your input files 
+may cause ingestion failures and/or strings that appear to print identically 
+even though they are not equal.
+
+Ingestion transforms or custom tools may be needed to clean up input files.
+```
 
 Example strings used for Junit testing can be found in [testStrings.csv](https://github.com/ge-semtk/semtk/blob/master/sparqlGraphLibrary/src/test/resources/testStrings.csv)
 and [loadTestDuraBatteryExcelDescData.csv](https://github.com/ge-semtk/semtk/blob/master/sparqlGraphLibrary/src/test/resources/loadTestDuraBatteryExcelDescData.csv)
