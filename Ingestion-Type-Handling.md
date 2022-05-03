@@ -8,7 +8,7 @@ Data conversion is focused on URIs and [W3C xsd primitive data types](https://ww
 
 ## Strings
 
-Strings are handled in conformance with [CSV spec](https://en.wikipedia.org/wiki/Comma-separated_values) with an attempt to handle newlines in strings in a way compatible with Excel.  (Excel has been observed to handle embedded newlines in a hard-to-specify way when CRLF characters are not as it expects.)
+Strings are handled in conformance with [CSV spec](https://en.wikipedia.org/wiki/Comma-separated_values) with an attempt to handle newlines in strings in a way compatible with Excel.  (Excel has been observed to handle embedded newlines in a hard-to-specify way when CRLF characters are not as it expects.  Likewise for "" sequences that are not inside a double-quoted cell.)
 
 Below is a sample CSV which demonstrates many basic principles of escaping strings in CSV:
 * line 1 is the column headers
@@ -21,9 +21,16 @@ str1,str2
 backslash-n-follows\nrest2 double-backslash-n-follows\\nrest3"
 tab	tab,back-t\tback-t
 ```
-Inside the triplestore, additional backslashes are added to differentiate between special characters and their escape sequences.   Querying them back through SemTK will produce a CSV that is equivalent to the one ingested.
+After using the excel-CSV rules to read a string, SemTK performs these additional escaping rules:
+* single and double-quotes, line feeds and carriage returns are escaped
+* any backslash is escaped UNLESS it is a \u0000 or \U00000000 unicode escape sequence
+
+Querying strings back through SemTK will then produce a string CSV that is equivalent to the one ingested.
+
+Unicode sequences, however, are typically converted by the triplestore into the actual character.   So ingesting **"\u0048\u0065\u006c\u006c\u006f World"** and querying it back out would produce **"Hello World"**.
 
 Example strings used for Junit testing can be found in [testStrings.csv](https://github.com/ge-semtk/semtk/blob/master/sparqlGraphLibrary/src/test/resources/testStrings.csv)
+and [loadTestDuraBatteryExcelDescData.csv](https://github.com/ge-semtk/semtk/blob/master/sparqlGraphLibrary/src/test/resources/loadTestDuraBatteryExcelDescData.csv)
 
 ## URIs
 
