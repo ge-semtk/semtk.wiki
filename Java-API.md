@@ -35,6 +35,7 @@ SemTK also includes some utility functions that can be run as standalone applica
 The standalone executables jar (referred to as `STANDALONE_EXECUTABLES_JAR` below) may be found:
 * as a [GitHub Release](https://github.com/ge-semtk/semtk/releases) artifact (e.g. `semtk-opensource-v2.3.0-20201202-standaloneExecutables.jar`), or
 * in any built distribution of SemTK, as `standaloneExecutables/target/standaloneExecutables-jar-with-dependencies.jar`
+* download the latest `standaloneExecutables-*-jar-with-dependencies.jar` from [sonatype]( https://oss.sonatype.org/content/repositories/snapshots/com/ge/research/semtk/standaloneExecutables/2.4.0-SNAPSHOT)
 
 Below are some of the available standalone executable features:
 
