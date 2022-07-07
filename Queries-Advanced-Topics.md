@@ -1,6 +1,6 @@
 ***
 #### On this page
-* [Optionals](#Optionals-Thinking-SemanticWeb-Instead-of-Relational)
+* [Optionals](#Optionals-AKA-Thinking-SemanticWeb-Instead-of-Relational)
 * [SubClasses and SubProperties](#SubClasses-and-SubProperties)
 * [Unions](#Unions)
 * [Construct Queries](#Construct-Queries)
@@ -9,7 +9,7 @@
 * [Optimizations Internal](#Optimizations-Internal)
 
 ***
-# Optionals: Thinking Semantic Web Instead of Relational
+# Optionals AKA Thinking Semantic Web Instead of Relational
 
 ## Beware the Union Minus
 ![](https://github.com/ge-semtk/semtk/blob/master/documentationFiles/RequirementsWOPassTestUnionMinus.PNG)
