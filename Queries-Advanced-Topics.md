@@ -1,6 +1,7 @@
 ***
 #### On this page
-* [Optionals](#Optionals-AKA-Thinking-Semantic-Web-Instead-of-Relational)
+* [OPTIONAL for Partial Results](#OPTIONAL-for-Partial-Results)
+    * [MINUS for Negative Results](#MINUS-for-Negative-s)
     * [Beware the Union Minus](#Beware-the-Union-Minus)
 * [SubClasses and SubProperties](#SubClasses-and-SubProperties)
 * [Unions](#Unions)
@@ -10,11 +11,30 @@
 * [Optimizations Internal](#Optimizations-Internal)
 
 ***
-# Optionals AKA Thinking Semantic Web Instead of Relational
+# OPTIONAL for Partial Results
 
-![](https://github.com/ge-semtk/semtk/blob/master/documentationFiles/RequirementsWOPassTestUnionHalf.PNG)
+One of the biggest ways that a SPARQL semantic web query differs from a relational query is the way that it handles the relational **null** using an **OPTIONAL** clause.  Semantic web queries are graph patterns, and only data which completely matches the pattern is returned.   To return partial results, the **OPTIONAL** clause must be used.   Consider this example where we want "REQUIREMENTs and their TESTs, TEST_RESULTs, and TEST_STATUS":
 
-![](https://github.com/ge-semtk/semtk/blob/master/documentationFiles/RequirementsWOPassTestUnionFull.PNG)
+![](https://github.com/ge-semtk/semtk/blob/master/documentationFiles/RequirementsWOPassTestHalf.PNG)
+
+Note that without the **OPTIONAL** clauses, only REQUIREMENTs which have a TEST, TEST_RESULT, and TEST_STATUS would be returned.   But with the **OPTIONAL** clauses, all REQUIREMENTS which have an identifier will be returned.  Their TEST, TEST_RESULT, and TEST_STATUS  will be shown if they exist.
+
+Further note the use of "reverse optional", displayed as ``` } optional verifies``` in SPARQLgraph, and highlighted here in yellow.   The reverse is used because we want the Requirement to be returned every time and the rest of the graph is optional.  Since the **verifies** relationship is pointing towards Requirement, the optional needs to be reversed so that it takes effect in the direction opposite that of the relationship.  This technique is repeated for the **confirms** relationship but not for the **result**relationship, which already points in the desired direction.
+
+## MINUS for Negative Results
+
+Now consider the example where we want the partial results described above, but only for REQUIREMENTs which do not have a test status of passed.  This can be accomplished with a **MINUS** clause which describes the graph patterns which we **DO NOT want to match**.
+
+In the example below, a single **MINUS** clause is used to describe REQUIREMENTs which have TEST, TEST_RESULT, and TEST_STATUS.  Hidden inside the TEST_STATUS dialog is the requirement that it equals "Passed", shown here:
+
+![](https://github.com/ge-semtk/semtk/blob/master/documentationFiles/RequirementsWOPassTestDialog.PNG)
+
+As described above in the OPTIONAL section, **reverse MINUS** is used since the verifies property points in the opposite direction that we would like the MINUS clause to work.
+
+![](https://github.com/ge-semtk/semtk/blob/master/documentationFiles/RequirementsWOPassTestFull.PNG)
+
+The results will be the partial results described above in the Optionals section, but limited to those REQUIREMENTS which do not have a TEST, TEST_RESULT, and TEST_STATUS of "Passed".  Only non-passing examples are returned.
+
 
 ## Beware the Union Minus
 It may feel intuitive to write the query as a tree of unions ( see [Unions](#Unions) ) with **MINUS** clauses.
