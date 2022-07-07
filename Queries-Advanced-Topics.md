@@ -12,6 +12,10 @@
 ***
 # Optionals AKA Thinking Semantic Web Instead of Relational
 
+![](https://github.com/ge-semtk/semtk/blob/master/documentationFiles/RequirementsWOPassTestUnionHalf.PNG)
+
+![](https://github.com/ge-semtk/semtk/blob/master/documentationFiles/RequirementsWOPassTestUnionFull.PNG)
+
 ## Beware the Union Minus
 It may feel intuitive to write the query as a tree of unions ( see [Unions](#Unions) ) with **MINUS** clauses.
 However, the [WC3 Variable Scoping rules](https://www.w3.org/TR/sparql11-query/#variableScope) and [WC3 Scope of filters](https://www.w3.org/TR/sparql11-query/#scopeFilters) describe how variables and filters inside the UNION **{}** are not scoped in a manner that would make this seemingly intuitive query return any results.
