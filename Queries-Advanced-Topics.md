@@ -6,7 +6,7 @@
 * [Recursive Subtree Query](#Recursive-Subtree-Query)
 * [Delete Queries](#Delete-Queries)
 * [Optimizations Internal](#Optimizations-Internal)
-* [Circular Graphs](#Circular-Graphs)
+
 ***
 
 # SubClasses and SubProperties
@@ -351,22 +351,3 @@ This is a very common query clause since a node in a nodegroup typically matches
 * **Blazegraph** peforms best with _rdfs:subclassOf*_
 * other triple stores are more performant with a list of classes in a _VALUES_ clause
 
-## Virtuoso RDF1.1 compatibility
-
-For compatibility purposes, virtuoso VALUES clauses will contain one typed and one untyped version of each value in the _VALUES_ clause for string and numeric constants.
-
-# Circular Graphs
-
-In some situations it is meaningful to create queries that have multiple connections to the same node.  In instances where this would create circularity in the nodegroup, SPARQLgraph is not currently able to show this graphically.   A work-around is available.
-
-Consider the case data has been incorrectly ingested such that a dog's puppy and it's parent are the same.   A query to find this bad data would logically seem to be two nodes where **?Dog_Parent** hasPuppy **?Dog_Child** and the **?Dog_Child** hasPuppy **?Dog_Parent**, forming a circle which will not execute properly.
-
-Instead build a three-node query, and set **?Dog_Child** equal to **?Dog_Parent** behind the scenes.   Starting with this nodegroup:
-
-![](https://github.com/ge-semtk/semtk/blob/master/documentationFiles/CircularDogQueryNodegroup.JPG)
-
-click on the **?Dog_Child** to get a dialog, and set **?Dog_Child** equal to **?Dog_Parent** like this:
-
-![](https://github.com/ge-semtk/semtk/blob/master/documentationFiles/CircularDogQueryDialog.JPG)
-
-The resulting query will now find instances where a dog (incorrectly) has the same child and parent.
