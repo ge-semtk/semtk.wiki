@@ -1,6 +1,6 @@
 ***
 #### On this page
-* [Optionals](#Optionals:-Thinking-SemanticWeb-Instead-of-Relational)
+* [Optionals](#Optionals-Thinking-SemanticWeb-Instead-of-Relational)
 * [SubClasses and SubProperties](#SubClasses-and-SubProperties)
 * [Unions](#Unions)
 * [Construct Queries](#Construct-Queries)
