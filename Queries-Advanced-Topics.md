@@ -332,9 +332,16 @@ Start with a construct query that has three **Cat** nodes connected by the **has
 * a generic parent  ?Cat_Parent
 * a generic child   ?Cat_child
 
+Building this query will involve some subtleties, but the final version will have a meaning that might be described in English as **"For all Cats who are kitty descendents of that Cat 'grannymom', Construct the cat and optionally any kittens."**
+
 ![](https://github.com/ge-semtk/semtk/blob/master/documentationFiles/QueryCatTree1.JPG)
 
-The target Cat node should be set up such that it is not constructed, and that the **name** matches "grannymom".   This is accomplished by selecting the ?Cat field and unclicking the "construct" field in the dialog:
+```
+Why do I see the error: Qualifier unsupported in CONSTRUCT clause: hasKitties*
+```
+If you build this nodegroup in a certain order (before completing the step below), you will experience the error message above.  This reflects a subtlety in CONSTRUCT queries.  SemTK and SPARQL do not want to create a link in your results that looks like "hasKitties" but actually reflects "hasKitties->hasKitties->hasKitties" (or any instance of hasKitties*) in the triplestore data.   To avoid this misleading result data, SemTK will not construct a link containing a qualifier.  By turning off CONSTRUCT in the parent node--as described next--the top node and link to it become constraints, and are not constructed.
+
+Next set up the target Cat node such that it is not constructed, and that the **name** matches "grannymom".   This is accomplished by selecting the ?Cat field and unclicking the "construct" field in the dialog:
 
 ![](https://github.com/ge-semtk/semtk/blob/master/documentationFiles/QueryCatTreeDialog1.JPG)
 
