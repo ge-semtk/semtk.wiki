@@ -166,9 +166,9 @@ If a URI is looked up from the **same mapping in multiple rows** of data that ha
 
 Likewise, if the ingestion template contains two nodes with the same class, and each looks up the URI using the same logic, then lookups from the **same mapping in different columns** the URI will still be matched or created as a single URI.
 
-```
-If the nodegroup contains multiple lookups of the same class using different criteria, and if more than one are "createIfMissing" then an error will be thrown to prevent incorrect duplicates from being created.   If you see this error, split your ingestion into multiple templates an multiple steps.
-```
+```Warning: 'create if missing' in multiple columns with URI lookup using different criteria```
+
+If the same class is looked up in mode 'create if missing' from different columns using different criteria, **an ingestion warning is generated**.   In this situation, SemTK can not guarantee that it will not incorrectly create a duplicate (which should have matched both lookup criteria).   You may choose to carefully review the ingestion template and continue.   When in doubt, it is safer to split your ingestion process into two steps such that this condition does not occur.
 
 ## Mapping Properties
 Non-bolded rows are properties. 
