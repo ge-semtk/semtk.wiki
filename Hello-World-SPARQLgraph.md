@@ -4,6 +4,15 @@ This page contains a tutorial that takes you through many of the main features o
 Start by opening the SPARQLgraph demo site in a new tab:
 [semtk.research.ge.com](http://semtk.research.ge.com/sparqlGraph/main-oss/sparqlGraph.html)
 
+### SPARQLgraph URL parameters
+SPARQLgraph accepts these URL parameters:
+* **conn** - the JSON rendering of a connection string to load or override in the nodegroup
+* **nodegroupId** - the name of a nodegroup to load and, by default, execute the query
+* **runFlag** - if False, then do not run nodegroupId
+* **constraints** - the JSON rendering of runtime constraints which match the nodegroup
+
+The [semtk-python3](https://github.com/ge-semtk/semtk-python3) project provides a **get_sparqlgraph_url()** function which will build URLs with the JSON parameters properly formed.
+
 ## Connect to demo virtuoso triple-store
 The SPARQLgraph demo site includes a running instance of [Virtuoso](http://virtuoso.openlinksw.com/)
 
