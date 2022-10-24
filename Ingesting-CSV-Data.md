@@ -172,7 +172,24 @@ If the same class is looked up in mode 'create if missing' from different column
 
 ## Mapping Sub-types
 
+If a class has sub-classes, the ingestion template will show a __type_ row, as seen for Battery here:
 ![](https://github.com/ge-semtk/semtk/raw/master/documentationFiles/Sparqlgraph%20battery%20subtype.JPG)
+
+This row may be mapped such that it's value is a subType* of the class (in this case, of Battery).  The value may be short-hand (e.g. "DuraBattery") if that resolves to a unique class.  It may also be the full value (e.g. "http://kdl.ge.com/durabattery#DuraBattery").  The instance created by the given row of ingestion data will have the specified subtype instead of the superclass in the nodegroup.
+
+If used for a **URI Lookup**, the default behavior is to lookup and match an item of this subclass (including subclasses of this subclass!).  If the value of the mapping ends in an exclamation point, the lookup will only match the exact subtype specified.  
+
+Example csv might look like this:
+```
+sub-type, id
+Battery!,MyBatteryId
+```
+
+The exclamation point has no effect on an instance that is created; it is only used during lookup to specify an exact match.
+
+Other behaviors:
+* an empty subtype mapping, or mapping data will have no effect
+* otherwise error will be generated if a subtype mapping does not map to a valid subType* of the given nodegroup node
 
 ## Mapping Properties
 Non-bolded rows are properties. 
