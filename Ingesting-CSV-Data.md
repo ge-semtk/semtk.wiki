@@ -170,6 +170,10 @@ Likewise, if the ingestion template contains two nodes with the same class, and 
 
 If the same class is looked up in mode 'create if missing' from different columns using different criteria, **an ingestion warning is generated**.   In this situation, SemTK can not guarantee that it will not incorrectly create a duplicate (which should have matched both lookup criteria).   You may choose to carefully review the ingestion template and continue.   When in doubt, it is safer to split your ingestion process into two steps such that this condition does not occur.
 
+## Mapping Sub-types
+
+![](https://github.com/ge-semtk/semtk/raw/master/documentationFiles/SPARQLgraph%20durabattery%subtype.jpg)
+
 ## Mapping Properties
 Non-bolded rows are properties. 
 * if the mapping line is blank, the no value will be ingested for the property for any record
