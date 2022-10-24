@@ -172,7 +172,7 @@ If the same class is looked up in mode 'create if missing' from different column
 
 ## Mapping Sub-types
 
-![](https://github.com/ge-semtk/semtk/raw/master/documentationFiles/SPARQLgraph%20durabattery%subtype.jpg)
+![](https://github.com/ge-semtk/semtk/raw/master/documentationFiles/Sparqlgraph%20battery%20subtype.JPG)
 
 ## Mapping Properties
 Non-bolded rows are properties. 
