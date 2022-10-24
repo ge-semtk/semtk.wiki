@@ -189,7 +189,7 @@ The exclamation point has no effect on an instance that is created; it is only u
 
 Other behaviors:
 * an empty subtype mapping, or mapping data will have no effect
-* otherwise error will be generated if a subtype mapping does not map to a valid subType* of the given nodegroup node
+* otherwise, an error will be generated if a subtype mapping does not map to a valid subType* of the given nodegroup node
 
 ## Mapping Properties
 Non-bolded rows are properties. 
