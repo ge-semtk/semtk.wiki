@@ -42,7 +42,7 @@ curl -X POST protocol://host:12058/nodeGroupExecution/dispatchSelectById \
 ```
 The above assumes that Nodegroup ID "MyNodegroup" is already stored in SemTK, and uses the default sparqlConnection stored with that nodegroup.  See [here](#common-rest-parameters) to override the sparqlConnection (recommended), limit the number of results, or provide runtime constraints to the query.
 
-A successful response will return a JobId, which should be used [as follows](#completing-asynchronous-jobs-given-a-jobid) to wait for and retrieve results.
+A successful response will return a JobId, which should be used [as follows](#wait-for-job-to-complete) to wait for and retrieve results.
 
 ```
 {
@@ -125,25 +125,22 @@ POST: host:12058/nodeGroupExecution/ingestFromCsvStringsByIdAsync
  "sparqlConnection":"{  \"name\":\"My_conn\",  \"domain\":\"\",  \"enableOwlImports\":true,  \"model\":[{    \"type\":\"neptune\",    \"url\":\"http://blast-cluster.cluster-ceg7ggop9fho.us-east-1.neptune.amazonaws.com:8182/\",    \"graph\":\"http://blast-test/model\"  }],  \"data\":[{    \"type\":\"neptune\",    \"url\":\"http://blast-cluster.cluster-ceg7ggop9fho.us-east-1.neptune.amazonaws.com:8182/\",    \"graph\":\"http://blast-test/data\"  }] }"  
 }
 ```
-
-All ingestion endpoints generate a jobId which should be handled as described in [Wait for job to complete](Wait-for-job-to-complete)
-A successful execution will generate a jobId which should be handled as specifiec in the section [completing asynchronous jobs](https://github.com/ge-semtk/semtk/wiki/REST-cookbook#completing-asynchronous-jobs-given-a-jobid)
+I
 
 ```
 {
   "message":"operations succeeded.",
   "status":"success",
+  "warnings": ["first warning", "second warning"],
   "simpleresults":{
     "JobId":"job-8c2bd241-6633-4866-b525-2e91cb9a4800"
   }
 }
 ```
 
-However, the **results are opposite**: a statusMessage is generated upon success, and a table upon failure.
-* If **/jobStatus** returns "Failure", a table of detailed error messages can be retrieved through **/getResultsTable** 
-* If **/jobStatus** returns "Success" then a message may be retrieved via **/jobStatusMessage**.
+The **warnings** field may exist if there are warnings such as missing or extra columns.  These warnings are for informational purposes only.
 
-Both described in [get the data](https://github.com/ge-semtk/semtk/wiki/REST-cookbook#get-the-data).   The resulting table should be treated as an error message.
+The **jobId** should be used as described in [wait for job to complete](#wait-for-job-to-complete)
 
 ## Get nodegroup information
 ```
@@ -268,8 +265,9 @@ When interpreting this response, note that **status** and **message** refer to t
 
 ## Retrieve results table
 
-For queries, when **/waitForPercentOrMsec** returns a **simpleresults.status** of "Success", data can be retrieved via nodegroup execution service's **/getResultsTable**, or the results service **/getTableResultsJson**.  Failures are found in **simpleresults.statusMessage**.
-For ingestion, a table explanation is retrieved when the ingestion fails and **simpleresults.statusMessage** for success.
+For _queries_, when **/waitForPercentOrMsec** returns a **simpleresults.status** of "Success", data can be retrieved via nodegroup execution service's **/getResultsTable**, or the results service **/getTableResultsJson**.  Failures are found in **simpleresults.statusMessage**.
+
+For _ingestion_, a table explanation is retrieved when the ingestion fails and **simpleresults.statusMessage** for success.
 
 ```
 curl -X POST protocol://host:12058/nodeGroupExecution/getResultsTable \
