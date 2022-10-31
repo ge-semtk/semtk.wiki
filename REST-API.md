@@ -82,12 +82,12 @@ Success will generate a response just like a select query:
 
 ## Ingest CSV data
 
-Ingesting data is performed using **/ingestFromCsvStringsByIdAsync**.  This endpoint uses **templateId** instead of **nodegroupId**, with a **sparqlConnection** just like the query endpoints.  **csvContent** is a string table of input data, whose column headings must match those specified by the template.
+Ingesting data is performed using **/ingestFromCsvStringsByIdAsync**.  This endpoint uses a **sparqlConnection** just like the query endpoints.  **csvContent** is a string table of input data, whose column headings must match those specified by the template.
 
 ```
 POST: host:12058/nodeGroupExecution/ingestFromCsvStringsByIdAsync
 {  
- "templateId":"ingestTemplateName",  
+ "nodegroupId":"ingestTemplateName",  
  "csvContent":"column1, column2, column3\nvalue 1a, 2, 3.5\nvalue2a,3,42.6\n",
  "sparqlConnection":"{  \"name\":\"My_conn\",  \"domain\":\"\",  \"enableOwlImports\":true,  \"model\":[{    \"type\":\"neptune\",    \"url\":\"http://blast-cluster.cluster-ceg7ggop9fho.us-east-1.neptune.amazonaws.com:8182/\",    \"graph\":\"http://blast-test/model\"  }],  \"data\":[{    \"type\":\"neptune\",    \"url\":\"http://blast-cluster.cluster-ceg7ggop9fho.us-east-1.neptune.amazonaws.com:8182/\",    \"graph\":\"http://blast-test/data\"  }] }"  
 }
