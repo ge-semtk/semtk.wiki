@@ -82,8 +82,41 @@ Success will generate a response just like a select query:
 
 ## Ingest CSV data
 
-Ingesting data is performed using **/ingestFromCsvStringsByIdAsync**.  This endpoint uses a **sparqlConnection** just like the query endpoints.  **csvContent** is a string table of input data, whose column headings must match those specified by the template.
+```
+When ingesting, it is important to avoid the deprecated synchronous endpoints.  These may fail on large ingestions.
+```
 
+Ingestion endpoints are available on the ingestion service and the one-stop-shopping nodeGroupExecution service.  There are variations based on ingestion by nodegroupId, csv strings, and multipart csv files (ingestion service only).
+
+NodeGroupExecution service ingestion endpoints:
+- **nodeGroupeExecution/ingestByCsvStringsByIdAsync** - ingest using a nodegroupId and csv, both as strings
+- **nodeGroupeExecution/ingestByCsvStringsAsync** - ingest using a nodegroup JSON and csv, both as strings
+
+Ingestion service endpoints:
+- **ingestion/fromCsvAsync** - ingest using nodegroup json and csv, both as strings
+- **ingestion/fromCsvFileAsync** - ingest using multi-part files
+
+Check the swagger endpoints to confirm the following parameters on each endpoint.
+
+Nodegroup is specified by one of these parameters:
+- **template** or **jsonRenderedNodeGroup** - nodegroup json
+- **nodegroupId** - nodegroup id from the store
+
+CSV data is specified with one of:
+- **data** or 
+- **csvContent**
+
+Optional but highly recommended connection override is specified with:
+- **connectionOverride** or
+- **sparqlConnection**
+
+Additional parameters are available on most endpoints:
+- **trackFlag** - boolean - use the ingestion tracking features
+- **overrideBaseURI** - string - when generating URI's use this base, e.g. "uri://My/Base"
+- **skipPrecheck** - boolean - skip the precheck step
+- **skipIngest** - boolean - skip the ingestion step
+
+Example of nodeGroupExecution/ingestFromCsvStringsByIdAsync:
 ```
 POST: host:12058/nodeGroupExecution/ingestFromCsvStringsByIdAsync
 {  
@@ -93,6 +126,7 @@ POST: host:12058/nodeGroupExecution/ingestFromCsvStringsByIdAsync
 }
 ```
 
+All ingestion endpoints generate a jobId which should be handled as described in [Wait for job to complete](Wait-for-job-to-complete)
 A successful execution will generate a jobId which should be handled as specifiec in the section [completing asynchronous jobs](https://github.com/ge-semtk/semtk/wiki/REST-cookbook#completing-asynchronous-jobs-given-a-jobid)
 
 ```
@@ -105,7 +139,7 @@ A successful execution will generate a jobId which should be handled as specifie
 }
 ```
 
-However, the **results are opposite**: a message is generated upon success, and a table upon failure.
+However, the **results are opposite**: a statusMessage is generated upon success, and a table upon failure.
 * If **/jobStatus** returns "Failure", a table of detailed error messages can be retrieved through **/getResultsTable** 
 * If **/jobStatus** returns "Success" then a message may be retrieved via **/jobStatusMessage**.
 
@@ -234,8 +268,8 @@ When interpreting this response, note that **status** and **message** refer to t
 
 ## Retrieve results table
 
-For queries, when **/waitForPercentOrMsec** returns a **simpleresults.status** of "Success", data can be retrieved via nodegroup execution service's **/getResultsTable**, or the results service **/getTableResultsJson**.
-For ingestion, a table explanation is retrieved when the ingestion fails.
+For queries, when **/waitForPercentOrMsec** returns a **simpleresults.status** of "Success", data can be retrieved via nodegroup execution service's **/getResultsTable**, or the results service **/getTableResultsJson**.  Failures are found in **simpleresults.statusMessage**.
+For ingestion, a table explanation is retrieved when the ingestion fails and **simpleresults.statusMessage** for success.
 
 ```
 curl -X POST protocol://host:12058/nodeGroupExecution/getResultsTable \
