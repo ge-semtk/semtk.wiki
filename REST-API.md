@@ -194,9 +194,13 @@ The general flow for asynchronous jobs is:
 * wait with **/waitForPercentOrMsec**
 * if succeeded, get table with **/getResultsTable**
 
+REST endpoints are provided on the one-stop-shopping nodegroup execution service (usually port 12058), and also on the status and results services (usually ports 12051 and 12052).   Use the swagger pages to double-check the latest version's parameters.
+
 ## Wait for job to complete
 
 Once a job is successfully launched, track its call with **/waitForPercentOrMsec** which will return when either **maxWaitMsec** passes or the job reaches **percentComplete**.   You want **maxWaitMsec** to be short enough to avoid any timeout at the HTTP layer.  **percentComplete** may simply set to 100, or it can be changed incrementally in order to control a status bar in your app.
+
+The **/waitForPercentOrMsec** endpoint is available on the status service (often port 12051) and the nodegroup execution service (often port 12058).
 
 ```
 curl -X POST protocol://host:12058/nodeGroupExecution/waitForPercentOrMsec \
@@ -219,7 +223,7 @@ Sample response:
 
 If **simpleresults.percentComplete** is less than 100, make repeated calls until it reaches 100.
 
-When interpreting this response, note that **status** and **message** refer to the REST call, while **simpleresults.status** indicates "Success" or "Failure" of the job.  A sample REST failure has **status** of "failure" and a **rationale**, as below.
+When interpreting this response, note that **status** and **message** refer to the REST call, while **simpleresults.status** indicates "Success" or "Failure" of the job, and **simpleresults.statusMessage** will contain an explanation of any failure.  A sample REST failure has **status** of "failure" and a **rationale**, as below.
 ```
 {
   "message": "operations failed.",
@@ -228,9 +232,10 @@ When interpreting this response, note that **status** and **message** refer to t
 }
 ```
 
-## Retrieve results
+## Retrieve results table
 
-If **/waitForPercentOrMsec** returns a **simpleresults.status** of "Success", data can be retrieved via **/getResultsTable**.
+For queries, when **/waitForPercentOrMsec** returns a **simpleresults.status** of "Success", data can be retrieved via nodegroup execution service's **/getResultsTable**, or the results service **/getTableResultsJson**.
+For ingestion, a table explanation is retrieved when the ingestion fails.
 
 ```
 curl -X POST protocol://host:12058/nodeGroupExecution/getResultsTable \
