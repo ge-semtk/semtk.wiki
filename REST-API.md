@@ -125,7 +125,7 @@ POST: host:12058/nodeGroupExecution/ingestFromCsvStringsByIdAsync
  "sparqlConnection":"{  \"name\":\"My_conn\",  \"domain\":\"\",  \"enableOwlImports\":true,  \"model\":[{    \"type\":\"neptune\",    \"url\":\"http://blast-cluster.cluster-ceg7ggop9fho.us-east-1.neptune.amazonaws.com:8182/\",    \"graph\":\"http://blast-test/model\"  }],  \"data\":[{    \"type\":\"neptune\",    \"url\":\"http://blast-cluster.cluster-ceg7ggop9fho.us-east-1.neptune.amazonaws.com:8182/\",    \"graph\":\"http://blast-test/data\"  }] }"  
 }
 ```
-I
+With a sample return:
 
 ```
 {
@@ -141,6 +141,8 @@ I
 The **warnings** field may exist if there are warnings such as missing or extra columns.  These warnings are for informational purposes only.
 
 The **jobId** should be used as described in [wait for job to complete](#wait-for-job-to-complete)
+
+Note that the **status** of **"success"** does not mean that the ingestion has succeeded, only that service was found and the job kicked off successfully.
 
 ## Get nodegroup information
 ```
@@ -254,7 +256,11 @@ Sample response:
 
 If **simpleresults.percentComplete** is less than 100, make repeated calls until it reaches 100.
 
-When interpreting this response, note that **status** and **message** refer to the REST call, while **simpleresults.status** indicates "Success" or "Failure" of the job, and **simpleresults.statusMessage** will contain an explanation of any failure.  A sample REST failure has **status** of "failure" and a **rationale**, as below.
+When interpreting this response, note that **status** and **message** refer to the REST call only.
+
+Look for **simpleresults.status** to indicate "Success" or "Failure" of the job, and **simpleresults.statusMessage** for an explanation of any failure.  
+
+A sample REST failure has **status** of "failure" and a **rationale**, as below.
 ```
 {
   "message": "operations failed.",
