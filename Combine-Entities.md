@@ -12,4 +12,19 @@ An instance of the **SameAs** class can be ingested to declare two other instanc
 
 An application that performs entity resolution may ingest instances of **SameAs** using normal SemTK ingestion tools.   The class may be extended with a subclass containing additional information.  Be aware that this will be deleted during the combining process.   The properties may be extended to sub-properties for clarity.
 
+## SameAs rules and chaining
+
+An error occurs if a **duplicate** is not of a type that is a subclass of the **target** instance's type.
+
+**SameAs** relationships may be chained, but these are considered errors:
+* An object is a **duplicate** to two **targets**
+* A chain of **SameAs** relationships is circular
+* Cardinality violations where a **SameAs** instance does not have exactly **1 target** and **1 duplicate**
+
+# Combine Entities
+
+Combining entities is currently accessed through **[semtk-python3](https://github.com/ge-semtk/semtk-python3).combine_entities_in_conn()** or the REST API for **/nodeGroupExecution/dispatchCombineEntitiesInConn**
+
+
+
 
