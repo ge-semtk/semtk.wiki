@@ -34,6 +34,11 @@ For each **SameAs** the combination process is:
 4. Delete those triples where the subject or object is **duplicate**
 5. Delete any triples containing the **SameAs** instance as the subject
 
+## Before
+![](https://github.com/ge-semtk/semtk/blob/master/documentationFiles/CombineEntities-before.png)
+
+## After
+![](https://github.com/ge-semtk/semtk/blob/master/documentationFiles/CombineEntities-after.png)
 
 
 
