@@ -34,10 +34,27 @@ For each **SameAs** the combination process is:
 4. Delete those triples where the subject or object is **duplicate**
 5. Delete any triples containing the **SameAs** instance as the subject
 
+# Example
+Consider this example of two entities connected by a **SameAs**, and consider that:
+* cardinality of **identifier** is one
+* **SubDD_Req** is a subclass of **REQUIREMENT**
+
+
 ## Before
+
+The **duplicate** version of the instance was created with a base class **REQUIREMENT** and an identifier string that uses different punctuation , abbreviations, etc.
+
 ![](https://github.com/ge-semtk/semtk/blob/master/documentationFiles/CombineEntities-before.png)
 
 ## After
+
+After combining entities, there is a single instance of the **SubDD_Req** subclass:
+* all three **dataInsertedBy** relationships are retained
+* the **wasImpactedBy** relationship is moved to the **target** instance
+* the **duplicate** identifier is removed, as combining it would violate the cardinality of 1
+* the **duplicate** (super)type is remove
+* the **SameAs** instance is removed
+
 ![](https://github.com/ge-semtk/semtk/blob/master/documentationFiles/CombineEntities-after.png)
 
 
