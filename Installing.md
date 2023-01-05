@@ -1,5 +1,5 @@
 
-These are instructions to get the SemTK services and UI up and running.  It presumes Linux, but can run on Windows as well.
+These are instructions to get the SemTK services and UI up and running.  It presumes **Linux**, but can run on **Windows** as well.  An easy way to do this in windows is by running the commands shown on this page inside a bash shell such as _git bash_, which is included in the windows git distribution.
 
 # Prerequisite: Install a triple store
 
