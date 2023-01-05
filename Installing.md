@@ -5,17 +5,16 @@ These are instructions to get the SemTK services and UI up and running.  It pres
 
 Install a triple store such as Virtuoso or Fuseki.
 
-### Install Virtuoso
-
-Virtuoso is available through OpenLink Software.   Installation instructions are at [http://virtuoso.openlinksw.com/howto/](http://virtuoso.openlinksw.com/howto/)
-
-### Or, install Fuseki
-
-The latest distribution is at [https://jena.apache.org/download/index.cgi](https://jena.apache.org/download/index.cgi).
+### Install Fuseki
+Fuseki is the recommended triplestore for SemTk.  The latest distribution is at [https://jena.apache.org/download/index.cgi](https://jena.apache.org/download/index.cgi).
 
 Startup instructions are at [https://jena.apache.org/documentation/fuseki2/fuseki-quick-start.html](https://jena.apache.org/documentation/fuseki2/fuseki-quick-start.html)
 
 Create a dataset (e.g. named "SemTK") that persists across Fuseki restarts.
+
+### Or, Install Virtuoso
+
+Virtuoso is available through OpenLink Software.   Installation instructions are at [http://virtuoso.openlinksw.com/howto/](http://virtuoso.openlinksw.com/howto/)
 
 # Prerequisite: Install a web server
 
