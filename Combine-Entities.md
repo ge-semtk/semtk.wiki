@@ -14,7 +14,7 @@ An application that performs entity resolution may ingest instances of **SameAs*
 
 ## SameAs rules and chaining
 
-An error occurs if a **duplicate** is not of a type that is a subclass of the **target** instance's type.
+An error occurs if a **target** is not of a type that is a subclass* of the **duplicate** instance's type.
 
 **SameAs** relationships may be chained, but these are considered errors:
 * An object is a **duplicate** to two **targets**
