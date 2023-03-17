@@ -241,15 +241,40 @@ curl -X POST protocol://host:12058/nodeGroupExecution/waitForPercentOrMsec \
 -d '{"jobID": "req_2e5089be-ac98-4cf9-8492-f57b77b3c0c0", "maxWaitMsec":10000, "percentComplete":5 }'
 ```
 
-Sample response:
+Sample response while job is incomplete:
+```
+{
+  "message": "operations succeeded.",
+  "status": "success",
+  "simpleresults": {
+    "percentComplete": "50",
+    "statusMessage": "still waiting"
+  }
+}
+```
+
+Sample success response:
 ```
 {
   "message": "operations succeeded.",
   "status": "success",
   "simpleresults": {
     "percentComplete": "100",
-    "statusMessage": "",
+    "statusMessage": "Everything was great",
     "status": "Success"
+  }
+}
+```
+
+Sample failure response:
+```
+{
+  "message": "operations succeeded.",
+  "status": "success",
+  "simpleresults": {
+    "percentComplete": "100",
+    "statusMessage": "You asked for a failure",
+    "status": "Failure"
   }
 }
 ```
