@@ -78,18 +78,14 @@ files:
 
 Data files are indexed by a YAML file using the following top-level keys:
 
-* `ingestion-steps`: A list of steps as described below.
+
 * `model-graphs`: list of one or more model graphs used during ingestion
 * `data-graph`: read/write data graph to write ingested data
 * `extra-data-graphs`: read-only data graphs used for lookups
-
-Ingestion steps should be any of the following maps:
-
-* * `owl`: A filename of an OWL file to import as data
-* * `csv`: Filename of a CSV file
-  * `class`: URI of the class to ingest using an automatically generated ingestion nodegroup
-* * `csv`: Filename of a CSV file
-  * `nodegroup`: Identifier of the nodegroup to use for ingestion
+* `ingestion-steps`: A list of data to load, following one of these examples:
+    * `{class: "http://class/uri", csv: "activities.csv"}` (load CSV file using the specified class URI, via automatically generated ingestion nodegroup)
+    * `{nodegroup: "Nodegroup 1", csv: "activities.csv"}` (load CSV file using the specified nodegroup)
+    * `owl: CounterApplicationUnitTesting.owl` (load OWL file as data)
 
 ### Nodegroup directories
 
