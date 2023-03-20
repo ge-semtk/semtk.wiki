@@ -65,10 +65,9 @@ All file paths are resolved relative to the location of the manifest YAML file.
 
 Models are indexed by a YAML file using the following top-level keys:
 
-* `files`: A required list of the filenames of OWL files that constitute the model.
-* `model-graphs`: A list of one or more model graphs to use during ingestion.
-
-```yaml
+* `model-graphs`: a model graph to be used during ingestion (currently support only a single model graph)
+* `files`: A required list of the OWL files that constitute the model.
+```
 files:
   - One.owl
   - Two.owl
@@ -78,15 +77,14 @@ files:
 
 Data files are indexed by a YAML file using the following top-level keys:
 
-
-* `model-graphs`: list of one or more model graphs used during ingestion
+* `model-graphs`: a model graph to be used during ingestion (currently support only a single model graph)
 * `data-graph`: read/write data graph to write ingested data
 * `extra-data-graphs`: read-only data graphs used for lookups
 * `ingestion-steps`: A list of data to load, following one of these examples:
     * `{class: "http://class/uri", csv: "activities.csv"}` (load CSV file using the specified class URI, via automatically generated ingestion nodegroup)
     * `{nodegroup: "Nodegroup 1", csv: "activities.csv"}` (load CSV file using the specified nodegroup)
-    * `owl: CounterApplicationUnitTesting.owl` (load OWL file as data)
+    * `owl: data.owl` (load OWL file as data)
 
 ### Nodegroup directories
 
-Nodegroup directories can be generated using SemTK's export functionality. These will contain JSON files and a `store_data.csv`.
+A directory containing nodegroup JSON files with metadata in `store_data.csv`, as may be generated using SemTK's export nodegroup functionality.
