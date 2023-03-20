@@ -2,13 +2,19 @@
 
 A complete dataset can be packaged as a single ZIP file (see sample [here](https://github.com/ge-semtk/semtk/blob/master/sparqlGraphLibrary/src/test/resources/config/IngestionPackage.zip)) containing various files with embedded ingestion instructions. Ingestion packages make it easy to construct reproducible datasets that can be shared with other users or reloaded at a later date.
 
-An ingestion package zip file must contain a top-level manifest file named `manifest.yaml`. This is the entry point for the ingestion process and will orchestrate loading all the subsequent ZIP file components.  
+## Loading an ingestion package
 
-## Manifest file definition
+An ingestion package may be loaded into SemTK using `UtilityClient.execLoadIngestionPackage(...)`
 
-Manifest files are stored in YAML format.
+This function requires parameters `defaultModelGraph` and `defaultDataGraph`.  These graphs are used anywhere that the model or data graph is not specified within the ingestion package contents.
 
-A single manifest file contains:
+## Ingestion package contents
+
+An ingestion package zip file must contain a top-level manifest file named `manifest.yaml`. This is the entry point for the ingestion process and will orchestrate loading all the subsequent ZIP file components. 
+
+### Manifest file
+
+Manifest files are stored in YAML format.  A manifest file contains:
 
 * Name and description information
 * A list of ingestion steps
@@ -35,14 +41,11 @@ copy-to-graph: "http://target/graph"
 perform-entity-resolution: "http://target/graph"
 ```
 
-The `name` and `description` fields are informational and are used to
-provide a nicer UI for users loading an ingestion package.
+The `name` and `description` fields are informational.
 
 The `footprint` section is optional, and contains a list of model and data graphs loaded by this ingestion package.  If provided, these graphs may be used in several places: 1) by API to create a connection string (e.g. to view the new data for SPARQLgraph) 2) optionally cleared before loading, if specified via API call and 3) copied via `copy-to-graph` (see below)
 
-The `steps` section is required. It describes the sequential process
-of loading this ingestion package. This section must be a list of singleton
-maps. There are four valid step types:
+The `steps` section is required. It describes the sequential process of loading this ingestion package. This section must be a list of singleton maps. There are five step types:
 
 * `manifest`: Points to a sub-manifest YAML file to process
 * `model`: Points to a model ingestion YAML file to process
@@ -52,14 +55,13 @@ maps. There are four valid step types:
 * `copygraph`: Executes a data copy from one graph to another. Specify
   source and target graphs with the keys `from-graph` and `to-graph`.
 
-The `copy-to-graph` field is optional.  When provided, it copies the foot print graphs to the target graph.
+The `copy-to-graph` field is optional.  When provided, it copies the footprint graphs to the target graph.
 
 The `perform-entity-resolution` field is optional.  When provided, it performs [entity resolution](https://github.com/ge-semtk/semtk/wiki/Combine-Entities) within the target graph.
 
-All file paths are resolved relative to the location of the manifest
-YAML file.
+All file paths are resolved relative to the location of the manifest YAML file.
 
-## Model manifests
+### Model manifests
 
 Models are indexed by a YAML file using the following top-level keys:
 
@@ -72,7 +74,7 @@ files:
   - Two.owl
 ```
 
-## Data manifests
+### Data manifests
 
 Data files are indexed by a YAML file using the following top-level keys:
 
@@ -89,6 +91,6 @@ Ingestion steps should be any of the following maps:
 * * `csv`: Filename of a CSV file
   * `nodegroup`: Identifier of the nodegroup to use for ingestion
 
-## Nodegroup directories
+### Nodegroup directories
 
 Nodegroup directories can be generated using SemTK's export functionality. These will contain JSON files and a `store_data.csv`.
