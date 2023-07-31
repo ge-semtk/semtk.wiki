@@ -70,7 +70,7 @@ Models are indexed by a YAML file using the following top-level keys:
 
 Data files are indexed by a YAML file using the following top-level keys:
 
-* `model-graphs`: a model graph to be used for ingestion (currently supports only a single model graph)
+* `model-graphs`: model graph(s) to be used in the ingestion connection
 * `data-graph`: a data graph to be used for ingestion
 * `extra-data-graphs`: read-only data graphs used for lookups
 * `ingestion-steps`: specifies data to load, following one of these examples:
