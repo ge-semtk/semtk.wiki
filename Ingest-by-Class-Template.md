@@ -27,9 +27,12 @@ When ingesting object properties:
 
 ```In order to avoid problems with objects not yet existing, it is common practice to ingest all objects in a first pass, with CSV's that only contain the identifier properties of each instance.   In a second pass, the full CSV's are ingested```
 
-Enumerated classes are treated a little differently:
-* always treated as data.  e.g. if Person has an object property "favoriteColor" with a range of the enumerated class "Color", the ingestion template would have the column "favoriteColor_Color"
-* do not have to have a data property matching the **idRegex**
+## Enumerated classes
+Enumerated classes are treated separately:
+* they are always treated as data.  e.g. if Person has an object property "favoriteColor" with a range of the enumerated class "Color", the ingestion template would have the column "favoriteColor_Color"
+* if they also optionally have an identifer property matching **idRegex**, enumerated classes will also have an input column to look up by identifier.  
+
+```If an enumerated class also has an identifier for lookup, the csv template will contain columns for both the enumerated class URI and the id lookup. Either or both may be used.```
 
 ## dataClassRegex parameter details
 Classes that match **dataClassRegex** are treated as data
