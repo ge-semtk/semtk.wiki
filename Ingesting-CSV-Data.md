@@ -155,6 +155,9 @@ Under the hood, a lookup is performed with the following process:
 
 After a successful lookup, the URI which was found is used when the row of data is ingested.
 
+### Enumerated classes
+If a class is enumerated, the csv input data may be only the final fragment of the URI or the entire URI.
+
 ## Important notes on URI lookup
 
 All URI lookup is performed during the first pre-ingestion validation pass through the data.  This pass handles:
