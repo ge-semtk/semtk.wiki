@@ -34,7 +34,7 @@ Enumerated classes are treated separately:
 
 ```If an enumerated class also has an identifier for lookup, the csv template will contain columns for both the enumerated class URI and the id lookup. Either or both may be used.```
 
-Consult these wiki sections for specific situations:
+Consult these wiki sections of the [Ingesting CSV Data](https://github.com/ge-semtk/semtk/wiki/Ingesting-CSV-Data) page: 
 * [Enumerated classes](https://github.com/ge-semtk/semtk/wiki/Ingesting-CSV-Data#enumerated-classes) 
 * [Lookup and node URI mapping on same node](https://github.com/ge-semtk/semtk/wiki/Ingesting-CSV-Data#lookup-and-node-uri-used-on-same-node)
 
