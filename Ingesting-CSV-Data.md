@@ -158,6 +158,9 @@ After a successful lookup, the URI which was found is used when the row of data 
 ### Enumerated classes
 If a class is enumerated, the csv input data may be only the final fragment of the URI or the entire URI.
 
+### Lookup and Node URI used on same class instance
+If a node is looked up in CREATE_IF_MISSING mode, and it also contains a mapping in the node URI row, the lookup is attempted first.  If the lookup succeeds, the node URI mapping is ignored.   This could mean the node has a different URI than expected in the ingestion template.
+
 ## Important notes on URI lookup
 
 All URI lookup is performed during the first pre-ingestion validation pass through the data.  This pass handles:
