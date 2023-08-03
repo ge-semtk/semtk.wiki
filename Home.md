@@ -1,6 +1,6 @@
 # SemTK: Semantics Toolkit
 
-SemTK is an open source project intended to provide easy interactions with semantic triplestores (RDF stores).  It is built on the [W3C Semantic Web](https://www.w3.org/standards/semanticweb/) standard.  
+SemTK is an open source project intended to provide easy interactions with semantic triplestores (RDF stores).  It is built on the [W3C semantic web stack](https://www.w3.org/standards/semanticweb/).  
 
 It is composed of two main parts:
 * **SemTK Java API / REST Services** - code and services to facilitate interacting with semantic triplestore data (e.g. querying data, ingesting data)
