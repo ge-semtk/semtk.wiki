@@ -20,7 +20,8 @@ Once you have the project running your favorite way, check out the ["Hello World
 
 Below are some of the features that SemTK provides:
 * SPARQL query generation & execution (supports Virtuoso, Fuseki, Neptune, Jena triplestores, extensible to other SPARQL 1.1 stores)
-* Ingestion of tabular data
+* Ingestion of tabular data with drag-and-drop templates and/or auto-generated class templates
+* Path-finding during drag-and-drop query building, based on model and/or instance data
 * Storing queries by id 
 * Utility functions (e.g. loading OWL/TTL files, clearing data)
 * Instance data browsing
@@ -28,6 +29,12 @@ Below are some of the features that SemTK provides:
 The tool is designed for triplestores with an ontology-based model.   We use [SADL](https://github.com/SemanticApplicationDesignLanguage/sadl) for ontology authoring.
 
 ## Latest Additions
+2023
+* quantified cardinality restriction explorer: calculate restrictions and visually explore the instance data with auto-generated CONSTRUCT queries
+* data-overload productions when exploring CONSTRUCT results
+* 'manifest' ingestion packages
+* python command-line
+
 2022
 * SADL datatypes and their restrictions are now handled, with restrictions enforced during ingestion
 * CSV handling has been upgraded to full CSV standards.  Especially: escape quotes with "", embedded newlines, preserve escape sequences like \n
