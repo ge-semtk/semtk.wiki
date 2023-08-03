@@ -10,6 +10,8 @@ SPARQLgraph accepts these URL parameters:
 * **nodegroupId** - the name of a nodegroup to load and, by default, execute the query
 * **runFlag** - if False, then do not run nodegroupId
 * **constraints** - the JSON rendering of runtime constraints which match the nodegroup
+* **reportId** - load this report when starting SPARQLgraph
+* **exploreRestrictions** - launch restrictions exploring page
 
 The [semtk-python3](https://github.com/ge-semtk/semtk-python3) project provides a **get_sparqlgraph_url()** function which will build URLs with the JSON parameters properly formed.
 
