@@ -30,7 +30,7 @@ In the UI above, "violations" are cases where the actual number exceeds a maximu
 
 [SHACL Shapes Constraint Language](https://www.w3.org/TR/shacl/) is a W3C-recommended language for validating RDF graphs against a set of conditions ("shapes").
 
-The following is a sample SHACL shape (further examples can be seen at [DeliveryBasketExample-shacl.ttl](https://github.build.ge.com/semtk/semtk-opensource/blob/shacl/sparqlGraphLibrary/src/test/resources/DeliveryBasketExample-shacl.ttl))
+The following is a sample SHACL shape (further examples can be seen at [DeliveryBasketExample-shacl.ttl](https://https://github.com/ge-semtk/semtk/blob/master/sparqlGraphLibrary/src/test/resources/DeliveryBasketExample-shacl.ttl))
 ```
 ### A FruitBasket must include between 1 and 3 fruits
 ### A FruitBasket expiration date must be later than pack date
