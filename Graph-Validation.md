@@ -54,3 +54,8 @@ The SemTK Utility Service `utility/getShaclResults` endpoint validates a SPARQL 
 To browse SHACL results in SPARQLgraph, use the Explore tab in "SHACL Validation" mode.  The example below shows a fruit basket that has an expiration date preceding its pack date, violating the SHACL shape above.
 
 ![wiki2](https://github.com/ge-semtk/semtk/assets/11859260/d521bad9-37f4-443c-b68f-27c5eae106ba)
+
+Tips for writing SHACL shapes:
+* May define `sh:message` for a shape. If `sh:message` is not present, the SHACL processor will generate a message.  For some constraint types (e.g. `sh:minCount`, `sh:maxCount`, `sh:minLength`, `sh:maxLength`), the generated message may be more informative than a custom message.  For example, the generated message for `sh:maxCount` includes the actual instance count found.  Likewise, the generated message for `sh:maxLength` includes the offending string.
+* The SHACL specification includes `sh:description` (for Property Shapes only), but SemTK does not include these in its SHACL output as they seem to not be accessible via the Jena SHACL Java API.  Please use `sh:message`.
+* When specifying constraints that take a shape as input (e.g. `sh:node`), may define the shape either inline (it will become a blank node) or as a named shape defined elsewhere.  The latter option provides a chance to give it a descriptive name, which may result in a more understandable violation message.
