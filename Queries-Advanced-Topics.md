@@ -6,6 +6,8 @@
 * [SubClasses and SubProperties](#SubClasses-and-SubProperties)
 * [Unions](#Unions)
 * [Construct Queries](#Construct-Queries)
+    * [Graphical Results](#Graphical-Results)
+        * [Labeling nodes in CONSTRUCT results](#Labeling-nodes-in-CONSTRUCT-results)
 * [Recursive Subtree Query](#Recursive-Subtree-Query)
 * [Delete Queries](#Delete-Queries)
 * [Optimizations Internal](#Optimizations-Internal)
@@ -312,6 +314,27 @@ Hovering the mouse over a node will show:
 Results are interactive:
 * Double-click or selecting a node and hitting the Expand button will add all one-hop connections to the display
 * Selecting a node and hitting the Remove button will remove a node from the display only (this is NOT a delete query!)
+
+### Labeling nodes in CONSTRUCT results
+
+Choosing the menu **options->Construct label property...** allows you to specify a string property that will be used to label the nodes in a CONSTRUCT query results graph.
+
+For example, choosing **name**:
+
+![image](https://github.com/ge-semtk/semtk/assets/19863188/c0675f25-ce75-4207-96cf-dc74fd05277b)
+
+Would cause results of a cat query like the one above to display with the name as the node label:
+
+![image](https://github.com/ge-semtk/semtk/assets/19863188/46cfcb32-ccfd-45ef-9759-b1455de562f7)
+
+There are some important considerations and limitations to consider:
+* this functionality _will not change your query_.  If the query does not return the name property of a node, that node will have the default label (typically the class)
+* when used as a label, **name** will not appear as a data property
+* when used as a label, **name** will appear along with **Type** and the **URI** in the mouseover
+* this functionality _will change the expand function_ so that when you double-click or hit the "Expand" button, names will automatically be retrieved and used as the node labels
+* the functionality is limited to string data properties
+* only one property may be used at a time
+* the property is stored in your browser cookies
 
 ## JSON-LD results
 A download link "results.json," which will download a file in JSON-LD format.
