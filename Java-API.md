@@ -65,6 +65,13 @@ The `BulkLoader` utility loads OWL or TTL files to the semantic store.  This is 
 ```
 java -cp STANDALONE_EXECUTABLES_JAR com.ge.research.semtk.standaloneExecutables.BulkLoader -c sparqlConnection.json -e m0 owlFile.owl -u user -p password
 ```
+### Load CSV to the semantic store
+
+The `CSVDataLoaderRunner` utility loads CSV data to the semantic store.
+
+```
+java -cp $STANDALONE_EXECUTABLES_JAR com.ge.research.semtk.standaloneExecutables.CSVDataLoaderRunner nodegroup.json $SPARQL_USERNAME $SPARQL_PASSWORD data.csv 1 /path/to/SPARQLConnection.json 
+```
 
 ### Save nodegroup store to local disk
 
@@ -94,4 +101,3 @@ The parameters are as follows:
 * upload nodegroups specified in **nodegroupDir/store_data.csv** using their **.json** files specified therein
 * optionally override SPARQL connection (if provided as 3rd parameter)
 * overwrite any existing entries in the nodegroup store
-
