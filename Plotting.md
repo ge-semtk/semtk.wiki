@@ -49,6 +49,13 @@ will cause the values in columns **?timestamp** and **?Value** to be substituted
 ```
 This will generate a plot such as the sample shown at the top of this page.
 
+## Add a row
+
+The function **SEMTK_TABLE.row[0]** will be replaced by an array of values from a row (specified by the given index) of data.
+
+## Add headers
+
+The function **SEMTK_TABLE.headers** will be replaced by an array of values representing the table headers.
 
 ## SEMTK_FOREACH: Splitting traces by values in a key column
 
